@@ -1,0 +1,44 @@
+---
+import ProjectList from '../../components/ProjectList.astro'
+import { profile } from '../../data/profile'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getArchive, getProjects } from '../../lib/projects'
+
+const projects = await getProjects()
+const archive = await getArchive()
+---
+
+<BaseLayout
+  title="Projects"
+  description={`Engineering case studies and earlier projects by ${profile.name}.`}
+>
+  <h1>Projects</h1>
+  <h2>Case studies</h2>
+  <ProjectList projects={projects} />
+  <h2>Earlier projects</h2>
+  <ul class="stack">
+    {archive.map(({ data }) => (
+      <li>
+        <h3>{data.title}</h3>
+        <p>{data.summary}</p>
+        {data.demoUrl && (
+          <p>
+            <a href={data.demoUrl}>{data.title} demo</a>
+          </p>
+        )}
+        {data.repositoryUrl && (
+          <p>
+            <a href={data.repositoryUrl}>{data.title} source code</a>
+          </p>
+        )}
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+</style>

@@ -7,11 +7,7 @@ export function isSamePos(a: Position, b: Position): boolean {
   return a.x === b.x && a.y === b.y
 }
 
-export function getNextHead(
-  head: Position,
-  dir: Direction,
-  wrap: boolean
-): Position {
+export function getNextHead(head: Position, dir: Direction, wrap: boolean): Position {
   let x: number
   let y: number
   switch (dir) {
@@ -40,12 +36,7 @@ export function getNextHead(
 }
 
 export function isOutOfBounds(pos: Position): boolean {
-  return (
-    pos.x < 0 ||
-    pos.x >= GRID_SIZE ||
-    pos.y < 0 ||
-    pos.y >= GRID_SIZE
-  )
+  return pos.x < 0 || pos.x >= GRID_SIZE || pos.y < 0 || pos.y >= GRID_SIZE
 }
 
 export type TickResult = {
@@ -58,11 +49,7 @@ export type TickResult = {
  * Pure tick: given current snake, food position, and direction,
  * returns the next snake state. When ateFood is true, newSnake.length === prevSnake.length + 1.
  */
-export function tick(
-  prevSnake: Position[],
-  food: Position,
-  dir: Direction
-): TickResult {
+export function tick(prevSnake: Position[], food: Position, dir: Direction): TickResult {
   const head = prevSnake[0]
   const nextHead = getNextHead(head, dir, false)
 

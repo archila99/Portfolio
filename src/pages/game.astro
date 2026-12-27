@@ -1,0 +1,64 @@
+---
+import '../game/snake.css'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Snake" description="A small Snake game." noindex>
+  <p id="snake-fallback">Snake needs JavaScript to run.</p>
+  <div class="game-container" id="snake">
+    <h1 class="game-title">Snake</h1>
+    <div class="game-score-bar">
+      <div class="game-stat">
+        <span class="game-stat-label">Score</span>
+        <span class="game-stat-value game-stat-accent" data-score>
+          0
+        </span>
+      </div>
+      <div class="game-stat">
+        <span class="game-stat-label">Length</span>
+        <span class="game-stat-value game-stat-success" data-length>
+          1
+        </span>
+      </div>
+      <div class="game-buttons">
+        <button type="button" class="game-btn game-btn-play" data-action="play">
+          Play
+        </button>
+        <button type="button" class="game-btn" data-action="pause" hidden>
+          Pause
+        </button>
+        <button type="button" class="game-btn" data-action="restart" hidden>
+          Restart
+        </button>
+      </div>
+    </div>
+    <p class="game-message" data-message hidden></p>
+    <div class="game-board" data-board></div>
+    <div class="game-arrows">
+      <button type="button" class="game-arrow-btn" data-dir="up" aria-label="Up">
+        ▲
+      </button>
+      <button type="button" class="game-arrow-btn" data-dir="left" aria-label="Left">
+        ◀
+      </button>
+      <button type="button" class="game-arrow-btn" data-dir="right" aria-label="Right">
+        ▶
+      </button>
+      <button type="button" class="game-arrow-btn" data-dir="down" aria-label="Down">
+        ▼
+      </button>
+    </div>
+    <p class="game-hint game-hint-touch">Use the arrow buttons to move</p>
+    <p class="game-hint game-hint-keys">Use arrow keys to move</p>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountSnake } from '../game/snakeGame'
+
+  const root = document.querySelector<HTMLElement>('#snake')
+  if (root) {
+    mountSnake(root)
+    document.querySelector('#snake-fallback')?.remove()
+  }
+</script>

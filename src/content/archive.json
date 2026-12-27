@@ -1,0 +1,41 @@
+[
+  {
+    "id": "event-booking",
+    "order": 1,
+    "title": "EventBooking",
+    "summary": "A full-stack ticket reservation and purchase system with roles (Admin, Artist, User), venues, time slots, events, and atomic capacity handling."
+  },
+  {
+    "id": "travel-cost-estimator",
+    "order": 2,
+    "title": "Travel Cost Estimator",
+    "summary": "Web app that lets users calculate trip costs and fuel consumption for multiple vehicles and routes."
+  },
+  {
+    "id": "movie-selection",
+    "order": 3,
+    "title": "Movie Selection",
+    "summary": "Web app to browse and select movies with search, filtering, and detailed information.",
+    "demoUrl": "https://movie-selection-pi.vercel.app/"
+  },
+  {
+    "id": "video-image-processing",
+    "order": 4,
+    "title": "Video & Image Processing",
+    "summary": "Web app that extracts frames from videos (with adjustable time range and interval) and classifies images as color or monochrome.",
+    "demoUrl": "https://video-color-analyzer.vercel.app/"
+  },
+  {
+    "id": "nasa-data-visualization",
+    "order": 5,
+    "title": "NASA Data Visualization Platform",
+    "summary": "A full-stack web application that fetches data from multiple NASA APIs and visualizes it through interactive charts and diagrams."
+  },
+  {
+    "id": "us-news",
+    "order": 6,
+    "title": "US News",
+    "summary": "Web app that displays US news with a clean UI for browsing headlines and reading articles.",
+    "demoUrl": "https://news-beta-drab.vercel.app/"
+  }
+]

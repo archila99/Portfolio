@@ -1,0 +1,13 @@
+---
+import ContactLinks from '../components/ContactLinks.astro'
+import CvLink from '../components/CvLink.astro'
+import { profile } from '../data/profile'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Contact" description={`How to contact ${profile.name}.`}>
+  <h1>Contact</h1>
+  <p>Get in touch using the links below.</p>
+  <ContactLinks />
+  <CvLink />
+</BaseLayout>

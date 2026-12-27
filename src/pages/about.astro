@@ -1,0 +1,16 @@
+---
+import CvLink from '../components/CvLink.astro'
+import { profile } from '../data/profile'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="About" description={`About ${profile.name}, ${profile.headline.toLowerCase()}.`}>
+  <h1>About</h1>
+  <div class="prose stack">
+    <p>
+      {profile.name} is a {profile.headline.toLowerCase()}.
+    </p>
+    <p class="muted">A full profile, covering experience and education, is in preparation.</p>
+    <CvLink />
+  </div>
+</BaseLayout>

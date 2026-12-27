@@ -1,0 +1,18 @@
+---
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { profile } from '../data/profile'
+
+const { cvPath } = profile
+if (cvPath && !existsSync(join(process.cwd(), 'public', cvPath))) {
+  throw new Error(`CV not found: public${cvPath}`)
+}
+---
+
+{cvPath && (
+  <p>
+    <a href={cvPath} download>
+      Download CV (PDF)
+    </a>
+  </p>
+)}

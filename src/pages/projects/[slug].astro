@@ -1,0 +1,85 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getProjects } from '../../lib/projects'
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }))
+}
+
+const { project } = Astro.props
+const { data } = project
+const { Content } = await render(project)
+const published = data.contentStatus === 'published'
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date)
+
+const statusLabels = {
+  'in-development': 'In development',
+  live: 'Live',
+  completed: 'Completed',
+  archived: 'Archived',
+}
+
+const facts = [
+  { term: 'Role', value: data.role },
+  { term: 'Status', value: data.projectStatus && statusLabels[data.projectStatus] },
+  {
+    term: 'Dates',
+    value:
+      data.startDate &&
+      `${formatDate(data.startDate)} to ${data.endDate ? formatDate(data.endDate) : 'present'}`,
+  },
+  { term: 'Technologies', value: data.technologies.join(', ') },
+].filter(({ value }) => value)
+---
+
+<BaseLayout
+  title={data.title}
+  description={published ? data.summary : `${data.title}: engineering case study in preparation.`}
+  type="article"
+  noindex={!published}
+>
+  <article class="prose stack">
+    <h1>{data.title}</h1>
+    <p>{data.summary}</p>
+    {facts.length > 0 && (
+      <dl>
+        {facts.map(({ term, value }) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {data.repositoryUrl && (
+      <p>
+        <a href={data.repositoryUrl}>Source code</a>
+      </p>
+    )}
+    {data.demoUrl && (
+      <p>
+        <a href={data.demoUrl}>Live demo</a>
+      </p>
+    )}
+    <Content />
+  </article>
+  <p>
+    <a href="/projects">All projects</a>
+  </p>
+</BaseLayout>
+
+<style>
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>
