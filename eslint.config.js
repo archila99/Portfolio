@@ -8,4 +8,8 @@ export default defineConfig(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
+  {
+    files: ['src/scripts/*.js'],
+    languageOptions: { globals: { document: 'readonly', window: 'readonly' } },
+  },
 )
