@@ -1,44 +1,68 @@
 # Architecture
 
-Every page is rendered to HTML at build time. There is no server, database, analytics or cookie. Only `/game` loads JavaScript.
+Every page is rendered to HTML at build time. There is no server, database, analytics or cookie.
 
 ```text
 src/pages/            routes, sitemap
 src/layouts/          shared page shell
-src/components/       header, footer, metadata, lists
+src/components/       header, footer, metadata, diagrams, project and profile sections
 src/styles/           design tokens and global styles
-src/content/          projects/*.md (case studies), archive.json (older projects)
+src/scripts/theme.js  theme choice
+src/content/          projects/*.md (case studies), archive.json (other projects)
 src/content.config.ts content collections
-src/data/             site settings and professional profile
-src/lib/              schemas, metadata and collection helpers
-src/game/             Snake: rules, DOM adapter, styles
+src/data/             site settings, professional profile, expertise
+src/lib/              schemas and helpers
+src/game/             Snake
 public/               files copied as they are
 tests/unit, tests/e2e automated tests
 deploy/nginx/         example server configuration
 ```
 
+## JavaScript
+
+| Script       | Pages   | Purpose                                                         |
+| ------------ | ------- | --------------------------------------------------------------- |
+| `theme.js`   | All     | Applies a saved theme before the page is drawn; runs the toggle |
+| Copy address | Contact | Copies the email address                                        |
+| Snake        | `/game` | The game                                                        |
+
+The theme choice is kept in the browser's local storage under `theme`. It never leaves the device. Everything except the game works without JavaScript.
+
 ## Adding content
+
+Publish only facts the owner has confirmed. Leave a field out if it is unknown.
 
 **Case study:** add `src/content/projects/<slug>.md`. The file name becomes the URL. The schema is in `src/lib/projectSchema.ts`.
 
-- `contentStatus: in-preparation` lets unconfirmed facts be left out. The page is marked `noindex` and omitted from the sitemap.
-- `contentStatus: published` requires `role`, `projectStatus`, `startDate` and at least one technology, or the build fails.
-- `repositoryUrl` and `demoUrl` are always optional. Leave them out rather than linking to something unreliable.
-- Start headings in the body at `##`; the title is the page's only `h1`.
+- `contentStatus: in-preparation` is a draft. No page is built and nothing links to it.
+- `contentStatus: published` requires `problem`, `category`, `technologies` and body text, or the build fails.
+- `role`, `projectStatus`, `team`, dates, `repositoryUrl` and `demoUrl` are optional. Dates are written as `YYYY-MM`.
+- `architecture` draws a flow diagram. It must match the implemented system.
+- Start headings in the body at `##`.
 
-**CV:** put the PDF under `public/` and set `cvPath` in `src/data/profile.ts`. The download link then appears on About and Contact. A missing file fails the build.
+**CV:** put the PDF in `public/`, for example `public/Alibek-Kerimov-CV.pdf`, and set `cvPath` in `src/data/profile.ts`. Links then appear in the navigation, Home, About and Contact. The build fails if the file is missing or is not a PDF. Check it for a phone number or home address first.
 
-**Email:** set `email` in `src/data/profile.ts`.
+**Expertise:** each row in `src/data/expertise.ts` names the case studies that support it.
 
 ## Decisions
 
-- **Astro 7.3.8, pinned.** The newest version that supports Node 22.21. Later 7.x releases need 22.23.4 or newer.
-- **No React.** Snake was its only possible use. A small DOM adapter over the unchanged rules replaces it.
+- **Astro 7.3.8, pinned.** The newest version that supports Node 22.21.
+- **No UI framework.** Three small scripts do not justify one.
 - **TypeScript 6.** `@astrojs/check` and `typescript-eslint` do not support 7 yet.
-- **Own sitemap endpoint.** It needs the publication status of each case study, and avoids a dependency.
-- **CSS and scripts are always external files.** This allows long caching and a strict Content Security Policy.
-- **Themes** follow the system setting. `data-theme` on `<html>` overrides it, ready for a toggle.
+- **CSS and scripts are external files.** This allows long caching and a strict Content Security Policy.
+- **Dates are text, not `Date` values.** Converting them turned a blank date into January 1970.
 
-## Accepted advisories
+## Dependency advisories
 
-`npm audit` reports five packages (two high, three moderate) in Astro 7.3.8 and its SVG optimiser. They concern dynamic tag names, the `@astrojs/node` image endpoint and processing hostile SVG or CSS. This site uses none of these, and the packages run only at build time. Upgrading Node, then Astro to 7.5.3 or later, is the suggested fix.
+Nine advisories in `css-what` and `domutils` are fixed by the `overrides` in `package.json`. They reach the project through Astro and `svgo`, and the latest `svgo` still asks for the affected versions. Remove the overrides once `svgo` updates.
+
+Two remain, both in Astro 7.3.8 itself:
+
+| Advisory            | Severity | Fixed in | Why it does not affect this site       |
+| ------------------- | -------- | -------- | -------------------------------------- |
+| GHSA-mh32-jxcr-mh9f | Low      | 7.4.5    | No tag names come from untrusted input |
+| GHSA-r3h5-4585-7x3w | Moderate | 7.4.7    | `@astrojs/node` is not used            |
+
+Clearing them needs Node 22.23.4 or later. After upgrading Node, run `npm install --save-exact astro@7.5.3` and change `engines.node` to `^22.23.4 || ^24.0.0`.
+
+CI rejects high and critical advisories.

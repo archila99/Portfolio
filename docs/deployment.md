@@ -15,19 +15,20 @@ The output is `dist/`: plain files that Nginx serves directly. Node.js is needed
 
 See [`deploy/nginx/portfolio.conf.example`](../deploy/nginx/portfolio.conf.example).
 
-| Request      | Result                          |
-| ------------ | ------------------------------- |
-| `/about`     | `about.html`                    |
-| `/about/`    | 301 to `/about`                 |
-| Unknown path | `404.html` with HTTP status 404 |
-| `www` host   | 301 to the main domain          |
+| Request                  | Result                          |
+| ------------------------ | ------------------------------- |
+| `/about`                 | `about.html`                    |
+| `/about/`                | 301 to `/about`                 |
+| Unknown path             | `404.html` with HTTP status 404 |
+| `/Alibek-Kerimov-CV.pdf` | The CV, once one is added       |
+| `www` host               | 301 to the main domain          |
 
 Do not add a single-page-app fallback to `index.html`: it would turn every 404 into a 200.
 
 ## Caching
 
 - `/_astro/*`: one year, immutable. File names change with content.
-- Everything else, including HTML: `no-cache`, meaning stored but revalidated, so releases appear at once.
+- Everything else, including HTML and the CV: `no-cache`, meaning stored but revalidated, so releases appear at once.
 
 Cloudflare can follow these headers. It does not cache HTML by default.
 

@@ -21,7 +21,10 @@ server {
     absolute_redirect off;
     error_page 404 /404.html;
 
+    server_tokens off;
+
     gzip on;
+    gzip_vary on;
     gzip_types text/css text/javascript application/javascript application/xml image/svg+xml;
 
     # Keep add_header at this level: using it in a location discards all of these.

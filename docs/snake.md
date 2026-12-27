@@ -1,16 +1,24 @@
 # Snake
 
-An Easter egg linked from the footer. `snakeLogic.ts` holds the pure rules and is unchanged from the React version apart from formatting. `snakeGame.ts` connects them to the page.
+An Easter egg linked from the footer. Its script loads only on `/game`.
 
-## Known defects
+- `snakeLogic.ts`: the original pure rules, unchanged.
+- `snakeGame.ts`: connects the rules to the page.
+- `snake.css`: uses the site's design tokens, so it follows both themes.
 
-Carried over deliberately, for a later stage:
+## Controls
 
-- Space does not activate the focused Play button, because the page-wide shortcut cancels it. Enter works.
-- Arrow keys also scroll the page.
-- Keyboard focus is lost when the pressed button is replaced (Play to Pause and Restart).
-- Score, pause and game over are not announced to screen readers, and the board has no text alternative.
-- Contrast is below 4.5:1 for the Restart button after game over (2.97:1) and the game over message (4.35:1). Automated checks cover only the opening screen.
-- There is no way to win: filling the whole board would hang while looking for a free cell.
+Arrow keys, swiping on the board, or the on-screen buttons. Space pauses and resumes. The game also pauses when its tab is hidden, and never starts by itself.
 
-The old hint offered swiping, which never existed. It now mentions the arrow buttons.
+## Resolved defects
+
+- Space now starts the game when the Play button is focused.
+- Arrow keys no longer scroll the page during play.
+- Play, Pause and Resume are one button, so keyboard focus is kept.
+- Score, pause and game over are announced to screen readers.
+- Text contrast passes the automated check after game over as well.
+- Filling the board ends the game. The old version would have frozen.
+
+## Known limit
+
+A screen reader announces the score and state but not the position of the snake and food, so the game itself is not playable without sight.

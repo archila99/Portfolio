@@ -13,20 +13,23 @@ npm run dev
 
 ## Commands
 
-| Command             | Purpose                                                          |
-| ------------------- | ---------------------------------------------------------------- |
-| `npm run dev`       | Development server                                               |
-| `npm run build`     | Static build to `dist/`                                          |
-| `npm run preview`   | Serve the build locally                                          |
-| `npm run typecheck` | Type checking                                                    |
-| `npm run lint`      | ESLint                                                           |
-| `npm run format`    | Prettier (`format:check` to verify only)                         |
-| `npm test`          | Unit tests                                                       |
-| `npm run test:e2e`  | Browser and accessibility tests; needs a build and Google Chrome |
+| Command             | Purpose                                        |
+| ------------------- | ---------------------------------------------- |
+| `npm run dev`       | Development server                             |
+| `npm run build`     | Static build to `dist/`                        |
+| `npm run preview`   | Serve the build locally                        |
+| `npm run typecheck` | Type checking                                  |
+| `npm run lint`      | ESLint                                         |
+| `npm run format`    | Prettier (`format:check` to verify only)       |
+| `npm test`          | Unit tests                                     |
+| `npm run test:e2e`  | Browser and accessibility tests; needs a build |
+
+The browser tests use the installed Google Chrome, plus Firefox and WebKit from `npx playwright install firefox webkit`. To use Chrome alone, run `npm run test:e2e -- --project=chrome`.
 
 ## Documentation
 
 - [Architecture and content](docs/architecture.md)
+- [Design](docs/design.md)
 - [Hosting, releases and rollback](docs/deployment.md)
-- [Snake: known defects](docs/snake.md)
+- [Snake](docs/snake.md)
 - [Repository history notes](docs/repository-history.md)
