@@ -7,6 +7,7 @@ contentStatus: published
 featured: true
 demoUrl: https://eventwise.alibekkerimov.dev
 demoLive: false
+repositoryUrl: https://github.com/archila99/eventwise-ai
 order: 2
 technologies:
   [Python, FastAPI, PostgreSQL, pgvector, PyMuPDF, Sentence Transformers, OpenAI API, Docker]
@@ -31,7 +32,7 @@ architecture:
 
 EventWise AI answers questions about documents a user provides. It is a Python application built with FastAPI, and it uses retrieval-augmented generation: search first, generate second.
 
-I developed it for the Hartree Centre Cardiff Hub AI Pollination Student Competition. Its index holds more than 10,500 document chunks.
+It began as my entry for the Hartree Centre Cardiff Hub AI Pollination Student Competition. I then rebuilt it as a personal library for technical books, moving storage to PostgreSQL with pgvector and answers to the OpenAI API. That library holds more than 10,500 indexed chunks.
 
 ## Ingesting documents
 
@@ -69,4 +70,6 @@ Follow-up questions such as "and what about the second one?" make no sense alone
 
 ## Scope and limits
 
-Retrieval makes an answer easier to ground in the source, but it does not guarantee that the answer is correct. I have not published accuracy or speed benchmarks for this project.
+Retrieval makes an answer easier to ground in the source, but it does not guarantee that the answer is correct. The repository records the evaluation results. They come from small question sets on one computer, so I do not present them as general accuracy.
+
+The application has no sign-in, so it runs only on my own computer for now.

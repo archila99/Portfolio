@@ -125,7 +125,10 @@
 
     <section>
       <h2>Personal projects</h2>
-      <h3>Eventora: event and ticketing platform</h3>
+      <div class="row">
+        <h3>Eventora: event and ticketing platform</h3>
+        <p><a href="https://github.com/archila99/eventora">github.com/archila99/eventora</a></p>
+      </div>
       <p>
         Full-stack event and ticketing platform built around secure authentication, concurrent
         reservations and transactional consistency.
@@ -136,7 +139,9 @@
           locking to prevent race conditions during concurrent purchases.
         </li>
         <li>
-          Built cookie-based authentication with email verification and role-based access control.
+          Replaced JWT access and refresh tokens with server-side sessions in HttpOnly cookies,
+          alongside email verification and
+          <span style="white-space: nowrap">role-based</span> access control.
         </li>
         <li>
           Implemented automated reservation expiry, audit logging and transactional account
@@ -147,10 +152,15 @@
         <b>Tech stack:</b> Node.js, Express, TypeScript, PostgreSQL, Prisma, React, Docker
       </p>
 
-      <h3>EventWise AI: AI-powered document knowledge management</h3>
+      <div class="row">
+        <h3>EventWise AI: AI-powered document knowledge management</h3>
+        <p>
+          <a href="https://github.com/archila99/eventwise-ai">github.com/archila99/eventwise-ai</a>
+        </p>
+      </div>
       <p>
-        AI-powered document knowledge management application developed for the Hartree Centre
-        Cardiff Hub AI Pollination Student Competition.
+        AI-powered document knowledge management application that began as an entry for the Hartree
+        Centre Cardiff Hub AI Pollination Student Competition.
       </p>
       <ul>
         <li>

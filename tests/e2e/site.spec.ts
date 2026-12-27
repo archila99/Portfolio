@@ -159,6 +159,8 @@ test('external links are the approved ones, over HTTPS', async ({ page }) => {
   }
   expect([...found].sort()).toEqual([
     'https://github.com/archila99',
+    'https://github.com/archila99/eventora',
+    'https://github.com/archila99/eventwise-ai',
     'https://movie-selection-pi.vercel.app/',
     'https://news-beta-drab.vercel.app/',
     'https://video-color-analyzer.vercel.app/',

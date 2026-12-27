@@ -12,7 +12,7 @@ export const expertise = [
   },
   {
     area: 'Application security',
-    skills: ['Cookie-based authentication', 'Role-based access control', 'Audit logging'],
+    skills: ['Server-side sessions', 'Role-based access control', 'Audit logging'],
     evidence: ['eventora'],
   },
   {
