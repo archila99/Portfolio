@@ -20,7 +20,7 @@ See [`deploy/nginx/portfolio.conf.example`](../deploy/nginx/portfolio.conf.examp
 | `/about`                 | `about.html`                    |
 | `/about/`                | 301 to `/about`                 |
 | Unknown path             | `404.html` with HTTP status 404 |
-| `/Alibek-Kerimov-CV.pdf` | The CV, once one is added       |
+| `/Alibek-Kerimov-CV.pdf` | The CV                          |
 | `www` host               | 301 to the main domain          |
 
 Do not add a single-page-app fallback to `index.html`: it would turn every 404 into a 200.

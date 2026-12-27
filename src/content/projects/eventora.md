@@ -60,11 +60,11 @@ Row-level locking suits ticketing because conflicts are expected, not rare: dema
 
 ## Access and accountability
 
-- **Short-lived access tokens, longer-lived refresh tokens.** Both are JWTs, which can be verified without looking up a session.
-- **Refresh-token rotation.** Each refresh issues a new token and retires the old one, which limits how useful a stolen token is.
+- **Cookie-based authentication.** The browser sends a cookie with each request, and the API uses it to identify the user.
+- **Email verification.** Accounts confirm their email address.
 - **Role-based access control.** What someone may do depends on their role: administrator, artist or user.
 - **Audit logging.** Important actions are recorded so they can be traced later.
 
 ## Scope and limits
 
-This case study covers reservation, purchase consistency and access control. It does not claim real payment processing or completed email delivery, and I have not published load-test figures.
+This case study covers reservation, purchase consistency and access control. It does not claim real payment processing, and I have not published load-test figures.

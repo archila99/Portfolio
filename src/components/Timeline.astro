@@ -11,8 +11,8 @@ const { entries } = Astro.props
 <ol class="entries">
   {entries.map(({ title, organisation, period, description }) => (
     <li>
-      <h3>{title}</h3>
-      <p>{organisation}</p>
+      <h3>{title ?? organisation}</h3>
+      {title && <p>{organisation}</p>}
       {period && <p class="muted">{period}</p>}
       {description && <p>{description}</p>}
     </li>
@@ -33,7 +33,7 @@ const { entries } = Astro.props
     max-width: var(--width-prose);
   }
 
-  li > p:nth-of-type(n + 2):not(.muted) {
+  .muted + p {
     margin-block-start: var(--space-2);
   }
 </style>

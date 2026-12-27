@@ -6,7 +6,8 @@ problem: A language model cannot know what is in a private document, and it may 
 contentStatus: published
 featured: true
 order: 2
-technologies: [Python, FastAPI, BM25, Semantic embeddings, Reciprocal Rank Fusion, LLM API]
+technologies:
+  [Python, FastAPI, PostgreSQL, pgvector, PyMuPDF, Sentence Transformers, OpenAI API, Docker]
 architecture:
   caption: From question to answer. Two different searches run over the ingested documents, and their rankings are merged before the model is called.
   stages:
@@ -28,9 +29,13 @@ architecture:
 
 EventWise AI answers questions about documents a user provides. It is a Python application built with FastAPI, and it uses retrieval-augmented generation: search first, generate second.
 
+I developed it for the Hartree Centre Cardiff Hub AI Pollination Student Competition. Its index holds more than 10,500 document chunks.
+
 ## Ingesting documents
 
-PDF and DOCX files store text very differently. A PDF describes where characters sit on a page, while a DOCX file describes paragraphs and structure. Both have to be turned into plain text that can be searched.
+PDF and DOCX files store text very differently. A PDF describes where characters sit on a page, while a DOCX file describes paragraphs and structure. The pipeline extracts text, tables and figures from both, and stores the results.
+
+Indexing is incremental, so existing documents are not processed again when new ones arrive. Duplicate detection is safe under concurrency: the same file uploaded twice at once is still recognised.
 
 This step sets the ceiling for everything after it. Text that is lost or scrambled during ingestion cannot be retrieved, and so cannot support an answer.
 
@@ -52,7 +57,13 @@ A passage ranked well by both searches rises to the top. One found by only a sin
 
 ## Holding a conversation
 
-Follow-up questions such as "and what about the second one?" make no sense alone. The application manages conversation context so that a follow-up can be understood in light of what came before. That context shares limited space with the retrieved text, so it has to be managed instead of growing without end.
+Follow-up questions such as "and what about the second one?" make no sense alone. The application manages conversation context so that a follow-up can be understood in light of what came before. That context shares limited space with the retrieved text, so it has a configurable budget. Conversations are stored, older parts are summarised step by step, and relevant earlier messages can be retrieved.
+
+## Checking the result
+
+- **Citations are validated,** so an answer's references are checked and not taken on trust.
+- **Failures are handled.** The application recovers when a model call fails, and it monitors API cost.
+- **Behaviour is tested** by 236 passing automated tests, plus browser tests with Playwright.
 
 ## Scope and limits
 

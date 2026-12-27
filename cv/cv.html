@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- Source of public/Alibek-Kerimov-CV.pdf. Public file: no phone number or home address. -->
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alibek Kerimov, CV</title>
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      @page {
+        size: A4;
+        margin: 10mm 15mm;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          8.9pt / 1.34 Archivo,
+          sans-serif;
+        color: #14191a;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1 {
+        font-size: 23pt;
+        font-stretch: 116%;
+        font-weight: 660;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 11pt;
+        font-stretch: 112%;
+        margin: 10pt 0 5pt;
+        padding-top: 4pt;
+        border-top: 1pt solid #14191a;
+        break-after: avoid;
+      }
+      h3 {
+        font-size: 9.8pt;
+        break-after: avoid;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12pt;
+      }
+      section > * + h3,
+      section > * + .row {
+        margin-top: 6pt;
+      }
+      ul {
+        padding-left: 11pt;
+        margin-top: 2pt;
+      }
+      li {
+        margin-top: 1.5pt;
+        break-inside: avoid;
+      }
+      li::marker {
+        color: #b0271b;
+      }
+      .stack {
+        margin-top: 2pt;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Alibek Kerimov</h1>
+    <p>
+      Cardiff, UK | <a href="mailto:alibek010299@gmail.com">alibek010299@gmail.com</a> |
+      <a href="https://www.linkedin.com/in/alibek-kerimov">linkedin.com/in/alibek-kerimov</a> |
+      <a href="https://github.com/archila99">github.com/archila99</a>
+    </p>
+    <p>Authorised to work in the UK without sponsorship</p>
+
+    <section>
+      <h2>Professional experience</h2>
+      <div class="row">
+        <h3>InterProbe, Ankara, Turkey</h3>
+        <p>02/2024 – 01/2025</p>
+      </div>
+      <ul>
+        <li>
+          Contributed to a large-scale geospatial analytics platform, developing backend query
+          functionality for spatiotemporal datasets containing advertising identifiers (ADIDs),
+          latitude, longitude and timestamps.
+        </li>
+        <li>
+          Implemented spatial and temporal search workflows, validating user-defined geographic
+          boundaries and date ranges, and retrieving matching records through internally developed
+          query tools.
+        </li>
+        <li>
+          Supported advanced analytical workflows, including refining search results and combining
+          multiple queries for further geospatial analysis.
+        </li>
+        <li>
+          Investigated and resolved data inconsistencies across ingestion and transformation
+          pipelines by analysing logs, query outputs and processing workflows in an on-premises
+          environment.
+        </li>
+        <li>
+          Collaborated within an Agile development team, participating in sprint planning and
+          retrospectives, working with user stories and tracking technical issues to deliver backend
+          improvements.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Personal projects</h2>
+      <h3>Eventora: event and ticketing platform</h3>
+      <p>
+        Full-stack event and ticketing platform built around secure authentication, concurrent
+        reservations and transactional consistency.
+      </p>
+      <ul>
+        <li>
+          Developed reservation and purchasing workflows using PostgreSQL transactions and row-level
+          locking to prevent race conditions during concurrent purchases.
+        </li>
+        <li>
+          Built cookie-based authentication with email verification and role-based access control.
+        </li>
+        <li>
+          Implemented automated reservation expiry, audit logging and transactional account
+          workflows, then containerised and deployed the application.
+        </li>
+      </ul>
+      <p class="stack">
+        <b>Tech stack:</b> Node.js, Express, TypeScript, PostgreSQL, Prisma, React, Docker
+      </p>
+
+      <h3>EventWise AI: AI-powered document knowledge management</h3>
+      <p>
+        AI-powered document knowledge management application developed for the Hartree Centre
+        Cardiff Hub AI Pollination Student Competition.
+      </p>
+      <ul>
+        <li>
+          Developed a document processing pipeline to extract text, tables and figures from PDF and
+          DOCX files, with persistent storage, incremental indexing and concurrency-safe duplicate
+          detection.
+        </li>
+        <li>
+          Implemented hybrid retrieval combining BM25 and Sentence Transformers embeddings with
+          Reciprocal Rank Fusion (RRF), supporting retrieval-augmented generation (RAG) across
+          10,500+ indexed document chunks.
+        </li>
+        <li>
+          Developed code-aware question answering with persistent conversation memory, incremental
+          summarisation, historical message retrieval and configurable context budgets.
+        </li>
+        <li>
+          Integrated OpenAI models with citation validation, failure recovery and API cost
+          monitoring, with system reliability evaluated through 236 passing automated tests and
+          Playwright browser testing.
+        </li>
+      </ul>
+      <p class="stack">
+        <b>Tech stack:</b> Python, FastAPI, PostgreSQL, pgvector, PyMuPDF, Sentence Transformers,
+        OpenAI API, Docker, pytest, Playwright
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="row">
+        <h3>MSc Software Engineering, Cardiff University, Cardiff, UK</h3>
+        <p>Expected 2027</p>
+      </div>
+      <p>
+        Practice-focused programme at the National Software Academy, developing software engineering
+        skills through Java programming, team-based development and real-client projects.
+      </p>
+      <p>
+        <b>Relevant modules:</b> Agile Software Development, DevOps, Programming Principles and
+        Practice, Web Applications, Manipulating and Exploiting Data
+      </p>
+      <div class="row">
+        <h3>BSc Architecture, Bilkent University, Ankara, Turkey</h3>
+        <p>2022</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical skills</h2>
+      <p><b>Languages:</b> Python, TypeScript, JavaScript, Java, SQL</p>
+      <p><b>Frameworks and libraries:</b> FastAPI, Express, Spring Boot, React</p>
+      <p>
+        <b>Databases and data access:</b> PostgreSQL, MariaDB, MySQL, SQLite, pgvector, Prisma, JDBC
+      </p>
+      <p><b>Tools and platforms:</b> Node.js, Docker, Git, GitHub, GitLab, GCP, Jira</p>
+      <p><b>Testing:</b> pytest, JUnit, Playwright, integration testing</p>
+      <p>
+        <b>Engineering practices:</b> REST APIs, Agile development, CI/CD, data processing,
+        concurrency, debugging
+      </p>
+    </section>
+  </body>
+</html>

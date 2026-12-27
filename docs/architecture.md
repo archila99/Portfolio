@@ -40,7 +40,7 @@ Publish only facts the owner has confirmed. Leave a field out if it is unknown.
 - `architecture` draws a flow diagram. It must match the implemented system.
 - Start headings in the body at `##`.
 
-**CV:** put the PDF in `public/`, for example `public/Alibek-Kerimov-CV.pdf`, and set `cvPath` in `src/data/profile.ts`. Links then appear in the navigation, Home, About and Contact. The build fails if the file is missing or is not a PDF. Check it for a phone number or home address first.
+**CV:** edit `cv/cv.html`, open it in Chrome and save it as `public/Alibek-Kerimov-CV.pdf` (no headers or footers, background graphics on). `cvPath` in `src/data/profile.ts` turns on the links in the navigation, Home, About and Contact. The build fails if the file is missing or is not a PDF. The file is public, so keep phone numbers and home addresses out of it, and keep its facts in step with the site.
 
 **Expertise:** each row in `src/data/expertise.ts` names the case studies that support it.
 

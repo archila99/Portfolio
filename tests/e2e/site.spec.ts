@@ -123,6 +123,7 @@ test('every internal link and anchor resolves', async ({ page, request }) => {
   const seen = new Set(['/'])
   for (const path of seen) {
     expect((await request.get(path)).status(), path).toBe(200)
+    if (path.endsWith('.pdf')) continue // Some browsers download it instead of opening it.
     await page.goto(path)
     const hrefs = await page
       .locator('a[href^="/"]')
@@ -267,9 +268,10 @@ test('copies the email address and announces it', async ({ page, context, browse
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('alibek010299@gmail.com')
 })
 
-test('CV links appear only when they work', async ({ page, request }) => {
+test('CV links work', async ({ page, request }) => {
   await page.goto('/about')
   const links = page.getByRole('link', { name: /\bCV\b/ })
+  expect(await links.count()).toBeGreaterThan(0)
   for (const link of await links.all()) {
     const response = await request.get((await link.getAttribute('href'))!)
     expect(response.status()).toBe(200)

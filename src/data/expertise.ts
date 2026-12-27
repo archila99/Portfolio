@@ -7,17 +7,23 @@ export const expertise = [
   },
   {
     area: 'Databases and transactions',
-    skills: ['PostgreSQL', 'MariaDB', 'Prisma ORM', 'JDBC', 'Row-level locking'],
-    evidence: ['eventora', 'trailtales'],
+    skills: ['PostgreSQL', 'pgvector', 'MariaDB', 'Prisma ORM', 'JDBC', 'Row-level locking'],
+    evidence: ['eventora', 'eventwise-ai', 'trailtales'],
   },
   {
     area: 'Application security',
-    skills: ['JWT access and refresh tokens', 'Role-based access control', 'Audit logging'],
+    skills: ['Cookie-based authentication', 'Role-based access control', 'Audit logging'],
     evidence: ['eventora'],
   },
   {
     area: 'AI and retrieval',
-    skills: ['Retrieval-augmented generation', 'BM25', 'Embeddings', 'Hybrid search'],
+    skills: [
+      'Retrieval-augmented generation',
+      'BM25',
+      'Sentence Transformers',
+      'Hybrid search',
+      'OpenAI API',
+    ],
     evidence: ['eventwise-ai'],
   },
   {
@@ -27,7 +33,7 @@ export const expertise = [
   },
   {
     area: 'Delivery',
-    skills: ['Docker', 'Automated testing', 'Agile development', 'Merge request review'],
-    evidence: ['eventora', 'trailtales'],
+    skills: ['Docker', 'pytest', 'Playwright', 'Agile development', 'Merge request review'],
+    evidence: ['eventora', 'eventwise-ai', 'trailtales'],
   },
 ] as const

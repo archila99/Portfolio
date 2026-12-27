@@ -1,9 +1,10 @@
 /**
- * Professional facts shown on the site. Everything here was confirmed by the owner on
- * 27 December 2026. Leave out anything unconfirmed.
+ * Professional facts shown on the site, confirmed by the owner on 27 December 2026. Leave out
+ * anything unconfirmed.
  */
 type Entry = {
-  title: string
+  /** Leave out if there is no confirmed title; the organisation is then the heading. */
+  title?: string
   organisation: string
   period?: string
   description?: string
@@ -31,23 +32,24 @@ export const profile: Profile = {
   location: 'Cardiff, United Kingdom',
   rightToWork: 'Authorised to work in the UK without sponsorship',
   email: 'alibek010299@gmail.com',
-  cvPath: null,
+  cvPath: '/Alibek-Kerimov-CV.pdf',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alibek-kerimov' },
     { label: 'GitHub', href: 'https://github.com/archila99' },
   ],
   experience: [
     {
-      title: 'Software development',
       organisation: 'InterProbe',
-      description: 'Worked on geospatial analytics and backend query functionality.',
+      period: 'February 2024 to January 2025, Ankara',
+      description:
+        'Worked on a large-scale geospatial analytics platform: backend queries that search location data by area and date, and investigating data inconsistencies across its processing pipelines.',
     },
   ],
   education: [
     {
       title: 'MSc Software Engineering',
       organisation: 'Cardiff University, National Software Academy',
-      period: '2026–2027',
+      period: 'Expected 2027',
     },
     {
       title: 'BSc Architecture',
