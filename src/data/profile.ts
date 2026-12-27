@@ -3,8 +3,7 @@
  * anything unconfirmed.
  */
 type Entry = {
-  /** Leave out if there is no confirmed title; the organisation is then the heading. */
-  title?: string
+  title: string
   organisation: string
   period?: string
   description?: string
@@ -28,7 +27,7 @@ export const profile: Profile = {
   name: 'Alibek Kerimov',
   headline: 'Backend-oriented full-stack software engineer',
   statement:
-    'I build reliable, maintainable applications from the database up: data models, transactional workflows, APIs and the interfaces that depend on them.',
+    'I build reliable, maintainable applications from the database up: data models, transactional workflows, APIs, interfaces and the infrastructure to host them.',
   location: 'Cardiff, United Kingdom',
   rightToWork: 'Authorised to work in the UK without sponsorship',
   email: 'alibek010299@gmail.com',
@@ -39,8 +38,9 @@ export const profile: Profile = {
   ],
   experience: [
     {
-      organisation: 'InterProbe',
-      period: 'February 2024 to January 2025, Ankara',
+      title: 'Developer',
+      organisation: 'InterProbe, Ankara, Turkey',
+      period: 'February 2024 – January 2025',
       description:
         'Worked on a large-scale geospatial analytics platform: backend queries that search location data by area and date, and investigating data inconsistencies across its processing pipelines.',
     },

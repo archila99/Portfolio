@@ -13,7 +13,7 @@
       }
       @page {
         size: A4;
-        margin: 10mm 15mm;
+        margin: 9mm 15mm;
       }
       * {
         margin: 0;
@@ -22,7 +22,7 @@
       }
       body {
         font:
-          8.9pt / 1.34 Archivo,
+          8.9pt / 1.3 Archivo,
           sans-serif;
         color: #14191a;
       }
@@ -31,16 +31,21 @@
         text-decoration: none;
       }
       h1 {
-        font-size: 23pt;
+        font-size: 20pt;
         font-stretch: 116%;
         font-weight: 660;
         line-height: 1.1;
         letter-spacing: -0.02em;
       }
+      .headline {
+        font-size: 11pt;
+        font-weight: 600;
+        margin: 1pt 0 2pt;
+      }
       h2 {
         font-size: 11pt;
         font-stretch: 112%;
-        margin: 10pt 0 5pt;
+        margin: 7pt 0 3pt;
         padding-top: 4pt;
         border-top: 1pt solid #14191a;
         break-after: avoid;
@@ -56,14 +61,14 @@
       }
       section > * + h3,
       section > * + .row {
-        margin-top: 6pt;
+        margin-top: 5pt;
       }
       ul {
         padding-left: 11pt;
         margin-top: 2pt;
       }
       li {
-        margin-top: 1.5pt;
+        margin-top: 1pt;
         break-inside: avoid;
       }
       li::marker {
@@ -76,6 +81,7 @@
   </head>
   <body>
     <h1>Alibek Kerimov</h1>
+    <p class="headline">Backend-oriented full-stack software engineer</p>
     <p>
       Cardiff, UK | <a href="mailto:alibek010299@gmail.com">alibek010299@gmail.com</a> |
       <a href="https://www.linkedin.com/in/alibek-kerimov">linkedin.com/in/alibek-kerimov</a> |
@@ -86,8 +92,8 @@
     <section>
       <h2>Professional experience</h2>
       <div class="row">
-        <h3>InterProbe, Ankara, Turkey</h3>
-        <p>02/2024 – 01/2025</p>
+        <h3>Developer | InterProbe | Ankara, Turkey</h3>
+        <p>February 2024 – January 2025</p>
       </div>
       <ul>
         <li>
@@ -134,7 +140,7 @@
         </li>
         <li>
           Implemented automated reservation expiry, audit logging and transactional account
-          workflows, then containerised and deployed the application.
+          workflows, and containerised the application with Docker.
         </li>
       </ul>
       <p class="stack">
@@ -171,6 +177,15 @@
         <b>Tech stack:</b> Python, FastAPI, PostgreSQL, pgvector, PyMuPDF, Sentence Transformers,
         OpenAI API, Docker, pytest, Playwright
       </p>
+
+      <h3>Self-hosted application infrastructure</h3>
+      <ul>
+        <li>
+          Configured and secured a Linux VPS as a hosting environment for several independently
+          deployed applications, using Nginx, SSH key authentication, custom domains and automated
+          HTTPS certificate renewal.
+        </li>
+      </ul>
     </section>
 
     <section>
@@ -180,8 +195,8 @@
         <p>Expected 2027</p>
       </div>
       <p>
-        Practice-focused programme at the National Software Academy, developing software engineering
-        skills through Java programming, team-based development and real-client projects.
+        Practice-focused programme at the National Software Academy, with Java programming,
+        team-based development and real-client projects.
       </p>
       <p>
         <b>Relevant modules:</b> Agile Software Development, DevOps, Programming Principles and
@@ -200,7 +215,9 @@
       <p>
         <b>Databases and data access:</b> PostgreSQL, MariaDB, MySQL, SQLite, pgvector, Prisma, JDBC
       </p>
-      <p><b>Tools and platforms:</b> Node.js, Docker, Git, GitHub, GitLab, GCP, Jira</p>
+      <p>
+        <b>Tools and platforms:</b> Node.js, Docker, Git, GitHub, GitLab, GCP, Jira, Linux, Nginx
+      </p>
       <p><b>Testing:</b> pytest, JUnit, Playwright, integration testing</p>
       <p>
         <b>Engineering practices:</b> REST APIs, Agile development, CI/CD, data processing,
