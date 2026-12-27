@@ -26,6 +26,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Chrome is preinstalled on the runner.
+      - run: npx playwright install --with-deps firefox webkit
       - run: npm run test:e2e
-      # Fails on critical advisories only; see docs/architecture.md for accepted ones.
-      - run: npm audit --audit-level=critical
+      # Rejects high and critical advisories.
+      - run: npm audit --audit-level=high

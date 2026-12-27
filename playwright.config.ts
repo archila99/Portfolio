@@ -8,8 +8,13 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
-  // Uses the installed Google Chrome, which GitHub's Ubuntu runners also provide.
-  use: { baseURL: externalUrl ?? localUrl, channel: 'chrome' },
+  use: { baseURL: externalUrl ?? localUrl },
+  projects: [
+    // The installed Google Chrome, which GitHub's Ubuntu runners also provide.
+    { name: 'chrome', use: { browserName: 'chromium', channel: 'chrome' } },
+    { name: 'firefox', use: { browserName: 'firefox' } },
+    { name: 'webkit', use: { browserName: 'webkit' } },
+  ],
   ...(externalUrl
     ? {}
     : {
