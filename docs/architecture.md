@@ -36,7 +36,8 @@ Publish only facts the owner has confirmed. Leave a field out if it is unknown.
 
 - `contentStatus: in-preparation` is a draft. No page is built and nothing links to it.
 - `contentStatus: published` requires `problem`, `category`, `technologies` and body text, or the build fails.
-- `role`, `projectStatus`, `team`, dates, `repositoryUrl` and `demoUrl` are optional. Dates are written as `YYYY-MM`.
+- `demoUrl` is the intended address. It becomes a link only when `demoLive` is `true`; set that after checking the deployed application.
+- `role`, `projectStatus`, `team`, dates and `repositoryUrl` are optional. Dates are written as `YYYY-MM`.
 - `architecture` draws a flow diagram. It must match the implemented system.
 - Start headings in the body at `##`.
 

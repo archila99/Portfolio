@@ -6,6 +6,10 @@ const caseStudies = [
   { path: '/projects/eventora', heading: 'Eventora' },
   { path: '/projects/eventwise-ai', heading: 'EventWise AI' },
   { path: '/projects/trailtales', heading: 'TrailTales' },
+  {
+    path: '/projects/self-hosted-infrastructure',
+    heading: 'Self-Hosted Application Infrastructure',
+  },
 ]
 const indexable = [
   { path: '/', heading: 'Alibek Kerimov' },
@@ -109,7 +113,10 @@ test('sitemap lists exactly the indexable pages', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toContain(`${origin}/sitemap.xml`)
 })
 
-test('the game, the 404 page and drafts stay out of search', async ({ page, request }) => {
+test('the game, the 404 page and withdrawn projects stay out of search', async ({
+  page,
+  request,
+}) => {
   for (const { path } of hidden) {
     await page.goto(path)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
@@ -303,4 +310,36 @@ test.describe('without JavaScript', () => {
     await page.goto('/game')
     await expect(page.getByText('Snake needs JavaScript to run.')).toBeVisible()
   })
+})
+
+test('featured projects appear in the agreed order on Home and Projects', async ({ page }) => {
+  for (const path of ['/', '/projects']) {
+    await page.goto(path)
+    const links = await page
+      .locator('main article h3 a')
+      .evaluateAll((all) => all.map((link) => link.getAttribute('href')))
+    expect(links).toEqual(caseStudies.map((study) => study.path))
+  }
+})
+
+test('applications that are not deployed are never presented as live', async ({ page }) => {
+  for (const path of ['/projects/eventora', '/projects/eventwise-ai']) {
+    await page.goto(path)
+    await expect(page.getByText('Not deployed yet')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Live demo' })).toHaveCount(0)
+  }
+  await page.goto('/projects/self-hosted-infrastructure')
+  const section = (name: string) =>
+    page.locator('section').filter({ has: page.getByRole('heading', { name, exact: true }) })
+  await expect(section('In place')).not.toContainText('deployment')
+  for (const name of ['Portfolio', 'Eventora', 'EventWise AI']) {
+    await expect(section('Planned')).toContainText(`${name} deployment`)
+  }
+})
+
+test('the infrastructure page reveals no addresses, accounts or server paths', async ({ page }) => {
+  await page.goto('/projects/self-hosted-infrastructure')
+  const html = await page.content()
+  expect(html).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b/)
+  expect(html).not.toMatch(/\/etc\/|\/var\/|\/home\/|ssh \w+@|BEGIN [A-Z ]*KEY/)
 })

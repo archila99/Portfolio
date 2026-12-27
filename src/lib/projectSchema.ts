@@ -23,6 +23,8 @@ const stage = z.strictObject({
 export const projectSchema = z
   .strictObject({
     title: text,
+    /** Used where space is tight. */
+    shortTitle: text.optional(),
     summary: text,
     contentStatus: z.enum(['in-preparation', 'published']),
     category: text.optional(),
@@ -38,11 +40,14 @@ export const projectSchema = z
     /** Drawn as a flow diagram. Must describe the implemented system. */
     architecture: z.strictObject({ caption: text, stages: z.array(stage).min(2) }).optional(),
     /** A hand-built figure shown with the case study. */
-    figure: z.enum(['ticket-lock']).optional(),
+    figure: z.enum(['ticket-lock', 'infrastructure']).optional(),
     featured: z.boolean().default(false),
     order: z.number().int().default(100),
     repositoryUrl: httpsUrl.optional(),
+    /** Intended address. It is linked only once demoLive is true. */
     demoUrl: httpsUrl.optional(),
+    /** Set to true only after checking that the deployed application works. */
+    demoLive: z.boolean().default(false),
   })
   .superRefine((project, ctx) => {
     const fail = (field: string, message: string) =>
@@ -52,6 +57,10 @@ export const projectSchema = z
       if (!project.problem) fail('problem', 'Required to publish')
       if (!project.category) fail('category', 'Required to publish')
       if (project.technologies.length === 0) fail('technologies', 'Required to publish')
+    }
+    if (project.demoLive && !project.demoUrl) fail('demoUrl', 'Required when demoLive is true')
+    if (project.projectStatus === 'live' && !project.demoLive) {
+      fail('projectStatus', 'Only a project with demoLive can have the status live')
     }
     if (project.endDate && (!project.startDate || project.endDate < project.startDate)) {
       fail('endDate', 'Must have a startDate and not precede it')

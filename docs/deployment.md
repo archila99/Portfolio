@@ -47,6 +47,15 @@ Cloudflare can follow these headers. It does not cache HTML by default.
 
 The existing web root is `/var/www/portfolio`, so the first release must also change Nginx's `root` to `/var/www/portfolio/current`.
 
+## Showing what is live
+
+The infrastructure case study and the demo links follow two settings. Change them only when they are true:
+
+- `portfolioLive` in `src/data/site.ts`: set to `true` in the build that is deployed first.
+- `demoLive` in `src/content/projects/eventora.md` and `eventwise-ai.md`: set to `true` after checking that the application works at its address.
+
+Update the "not deployed yet" test in `tests/e2e/site.spec.ts` at the same time.
+
 ## Rollback
 
 Repeat step 2 with the previous release directory. No rebuild or Nginx reload is needed. If HTML is ever cached at Cloudflare, purge it afterwards.

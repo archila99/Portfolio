@@ -5,6 +5,8 @@ summary: An application that answers questions about PDF and DOCX files by findi
 problem: A language model cannot know what is in a private document, and it may answer confidently anyway. The application has to find the evidence before it generates an answer.
 contentStatus: published
 featured: true
+demoUrl: https://eventwise.alibekkerimov.dev
+demoLive: false
 order: 2
 technologies:
   [Python, FastAPI, PostgreSQL, pgvector, PyMuPDF, Sentence Transformers, OpenAI API, Docker]

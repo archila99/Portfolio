@@ -36,4 +36,9 @@ export const expertise = [
     skills: ['Docker', 'pytest', 'Playwright', 'Agile development', 'Merge request review'],
     evidence: ['eventora', 'eventwise-ai', 'trailtales'],
   },
+  {
+    area: 'Infrastructure',
+    skills: ['Linux administration', 'Nginx', 'SSH hardening', 'DNS', 'HTTPS certificates'],
+    evidence: ['self-hosted-infrastructure'],
+  },
 ] as const

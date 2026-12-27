@@ -1,0 +1,280 @@
+---
+import { portfolioLive } from '../data/site'
+import { getProjects } from '../lib/projects'
+
+interface Props {
+  /** Adds the lists of what is in place and what is planned. */
+  detailed?: boolean
+}
+
+const { detailed = false } = Astro.props
+
+const projects = await getProjects()
+const isLive = (id: string) => projects.find((project) => project.id === id)?.data.demoLive ?? false
+
+const routes = [
+  {
+    host: 'alibekkerimov.dev',
+    live: portfolioLive,
+    name: 'Portfolio',
+    boxes: [{ label: 'Astro portfolio', detail: 'Static files, read straight from disk' }],
+  },
+  {
+    host: 'eventora.alibekkerimov.dev',
+    live: isLive('eventora'),
+    name: 'Eventora',
+    boxes: [
+      { label: 'Eventora', detail: 'Application containers' },
+      { label: 'PostgreSQL', detail: 'Persistent storage' },
+    ],
+  },
+  {
+    host: 'eventwise.alibekkerimov.dev',
+    live: isLive('eventwise-ai'),
+    name: 'EventWise AI',
+    boxes: [
+      { label: 'EventWise AI', detail: 'Application containers' },
+      { label: 'PostgreSQL with pgvector', detail: 'Persistent storage' },
+    ],
+  },
+]
+
+const allLive = routes.every(({ live }) => live)
+
+const inPlace = [
+  'Ubuntu 24.04 LTS server',
+  'SSH sign-in by key only',
+  'Direct root login disabled',
+  'Nginx web server and reverse proxy',
+  'Domain and application subdomains',
+  'HTTPS with automatic certificate renewal',
+  ...routes.filter(({ live }) => live).map(({ name }) => `${name} deployment`),
+]
+const planned = [
+  ...routes.filter(({ live }) => !live).map(({ name }) => `${name} deployment`),
+  'Versioned releases and rollback',
+  'Cloudflare content delivery network',
+]
+---
+
+<figure>
+  <div class="diagram">
+    <div class="outside">
+      <p class="box">
+        <strong>Visitor</strong>
+        <span>Opens an address in a browser</span>
+      </p>
+      <span class="arrow across" aria-hidden="true"></span>
+      <p class="box">
+        <strong>Domain and DNS</strong>
+        <span>Gives the browser the server’s address</span>
+      </p>
+    </div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="server">
+      <p class="label">Virtual private server</p>
+      <p class="box">
+        <strong>Nginx</strong>
+        <span>Ends HTTPS, then routes each request by host name</span>
+      </p>
+      <ul class="routes">
+        {routes.map(({ host, live, boxes }) => (
+          <li>
+            <span class="arrow" aria-hidden="true" />
+            <p class="label host">{host}</p>
+            {boxes.map(({ label, detail }, i) => (
+              <>
+                {i > 0 && <span class="arrow" aria-hidden="true" />}
+                <p class:list={['box', { planned: !live }]}>
+                  <strong>{label}</strong>
+                  <span>{detail}</span>
+                  {!live && <span class="visually-hidden">(planned)</span>}
+                </p>
+              </>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <figcaption>
+    How a request reaches each application.
+    {!allLive && ' Hatched parts are designed but not deployed yet.'}
+  </figcaption>
+</figure>
+
+{detailed && (
+  <div class="status">
+    <section>
+      <h2>In place</h2>
+      <ul class="items">
+        {inPlace.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>Planned</h2>
+      <ul class="items">
+        {planned.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  </div>
+)}
+
+<style>
+  figure {
+    container-type: inline-size;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  .box {
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+  }
+
+  .box strong,
+  .box span {
+    display: block;
+    width: fit-content;
+  }
+
+  .box strong {
+    font-weight: 650;
+  }
+
+  .box span {
+    margin-block-start: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  /* Hatching marks what is waiting, as it does in the ticket diagram. */
+  .planned {
+    border-style: dashed;
+    background: repeating-linear-gradient(135deg, transparent 0 6px, var(--color-border) 6px 7px)
+      var(--color-surface);
+  }
+
+  .planned :is(strong, span) {
+    padding-inline: 0.3rem;
+    margin-inline-start: -0.3rem;
+    background: var(--color-surface);
+  }
+
+  .box .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .label {
+    font-stretch: var(--width-label);
+    color: var(--color-text-muted);
+  }
+
+  .server {
+    padding: var(--space-3);
+    border: 2px solid var(--color-rule);
+  }
+
+  .server > .label {
+    margin-block-end: var(--space-2);
+  }
+
+  .host {
+    margin-block: var(--space-1) var(--space-2);
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+
+  .routes {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .arrow {
+    position: relative;
+    display: block;
+    width: 2px;
+    height: var(--space-6);
+    margin-inline-start: 1.5rem;
+    background: var(--color-accent);
+  }
+
+  .arrow::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: -4px;
+    border: 5px solid transparent;
+    border-block-start: 8px solid var(--color-accent);
+    border-block-end: 0;
+  }
+
+  figcaption {
+    margin-block-start: var(--space-3);
+    max-width: var(--width-prose);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+  }
+
+  @container (min-width: 36rem) {
+    .outside {
+      display: grid;
+      grid-template-columns: 1fr var(--space-8) 1fr;
+      align-items: stretch;
+    }
+
+    .across {
+      width: var(--space-8);
+      height: 2px;
+      margin: 0;
+      align-self: center;
+    }
+
+    .across::after {
+      inset-block: -4px auto;
+      inset-inline: auto 0;
+      border: 5px solid transparent;
+      border-inline-start: 8px solid var(--color-accent);
+      border-inline-end: 0;
+    }
+
+    .routes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .status {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .status h2 {
+    font-size: var(--text-lg);
+  }
+
+  .items {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .items li {
+    padding-block: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 40rem) {
+    .status {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

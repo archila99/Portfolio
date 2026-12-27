@@ -10,7 +10,7 @@ const rows = expertise.map(({ area, skills, evidence }) => ({
   evidence: evidence.map((id) => {
     const project = projects.find((entry) => entry.id === id)
     if (!project) throw new Error(`Expertise "${area}" refers to unpublished project "${id}"`)
-    return { id, title: project.data.title }
+    return { id, title: project.data.shortTitle ?? project.data.title }
   }),
 }))
 ---

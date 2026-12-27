@@ -1,6 +1,6 @@
 ---
 title: TrailTales
-category: Client project, built in a team
+category: Client software engineering project
 summary: A visitor trail application where families follow a mapped route, scan QR codes at checkpoints and collect points along the way.
 problem: A trail happens outdoors, but its map, progress and points live in software. Each scan has to update what the visitor sees and what the system records, without the two drifting apart.
 contentStatus: published

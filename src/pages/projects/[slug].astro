@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content'
 import FlowDiagram from '../../components/FlowDiagram.astro'
+import Infrastructure from '../../components/Infrastructure.astro'
 import TicketLock from '../../components/TicketLock.astro'
 import TitleBlock from '../../components/TitleBlock.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
@@ -37,6 +38,7 @@ const facts = [
   { term: 'Status', value: data.projectStatus && statusLabels[data.projectStatus] },
   { term: 'Dates', value: data.startDate && formatPeriod(data.startDate, data.endDate) },
   { term: 'Built with', value: data.technologies.join(', ') },
+  { term: 'Public demo', value: data.demoUrl && !data.demoLive ? 'Not deployed yet' : undefined },
 ]
 ---
 
@@ -50,9 +52,9 @@ const facts = [
     <div class="layout section">
       <aside class="stack" aria-label="Project details">
         <TitleBlock facts={facts} />
-        {(data.repositoryUrl || data.demoUrl) && (
+        {(data.repositoryUrl || data.demoLive) && (
           <p class="actions">
-            {data.demoUrl && <a href={data.demoUrl}>Live demo</a>}
+            {data.demoLive && <a href={data.demoUrl}>Live demo</a>}
             {data.repositoryUrl && <a href={data.repositoryUrl}>Source code</a>}
           </p>
         )}
@@ -70,6 +72,7 @@ const facts = [
       <div class="body">
         {data.architecture && <FlowDiagram {...data.architecture} />}
         {data.figure === 'ticket-lock' && <TicketLock detailed />}
+        {data.figure === 'infrastructure' && <Infrastructure detailed />}
         <div class="prose">
           <Content />
         </div>

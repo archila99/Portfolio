@@ -13,3 +13,6 @@ export const primaryNav = [
   { href: '/projects', label: 'Projects' },
   { href: '/contact', label: 'Contact' },
 ] as const
+
+/** Set to true in the release that is deployed, so the infrastructure page shows it as in place. */
+export const portfolioLive = false

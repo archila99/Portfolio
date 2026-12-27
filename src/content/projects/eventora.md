@@ -5,6 +5,8 @@ summary: A full-stack ticketing platform that uses database transactions and row
 problem: When two people try to buy the last ticket at the same moment, checking that it is free and recording the sale must behave as a single step.
 contentStatus: published
 featured: true
+demoUrl: https://eventora.alibekkerimov.dev
+demoLive: false
 order: 1
 technologies: [Node.js, Express, TypeScript, PostgreSQL, Prisma ORM, React, Docker]
 figure: ticket-lock
@@ -58,9 +60,22 @@ There are other ways to prevent overselling. Each has a cost.
 
 Row-level locking suits ticketing because conflicts are expected, not rare: demand gathers around the same few events. The lock covers only the rows involved, so buyers of other tickets are not held up. It also makes short transactions important, since every moment a lock is held is a moment someone else waits.
 
+## How authentication changed
+
+The first version used JSON Web Tokens (JWTs): an access token to call the API, and a refresh token that was replaced each time it was used. While preparing Eventora for production, that design was replaced with cookie-based authentication.
+
+Both approaches are sound when built carefully. They put the work, and the risk, in different places:
+
+| Question                  | Tokens handled by the client                                         | Cookies handled by the browser                                                     |
+| ------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Who holds the credential? | Often page code, where a malicious script could read it              | The browser, which can keep it out of reach of scripts                             |
+| How is it sent?           | Client code attaches it to each request                              | The browser attaches it, so requests forged by other sites must be guarded against |
+| Who renews it?            | The client, including when several requests need a new token at once | The server, by setting a new cookie                                                |
+
+For an application used only through its own website, letting the browser do this work leaves less security code in the client. The table compares the approaches in general and does not list Eventora's exact settings.
+
 ## Access and accountability
 
-- **Cookie-based authentication.** The browser sends a cookie with each request, and the API uses it to identify the user.
 - **Email verification.** Accounts confirm their email address.
 - **Role-based access control.** What someone may do depends on their role: administrator, artist or user.
 - **Audit logging.** Important actions are recorded so they can be traced later.

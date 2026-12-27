@@ -47,6 +47,18 @@ describe('projectSchema', () => {
     expect(failedFields({ ...dated, projectStatus: 'completed', endDate: '2024-07' })).toEqual([])
   })
 
+  it('allows a project to be called live only with a checked address', () => {
+    const demoUrl = 'https://example.com'
+    expect(failedFields({ ...published, demoUrl })).toEqual([])
+    expect(failedFields({ ...published, demoLive: true })).toEqual(['demoUrl'])
+    expect(failedFields({ ...published, demoUrl, projectStatus: 'live' })).toEqual([
+      'projectStatus',
+    ])
+    expect(failedFields({ ...published, demoUrl, demoLive: true, projectStatus: 'live' })).toEqual(
+      [],
+    )
+  })
+
   it('rejects blank text, unsafe URLs and unknown fields', () => {
     expect(failedFields({ ...published, role: '  ' })).toEqual(['role'])
     expect(failedFields({ ...published, demoUrl: 'javascript:alert(1)' })).toEqual(['demoUrl'])
