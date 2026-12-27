@@ -1,6 +1,7 @@
 import { GRID_SIZE, isSamePos, tick, type Direction, type Position } from './snakeLogic'
 
 const TICK_MS = 150
+const SWIPE_PX = 24
 
 const OPPOSITE: Record<Direction, Direction> = {
   up: 'down',
@@ -16,15 +17,29 @@ const KEYS: Record<string, Direction> = {
   ArrowRight: 'right',
 }
 
-function randomFood(snake: Position[]): Position {
-  let food: Position
-  do {
-    food = {
-      x: Math.floor(Math.random() * GRID_SIZE),
-      y: Math.floor(Math.random() * GRID_SIZE),
+type Phase = 'idle' | 'playing' | 'paused' | 'over'
+
+const MAIN_LABEL: Record<Phase, string> = {
+  idle: 'Play',
+  playing: 'Pause',
+  paused: 'Resume',
+  over: 'Play again',
+}
+
+/** A free square chosen at random, or null when the snake fills the board. */
+export function placeFood(snake: Position[]): Position | null {
+  const free: Position[] = []
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (!snake.some((segment) => isSamePos(segment, { x, y }))) free.push({ x, y })
     }
-  } while (snake.some((segment) => isSamePos(segment, food)))
-  return food
+  }
+  return free[Math.floor(Math.random() * free.length)] ?? null
+}
+
+/** The next direction, ignoring a turn straight back into the snake. */
+export function steer(current: Direction, wanted: Direction): Direction {
+  return wanted === OPPOSITE[current] ? current : wanted
 }
 
 /** DOM adapter for the rules in snakeLogic.ts. */
@@ -36,18 +51,19 @@ export function mountSnake(root: HTMLElement): void {
   }
 
   const scoreEl = find('[data-score]')
-  const lengthEl = find('[data-length]')
-  const messageEl = find('[data-message]')
-  const playBtn = find<HTMLButtonElement>('[data-action="play"]')
-  const pauseBtn = find<HTMLButtonElement>('[data-action="pause"]')
+  const statusEl = find('[data-status]')
+  const board = find('[data-board]')
+  // One button for play, pause and resume, so keyboard focus is never lost.
+  const mainBtn = find<HTMLButtonElement>('[data-action="main"]')
   const restartBtn = find<HTMLButtonElement>('[data-action="restart"]')
 
   const cells = Array.from({ length: GRID_SIZE * GRID_SIZE }, () => document.createElement('div'))
-  find('[data-board]').replaceChildren(...cells)
+  board.replaceChildren(...cells)
 
-  let phase: 'idle' | 'playing' | 'paused' | 'over' = 'idle'
-  let snake: Position[] = [{ x: 10, y: 10 }]
-  let food = randomFood(snake)
+  const start: Position[] = [{ x: 10, y: 10 }]
+  let phase: Phase = 'idle'
+  let snake = start
+  let food = placeFood(snake)
   let direction: Direction = 'right'
   let nextDirection: Direction = 'right'
   let score = 0
@@ -55,83 +71,109 @@ export function mountSnake(root: HTMLElement): void {
 
   function render() {
     const snakeCells = new Set(snake.map(({ x, y }) => y * GRID_SIZE + x))
-    const foodCell = food.y * GRID_SIZE + food.x
+    const foodCell = food ? food.y * GRID_SIZE + food.x : -1
     cells.forEach((cell, i) => {
-      cell.className = snakeCells.has(i) ? 'game-snake' : i === foodCell ? 'game-food' : ''
+      cell.className = snakeCells.has(i) ? 'is-snake' : i === foodCell ? 'is-food' : ''
     })
     scoreEl.textContent = String(score)
-    lengthEl.textContent = String(snake.length)
-
-    const active = phase === 'playing' || phase === 'paused'
-    playBtn.hidden = phase !== 'idle'
-    pauseBtn.hidden = !active
-    pauseBtn.textContent = phase === 'paused' ? 'Resume' : 'Pause'
-    restartBtn.hidden = phase === 'idle'
-    restartBtn.classList.toggle('game-btn-danger', phase === 'over')
-
-    messageEl.hidden = phase !== 'paused' && phase !== 'over'
-    messageEl.classList.toggle('game-message-danger', phase === 'over')
-    messageEl.textContent =
-      phase === 'over'
-        ? 'Game over. Tap Restart to play again.'
-        : 'Paused. Tap Resume or press Space.'
+    mainBtn.textContent = MAIN_LABEL[phase]
+    if (document.activeElement === restartBtn && phase !== 'paused') mainBtn.focus()
+    restartBtn.hidden = phase !== 'paused'
   }
 
-  function step() {
-    direction = nextDirection
-    const result = tick(snake, food, direction)
-    if (result.gameOver) {
-      setPhase('over')
-      return
-    }
-    snake = result.newSnake
-    if (result.ateFood) {
-      score += 1
-      food = randomFood(snake)
-    }
-    render()
-  }
-
-  function setPhase(next: typeof phase) {
+  function setPhase(next: Phase, message: string) {
     phase = next
+    statusEl.textContent = message
     window.clearInterval(timer)
     if (phase === 'playing') timer = window.setInterval(step, TICK_MS)
     render()
   }
 
-  function togglePause() {
-    if (phase === 'playing') setPhase('paused')
-    else if (phase === 'paused') setPhase('playing')
+  function step() {
+    if (!food) return
+    direction = nextDirection
+    const result = tick(snake, food, direction)
+    if (result.gameOver) {
+      setPhase('over', `Game over. Score: ${score}.`)
+      return
+    }
+    snake = result.newSnake
+    if (result.ateFood) {
+      score += 1
+      food = placeFood(snake)
+      statusEl.textContent = `Score: ${score}.`
+      if (!food) {
+        setPhase('over', `You filled the board. Score: ${score}.`)
+        return
+      }
+    }
+    render()
+  }
+
+  function newGame() {
+    snake = start
+    food = placeFood(snake)
+    direction = nextDirection = 'right'
+    score = 0
+    setPhase('playing', 'Playing.')
+  }
+
+  function pause() {
+    if (phase === 'playing') setPhase('paused', 'Paused.')
+  }
+
+  function toggle() {
+    if (phase === 'playing') pause()
+    else if (phase === 'paused') setPhase('playing', 'Playing.')
+    else newGame()
   }
 
   function turn(to: Direction) {
-    if (phase !== 'over' && direction !== OPPOSITE[to]) nextDirection = to
+    if (phase === 'playing') nextDirection = steer(direction, to)
   }
 
-  playBtn.addEventListener('click', () => setPhase('playing'))
-  pauseBtn.addEventListener('click', togglePause)
-  restartBtn.addEventListener('click', () => {
-    snake = [{ x: 10, y: 10 }]
-    food = randomFood(snake)
-    direction = nextDirection = 'right'
-    score = 0
-    setPhase('playing')
-  })
+  mainBtn.addEventListener('click', toggle)
+  restartBtn.addEventListener('click', newGame)
 
   root.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((button) => {
     button.addEventListener('click', () => turn(button.dataset['dir'] as Direction))
   })
 
-  // Known defects carried over from the React version are listed in docs/snake.md.
+  let swipeFrom: { x: number; y: number } | null = null
+  board.addEventListener('pointerdown', (event) => {
+    swipeFrom = { x: event.clientX, y: event.clientY }
+    board.setPointerCapture(event.pointerId)
+  })
+  board.addEventListener('pointermove', (event) => {
+    if (!swipeFrom) return
+    const dx = event.clientX - swipeFrom.x
+    const dy = event.clientY - swipeFrom.y
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_PX) return
+    if (Math.abs(dx) > Math.abs(dy)) turn(dx > 0 ? 'right' : 'left')
+    else turn(dy > 0 ? 'down' : 'up')
+    swipeFrom = { x: event.clientX, y: event.clientY }
+  })
+  const endSwipe = () => (swipeFrom = null)
+  board.addEventListener('pointerup', endSwipe)
+  board.addEventListener('pointercancel', endSwipe)
+
   window.addEventListener('keydown', (event) => {
-    if (phase === 'over') return
-    if (event.key === ' ') {
-      event.preventDefault()
-      togglePause()
-      return
-    }
+    if (event.ctrlKey || event.metaKey || event.altKey) return
     const to = KEYS[event.key]
-    if (to && phase !== 'paused') turn(to)
+    if (to && phase === 'playing') {
+      event.preventDefault() // Stops the page scrolling during play only.
+      turn(to)
+    }
+    // A focused button or link already responds to Space itself.
+    const onControl = event.target instanceof Element && event.target.closest('button, a')
+    if (event.key === ' ' && !onControl && (phase === 'playing' || phase === 'paused')) {
+      event.preventDefault()
+      toggle()
+    }
+  })
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause()
   })
 
   render()

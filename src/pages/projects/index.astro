@@ -1,44 +1,89 @@
 ---
-import ProjectList from '../../components/ProjectList.astro'
-import { profile } from '../../data/profile'
+import ProjectPreview from '../../components/ProjectPreview.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { getArchive, getProjects } from '../../lib/projects'
 
 const projects = await getProjects()
 const archive = await getArchive()
+const groups = [
+  { title: 'Additional project', items: archive.filter(({ data }) => data.group === 'additional') },
+  { title: 'Earlier projects', items: archive.filter(({ data }) => data.group === 'earlier') },
+]
 ---
 
 <BaseLayout
   title="Projects"
-  description={`Engineering case studies and earlier projects by ${profile.name}.`}
+  description="Engineering case studies by Alibek Kerimov: Eventora, EventWise AI and TrailTales, plus earlier software projects."
 >
-  <h1>Projects</h1>
-  <h2>Case studies</h2>
-  <ProjectList projects={projects} />
-  <h2>Earlier projects</h2>
-  <ul class="stack">
-    {archive.map(({ data }) => (
-      <li>
-        <h3>{data.title}</h3>
-        <p>{data.summary}</p>
-        {data.demoUrl && (
-          <p>
-            <a href={data.demoUrl}>{data.title} demo</a>
-          </p>
-        )}
-        {data.repositoryUrl && (
-          <p>
-            <a href={data.repositoryUrl}>{data.title} source code</a>
-          </p>
-        )}
-      </li>
-    ))}
-  </ul>
+  <div class="page-head">
+    <h1>Projects</h1>
+    <p class="lead">
+      The case studies explain the problem, the design and its limits. Smaller and earlier projects
+      are listed below them.
+    </p>
+  </div>
+
+  <section class="section section-grid">
+    <h2>Case studies</h2>
+    <ul class="studies">
+      {projects.map((project) => (
+        <li>
+          <ProjectPreview project={project} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {groups.map(({ title, items }) => (
+    <section class="section section-grid">
+      <h2>{title}</h2>
+      <ul class="archive">
+        {items.map(({ data }) => (
+          <li>
+            <h3>{data.title}</h3>
+            <p>{data.summary}</p>
+            {(data.demoUrl || data.repositoryUrl) && (
+              <p class="actions">
+                {data.demoUrl && <a href={data.demoUrl}>{data.title} demo</a>}
+                {data.repositoryUrl && <a href={data.repositoryUrl}>{data.title} source code</a>}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </BaseLayout>
 
 <style>
-  ul {
-    list-style: none;
-    padding: 0;
+  .studies {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .studies li + li {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-8);
+  }
+
+  .archive {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .archive h3 {
+    font-size: var(--text-lg);
+  }
+
+  .archive p {
+    margin-block-start: var(--space-1);
+    max-width: var(--width-prose);
+  }
+
+  @media (min-width: 48rem) {
+    .archive:has(> :nth-child(2)) {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-12);
+    }
   }
 </style>

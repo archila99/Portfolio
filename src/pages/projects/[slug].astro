@@ -1,85 +1,142 @@
 ---
 import { render } from 'astro:content'
+import FlowDiagram from '../../components/FlowDiagram.astro'
+import TicketLock from '../../components/TicketLock.astro'
+import TitleBlock from '../../components/TitleBlock.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import { formatPeriod } from '../../lib/format'
 import { getProjects } from '../../lib/projects'
 
 export async function getStaticPaths() {
-  return (await getProjects()).map((project) => ({
+  const projects = await getProjects()
+  return projects.map((project, i) => ({
     params: { slug: project.id },
-    props: { project },
+    props: { project, next: projects[(i + 1) % projects.length] },
   }))
 }
 
-const { project } = Astro.props
+const { project, next } = Astro.props
 const { data } = project
-const { Content } = await render(project)
-const published = data.contentStatus === 'published'
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date)
+const { Content, headings } = await render(project)
+const contents = headings.filter(({ depth }) => depth === 2)
 
 const statusLabels = {
+  prototype: 'Prototype',
   'in-development': 'In development',
   live: 'Live',
   completed: 'Completed',
-  archived: 'Archived',
 }
 
 const facts = [
-  { term: 'Role', value: data.role },
-  { term: 'Status', value: data.projectStatus && statusLabels[data.projectStatus] },
+  { term: 'Project', value: data.category },
   {
-    term: 'Dates',
-    value:
-      data.startDate &&
-      `${formatDate(data.startDate)} to ${data.endDate ? formatDate(data.endDate) : 'present'}`,
+    term: 'Work',
+    value: data.team && (data.team === 'team' ? 'Team project' : 'Individual project'),
   },
-  { term: 'Technologies', value: data.technologies.join(', ') },
-].filter(({ value }) => value)
+  { term: 'My role', value: data.role },
+  { term: 'Status', value: data.projectStatus && statusLabels[data.projectStatus] },
+  { term: 'Dates', value: data.startDate && formatPeriod(data.startDate, data.endDate) },
+  { term: 'Built with', value: data.technologies.join(', ') },
+]
 ---
 
-<BaseLayout
-  title={data.title}
-  description={published ? data.summary : `${data.title}: engineering case study in preparation.`}
-  type="article"
-  noindex={!published}
->
-  <article class="prose stack">
-    <h1>{data.title}</h1>
-    <p>{data.summary}</p>
-    {facts.length > 0 && (
-      <dl>
-        {facts.map(({ term, value }) => (
-          <div>
-            <dt>{term}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    )}
-    {data.repositoryUrl && (
-      <p>
-        <a href={data.repositoryUrl}>Source code</a>
-      </p>
-    )}
-    {data.demoUrl && (
-      <p>
-        <a href={data.demoUrl}>Live demo</a>
-      </p>
-    )}
-    <Content />
+<BaseLayout title={data.title} description={data.summary} type="article">
+  <article>
+    <header class="page-head">
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+    </header>
+
+    <div class="layout section">
+      <aside class="stack" aria-label="Project details">
+        <TitleBlock facts={facts} />
+        {(data.repositoryUrl || data.demoUrl) && (
+          <p class="actions">
+            {data.demoUrl && <a href={data.demoUrl}>Live demo</a>}
+            {data.repositoryUrl && <a href={data.repositoryUrl}>Source code</a>}
+          </p>
+        )}
+        <nav aria-label="On this page">
+          <ul class="contents">
+            {contents.map(({ slug, text }) => (
+              <li>
+                <a href={`#${slug}`}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="body">
+        {data.architecture && <FlowDiagram {...data.architecture} />}
+        {data.figure === 'ticket-lock' && <TicketLock detailed />}
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </div>
   </article>
-  <p>
-    <a href="/projects">All projects</a>
-  </p>
+
+  {next && next.id !== project.id && (
+    <nav class="section next" aria-label="More case studies">
+      <a class="next-link" href={`/projects/${next.id}`}>
+        Next: {next.data.title}
+      </a>
+      <a href="/projects">All projects</a>
+    </nav>
+  )}
 </BaseLayout>
 
 <style>
-  dt {
-    font-weight: 700;
+  .layout,
+  .body {
+    display: grid;
+    gap: var(--space-12);
   }
 
-  dd {
-    margin: 0;
+  .body > * {
+    min-width: 0;
+  }
+
+  .contents {
+    display: none;
+    font-size: var(--text-sm);
+  }
+
+  .contents a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    text-decoration-color: var(--color-border);
+  }
+
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .next-link {
+    font-size: var(--text-xl);
+    font-stretch: var(--width-display);
+    font-weight: 640;
+  }
+
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: 4fr 8fr;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    aside {
+      position: sticky;
+      inset-block-start: var(--space-6);
+      align-self: start;
+    }
+
+    .contents {
+      display: block;
+    }
   }
 </style>

@@ -1,22 +1,24 @@
 ---
 import { primaryNav, site } from '../data/site'
+import { getCvPath } from '../lib/cv'
 import { canonicalPath } from '../lib/seo'
 
 const path = canonicalPath(Astro.url.pathname)
+const cvPath = getCvPath()
 
 function current(href: string) {
   if (path === href) return 'page'
-  return path.startsWith(`${href}/`) ? 'true' : undefined
+  return href !== '/' && path.startsWith(`${href}/`) ? 'true' : undefined
 }
 ---
 
 <header>
   <div class="container inner">
-    <a href="/" aria-current={current('/')}>
+    <a class="wordmark" href="/">
       {site.name}
     </a>
     <nav aria-label="Primary">
-      <ul>
+      <ul class="links">
         {primaryNav.map(({ href, label }) => (
           <li>
             <a href={href} aria-current={current(href)}>
@@ -24,38 +26,101 @@ function current(href: string) {
             </a>
           </li>
         ))}
+        {cvPath && (
+          <li>
+            <a href={cvPath}>CV</a>
+          </li>
+        )}
       </ul>
     </nav>
+    <button type="button" class="toggle" data-theme-toggle aria-label="Dark theme" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+      </svg>
+    </button>
   </div>
 </header>
 
 <style>
-  header {
-    border-block-end: 1px solid var(--color-border);
-    padding-block: var(--space-4);
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: var(--space-6);
+    padding-block: var(--space-3);
   }
 
-  .inner,
-  ul {
+  .wordmark {
+    padding-block: var(--space-2);
+    font-stretch: var(--width-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-  }
-
-  .inner {
     justify-content: space-between;
+    max-width: 24rem;
   }
 
-  ul {
-    list-style: none;
+  .links a {
+    display: block;
+    padding-block: var(--space-2);
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.15s;
+  }
+
+  .links a:hover,
+  .links a[aria-current] {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .links a[aria-current] {
+    font-weight: 650;
+    text-decoration-thickness: 0.15em;
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-inline-end: -0.75rem;
     padding: 0;
+    border: 0;
+    background: none;
   }
 
-  a {
-    display: inline-block;
+  .toggle:hover {
+    color: var(--color-accent);
   }
 
-  nav a[aria-current] {
-    font-weight: 700;
+  .toggle[aria-pressed='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  @media (min-width: 48rem) {
+    .inner {
+      grid-template-columns: 1fr auto auto;
+      padding-block: var(--space-4);
+    }
+
+    nav {
+      grid-row: auto;
+      grid-column: auto;
+    }
+
+    .links {
+      max-width: none;
+      gap: var(--space-8);
+    }
   }
 </style>

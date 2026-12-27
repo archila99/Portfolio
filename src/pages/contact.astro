@@ -1,13 +1,113 @@
 ---
-import ContactLinks from '../components/ContactLinks.astro'
 import CvLink from '../components/CvLink.astro'
 import { profile } from '../data/profile'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { getCvPath } from '../lib/cv'
+
+const hasCv = getCvPath() !== null
 ---
 
-<BaseLayout title="Contact" description={`How to contact ${profile.name}.`}>
-  <h1>Contact</h1>
-  <p>Get in touch using the links below.</p>
-  <ContactLinks />
-  <CvLink />
+<BaseLayout
+  title="Contact"
+  description={`Contact ${profile.name} by email, LinkedIn or GitHub about software engineering roles, technical projects or collaboration.`}
+>
+  <div class="page-head">
+    <h1>Contact</h1>
+    <p class="lead">
+      Email is the simplest way to reach me. I am glad to hear about software engineering roles,
+      technical projects and collaboration.
+    </p>
+  </div>
+
+  <dl class="section">
+    {profile.email && (
+      <div>
+        <dt>Email</dt>
+        <dd class="actions">
+          <a class="large" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+          <button type="button" class="button" data-copy={profile.email} hidden>
+            Copy address
+          </button>
+          <span role="status" data-copy-status />
+        </dd>
+      </div>
+    )}
+    {profile.links.map(({ label, href }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>
+          <a href={href}>{href.replace(/^https:\/\/(www\.)?/, '')}</a>
+        </dd>
+      </div>
+    ))}
+    <div>
+      <dt>Location</dt>
+      <dd>{profile.location}</dd>
+    </div>
+    <div>
+      <dt>Right to work</dt>
+      <dd>{profile.rightToWork}</dd>
+    </div>
+    {hasCv && (
+      <div>
+        <dt>CV</dt>
+        <dd class="actions">
+          <CvLink />
+        </dd>
+      </div>
+    )}
+  </dl>
 </BaseLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]')
+  const status = document.querySelector<HTMLElement>('[data-copy-status]')
+
+  // The Clipboard API needs HTTPS or localhost. Without it, the mailto link is enough.
+  if (button && status && navigator.clipboard) {
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset['copy'] ?? '')
+        status.textContent = 'Copied'
+      } catch {
+        status.textContent = 'Could not copy. Please select the address instead.'
+      }
+    })
+  }
+</script>
+
+<style>
+  .section {
+    padding-block-start: 0;
+  }
+
+  .section > div {
+    display: grid;
+    gap: var(--space-1) var(--space-8);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    min-width: 0;
+  }
+
+  .large {
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .section > div {
+      grid-template-columns: 4fr 8fr;
+      align-items: baseline;
+    }
+  }
+</style>

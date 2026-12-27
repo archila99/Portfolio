@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css'
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url'
 import type { ComponentProps } from 'astro/types'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import Seo from '../components/Seo.astro'
+import themeScriptUrl from '../scripts/theme.js?url'
 
 type Props = ComponentProps<typeof Seo>
 ---
@@ -14,6 +16,8 @@ type Props = ComponentProps<typeof Seo>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline src={themeScriptUrl}></script>
     <Seo {...Astro.props} />
   </head>
   <body>
@@ -22,7 +26,7 @@ type Props = ComponentProps<typeof Seo>
     </a>
     <Header />
     <main id="main" tabindex="-1">
-      <div class="container stack">
+      <div class="container">
         <slot />
       </div>
     </main>

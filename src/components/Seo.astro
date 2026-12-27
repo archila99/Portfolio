@@ -6,12 +6,12 @@ export interface Props {
   title?: string | undefined
   description: string
   type?: 'website' | 'article'
-  /** Path of an approved social preview under public/. None exists yet. */
-  image?: { path: string; alt: string }
   noindex?: boolean
+  /** schema.org data. Include only confirmed, public facts. */
+  structuredData?: Record<string, unknown>
 }
 
-const { title, description, type = 'website', image, noindex = false } = Astro.props
+const { title, description, type = 'website', noindex = false, structuredData } = Astro.props
 const fullTitle = pageTitle(title)
 const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site)
 ---
@@ -25,9 +25,11 @@ const canonical = new URL(canonicalPath(Astro.url.pathname), Astro.site)
 <meta property="og:url" content={canonical} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content={site.locale} />
-{image && (
-  <>
-    <meta property="og:image" content={new URL(image.path, Astro.site)} />
-    <meta property="og:image:alt" content={image.alt} />
-  </>
+<meta property="og:image" content={new URL(site.socialImage.path, Astro.site)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={site.socialImage.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+{structuredData && (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 )}

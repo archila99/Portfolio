@@ -1,18 +1,16 @@
 ---
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
-import { profile } from '../data/profile'
+import { getCvPath } from '../lib/cv'
 
-const { cvPath } = profile
-if (cvPath && !existsSync(join(process.cwd(), 'public', cvPath))) {
-  throw new Error(`CV not found: public${cvPath}`)
-}
+const cvPath = getCvPath()
 ---
 
 {cvPath && (
-  <p>
-    <a href={cvPath} download>
-      Download CV (PDF)
+  <>
+    <a class="button" href={cvPath}>
+      View CV (PDF)
     </a>
-  </p>
+    <a href={cvPath} download>
+      Download CV
+    </a>
+  </>
 )}

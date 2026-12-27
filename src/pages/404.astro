@@ -3,9 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found." noindex>
-  <h1>Page not found</h1>
-  <p>The page may have moved, or the address may be incorrect.</p>
-  <p>
-    <a href="/">Go to the home page</a> or <a href="/projects">view projects</a>.
-  </p>
+  <div class="page-head">
+    <h1>Page not found</h1>
+    <p class="lead">The page may have moved, or the address may be wrong.</p>
+    <p class="actions">
+      <a class="button button-solid" href="/">
+        Go to the home page
+      </a>
+      <a href="/projects">View projects</a>
+    </p>
+  </div>
 </BaseLayout>
+
+<style>
+  .actions {
+    margin-block-start: var(--space-8);
+  }
+</style>

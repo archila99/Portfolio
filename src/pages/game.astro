@@ -3,53 +3,46 @@ import '../game/snake.css'
 import BaseLayout from '../layouts/BaseLayout.astro'
 ---
 
-<BaseLayout title="Snake" description="A small Snake game." noindex>
-  <p id="snake-fallback">Snake needs JavaScript to run.</p>
-  <div class="game-container" id="snake">
-    <h1 class="game-title">Snake</h1>
-    <div class="game-score-bar">
-      <div class="game-stat">
-        <span class="game-stat-label">Score</span>
-        <span class="game-stat-value game-stat-accent" data-score>
-          0
-        </span>
-      </div>
-      <div class="game-stat">
-        <span class="game-stat-label">Length</span>
-        <span class="game-stat-value game-stat-success" data-length>
-          1
-        </span>
-      </div>
-      <div class="game-buttons">
-        <button type="button" class="game-btn game-btn-play" data-action="play">
+<BaseLayout title="Snake" description="A small Snake game, kept from an earlier portfolio." noindex>
+  <div class="snake" id="snake">
+    <h1>Snake</h1>
+    <p id="snake-help">Steer with the arrow keys, or swipe on the board. Space pauses.</p>
+    <p id="snake-fallback">Snake needs JavaScript to run.</p>
+    <div class="snake-bar">
+      <p>
+        Score <strong data-score>0</strong>
+      </p>
+      <div class="snake-buttons">
+        <button type="button" class="button button-solid" data-action="main">
           Play
         </button>
-        <button type="button" class="game-btn" data-action="pause" hidden>
-          Pause
-        </button>
-        <button type="button" class="game-btn" data-action="restart" hidden>
+        <button type="button" class="button" data-action="restart" hidden>
           Restart
         </button>
       </div>
     </div>
-    <p class="game-message" data-message hidden></p>
-    <div class="game-board" data-board></div>
-    <div class="game-arrows">
-      <button type="button" class="game-arrow-btn" data-dir="up" aria-label="Up">
+    <div
+      class="snake-board"
+      data-board
+      role="img"
+      aria-label="Snake board, 20 by 20 squares"
+      aria-describedby="snake-help"
+    ></div>
+    <p role="status" data-status></p>
+    <div class="snake-arrows" role="group" aria-label="Direction">
+      <button type="button" data-dir="up" aria-label="Up">
         ▲
       </button>
-      <button type="button" class="game-arrow-btn" data-dir="left" aria-label="Left">
+      <button type="button" data-dir="left" aria-label="Left">
         ◀
       </button>
-      <button type="button" class="game-arrow-btn" data-dir="right" aria-label="Right">
+      <button type="button" data-dir="right" aria-label="Right">
         ▶
       </button>
-      <button type="button" class="game-arrow-btn" data-dir="down" aria-label="Down">
+      <button type="button" data-dir="down" aria-label="Down">
         ▼
       </button>
     </div>
-    <p class="game-hint game-hint-touch">Use the arrow buttons to move</p>
-    <p class="game-hint game-hint-keys">Use arrow keys to move</p>
   </div>
 </BaseLayout>
 

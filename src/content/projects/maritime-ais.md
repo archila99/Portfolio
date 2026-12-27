@@ -1,7 +1,6 @@
 ---
-title: Maritime AIS
-summary: The engineering case study for this project is in preparation.
+title: Maritime AIS Prototype
+summary: Draft. Not published until the owner confirms what has been implemented.
 contentStatus: in-preparation
-featured: true
-order: 3
+order: 4
 ---

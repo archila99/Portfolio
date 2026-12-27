@@ -1,0 +1,123 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+type Architecture = NonNullable<CollectionEntry<'projects'>['data']['architecture']>
+
+const { stages, caption } = Astro.props as Architecture
+---
+
+<figure>
+  <ol class="flow">
+    {stages.map(({ label, detail, parallel }) => (
+      <li>
+        <strong>{label}</strong>
+        {detail && <span>{detail}</span>}
+        {parallel && (
+          <ul class="parallel">
+            {parallel.map((step) => (
+              <li>
+                <strong>{step.label}</strong>
+                {step.detail && <span>{step.detail}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  figure {
+    container-type: inline-size;
+  }
+
+  .flow {
+    display: grid;
+    gap: var(--space-6);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  .flow > li {
+    position: relative;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+  }
+
+  /* Connector and arrowhead to the next stage. */
+  .flow > li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 1.5rem;
+    height: var(--space-6);
+    border-inline-start: 2px solid var(--color-accent);
+  }
+
+  .flow > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-6) - 0.5rem);
+    inset-inline-start: calc(1.5rem - 4px);
+    border: 5px solid transparent;
+    border-block-start: 8px solid var(--color-accent);
+    border-block-end: 0;
+  }
+
+  strong {
+    display: block;
+    font-weight: 650;
+  }
+
+  span {
+    display: block;
+    margin-block-start: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .parallel {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+  }
+
+  .parallel li {
+    padding: var(--space-2);
+    border: 1px dashed var(--color-rule);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-3);
+    max-width: var(--width-prose);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @container (min-width: 42rem) {
+    .flow {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .flow > li:not(:last-child)::before {
+      inset-block-start: 50%;
+      inset-inline-start: 100%;
+      width: var(--space-8);
+      height: 0;
+      border-inline-start: 0;
+      border-block-start: 2px solid var(--color-accent);
+    }
+
+    .flow > li:not(:last-child)::after {
+      inset-block-start: calc(50% - 4px);
+      inset-inline-start: calc(100% + var(--space-8) - 0.5rem);
+      border: 5px solid transparent;
+      border-inline-start: 8px solid var(--color-accent);
+      border-inline-end: 0;
+    }
+  }
+</style>

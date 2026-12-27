@@ -1,0 +1,39 @@
+---
+import type { profile } from '../data/profile'
+
+interface Props {
+  entries: (typeof profile)['experience']
+}
+
+const { entries } = Astro.props
+---
+
+<ol class="entries">
+  {entries.map(({ title, organisation, period, description }) => (
+    <li>
+      <h3>{title}</h3>
+      <p>{organisation}</p>
+      {period && <p class="muted">{period}</p>}
+      {description && <p>{description}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .entries {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  h3 {
+    margin-block-end: var(--space-1);
+  }
+
+  p {
+    max-width: var(--width-prose);
+  }
+
+  li > p:nth-of-type(n + 2):not(.muted) {
+    margin-block-start: var(--space-2);
+  }
+</style>

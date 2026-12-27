@@ -1,46 +1,72 @@
 import { z } from 'astro/zod'
 
+const text = z.string().trim().min(1)
+const httpsUrl = z.url({ protocol: /^https$/ })
+/** Year and month as text. Coercing to a Date would turn a blank value or a bare year into 1970. */
+const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM, for example 2026-01')
+
+const stage = z.strictObject({
+  label: text,
+  detail: text.optional(),
+  /** Steps that happen side by side at this stage. */
+  parallel: z
+    .array(z.strictObject({ label: text, detail: text.optional() }))
+    .min(2)
+    .optional(),
+})
+
 /**
- * Case study front matter. Entries start as 'in-preparation', where unconfirmed facts may be
- * omitted. Publishing requires them, so an incomplete case study fails the build.
+ * Case study front matter. Drafts are never built. Publishing needs a problem, category and
+ * technologies, plus body text (checked in projects.ts). Role, status and dates are optional and
+ * should be left out until confirmed, rather than guessed.
  */
 export const projectSchema = z
   .strictObject({
-    title: z.string().min(1),
-    summary: z.string().min(1),
+    title: text,
+    summary: text,
     contentStatus: z.enum(['in-preparation', 'published']),
+    category: text.optional(),
+    problem: text.optional(),
     /** State of the project itself, as opposed to the write-up. */
-    projectStatus: z.enum(['in-development', 'live', 'completed', 'archived']).optional(),
-    role: z.string().min(1).optional(),
-    startDate: z.coerce.date().optional(),
+    projectStatus: z.enum(['prototype', 'in-development', 'live', 'completed']).optional(),
+    team: z.enum(['individual', 'team']).optional(),
+    role: text.optional(),
+    startDate: month.optional(),
     /** Omit for ongoing work. */
-    endDate: z.coerce.date().optional(),
-    technologies: z.array(z.string().min(1)).default([]),
+    endDate: month.optional(),
+    technologies: z.array(text).default([]),
+    /** Drawn as a flow diagram. Must describe the implemented system. */
+    architecture: z.strictObject({ caption: text, stages: z.array(stage).min(2) }).optional(),
+    /** A hand-built figure shown with the case study. */
+    figure: z.enum(['ticket-lock']).optional(),
     featured: z.boolean().default(false),
     order: z.number().int().default(100),
-    repositoryUrl: z.url({ protocol: /^https$/ }).optional(),
-    demoUrl: z.url({ protocol: /^https$/ }).optional(),
+    repositoryUrl: httpsUrl.optional(),
+    demoUrl: httpsUrl.optional(),
   })
   .superRefine((project, ctx) => {
     const fail = (field: string, message: string) =>
       ctx.addIssue({ code: 'custom', path: [field], message })
 
     if (project.contentStatus === 'published') {
-      if (!project.role) fail('role', 'Required to publish')
-      if (!project.projectStatus) fail('projectStatus', 'Required to publish')
-      if (!project.startDate) fail('startDate', 'Required to publish')
+      if (!project.problem) fail('problem', 'Required to publish')
+      if (!project.category) fail('category', 'Required to publish')
       if (project.technologies.length === 0) fail('technologies', 'Required to publish')
     }
     if (project.endDate && (!project.startDate || project.endDate < project.startDate)) {
       fail('endDate', 'Must have a startDate and not precede it')
     }
+    if (project.projectStatus === 'completed' && project.startDate && !project.endDate) {
+      fail('endDate', 'Completed projects with a startDate need an endDate')
+    }
   })
 
 export const archiveSchema = z.strictObject({
-  id: z.string().min(1),
-  title: z.string().min(1),
-  summary: z.string().min(1),
+  id: text,
+  title: text,
+  summary: text,
+  group: z.enum(['additional', 'earlier']),
   order: z.number().int(),
-  repositoryUrl: z.url({ protocol: /^https$/ }).optional(),
-  demoUrl: z.url({ protocol: /^https$/ }).optional(),
+  repositoryUrl: httpsUrl.optional(),
+  demoUrl: httpsUrl.optional(),
 })

@@ -1,16 +1,122 @@
 ---
 import CvLink from '../components/CvLink.astro'
+import Expertise from '../components/Expertise.astro'
+import Timeline from '../components/Timeline.astro'
 import { profile } from '../data/profile'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { getCvPath } from '../lib/cv'
+
+const hasCv = getCvPath() !== null
 ---
 
-<BaseLayout title="About" description={`About ${profile.name}, ${profile.headline.toLowerCase()}.`}>
-  <h1>About</h1>
-  <div class="prose stack">
-    <p>
-      {profile.name} is a {profile.headline.toLowerCase()}.
+<BaseLayout
+  title="About"
+  description={`${profile.name}: MSc Software Engineering student at Cardiff University with software development experience at InterProbe and a first degree in architecture.`}
+>
+  <div class="page-head">
+    <h1>About</h1>
+    <p class="lead">
+      I am a {profile.headline.toLowerCase()} based in Cardiff. I am most interested in what happens
+      behind the interface: how data is modelled, what happens when two requests collide, and who is
+      allowed to do what.
     </p>
-    <p class="muted">A full profile, covering experience and education, is in preparation.</p>
-    <CvLink />
   </div>
+
+  <section class="section section-grid">
+    <h2>Software engineering</h2>
+    <div class="copy stack">
+      <p>
+        My recent projects cover different kinds of backend problem.{' '}
+        <a href="/projects/eventora">Eventora</a> is about keeping ticket sales correct when buyers
+        compete. <a href="/projects/eventwise-ai">EventWise AI</a> is about finding the right
+        evidence before a language model answers. <a href="/projects/trailtales">TrailTales</a> was
+        built in a team for a client, where I also took on Product Owner responsibilities.
+      </p>
+      <p>
+        My first degree was in architecture. It gave me a grounding in structured problem-solving,
+        systems thinking and design reasoning, along with close attention to detail. Those carry
+        over directly to software, where loose requirements also have to become a structure that
+        holds.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-grid">
+    <h2>Experience</h2>
+    <Timeline entries={profile.experience} />
+  </section>
+
+  <section class="section section-grid">
+    <h2>Education</h2>
+    <Timeline entries={profile.education} />
+  </section>
+
+  <section class="section section-grid">
+    <h2>Technical expertise</h2>
+    <Expertise />
+  </section>
+
+  <section class="section section-grid">
+    <h2>How I work</h2>
+    <div class="copy stack">
+      <h3>Put critical rules where they cannot be skipped</h3>
+      <p>
+        If something must never happen, such as selling one ticket twice, the database should
+        prevent it. A check in the interface is a convenience, not a guarantee.
+      </p>
+      <h3>Separate the parts that can fail</h3>
+      <p>
+        When searching and answering are distinct steps, a wrong answer can be traced to one of
+        them. Clear boundaries make faults easier to find.
+      </p>
+      <h3>Say what has not been proven</h3>
+      <p>
+        My case studies state their limits. If I have not measured something, I do not quote a
+        number.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-grid">
+    <h2>Interests</h2>
+    <div class="copy stack">
+      <p>
+        Backend and API design, databases, software architecture, application security, geospatial
+        software, AI-powered applications, and testing and reliability.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-grid">
+    <h2>Working together</h2>
+    <div class="copy stack">
+      <p>
+        I am based in {profile.location}. {profile.rightToWork}.
+      </p>
+      <div class="actions">
+        <a class="button button-solid" href="/contact">
+          Contact me
+        </a>
+        {hasCv && <CvLink />}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .copy {
+    max-width: var(--width-prose);
+  }
+
+  .copy h3 {
+    font-size: var(--text-lg);
+  }
+
+  .copy h3 + p {
+    margin-block-start: var(--space-1);
+  }
+
+  .copy p + h3 {
+    margin-block-start: var(--space-6);
+  }
+</style>

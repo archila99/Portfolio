@@ -1,24 +1,62 @@
 ---
-import ContactLinks from './ContactLinks.astro'
+import { profile } from '../data/profile'
+import { site } from '../data/site'
+
+const year = new Date().getFullYear()
 ---
 
 <footer>
   <div class="container inner">
-    <ContactLinks />
-    <a href="/game">Play Snake</a>
+    <p>
+      © {year} {site.name}
+    </p>
+    <ul class="links">
+      {profile.email && (
+        <li>
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </li>
+      )}
+      {profile.links.map(({ label, href }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))}
+      <li>
+        <a href="/game">Play Snake</a>
+      </li>
+    </ul>
   </div>
 </footer>
 
 <style>
   footer {
-    border-block-start: 1px solid var(--color-border);
-    padding-block: var(--space-4);
+    font-size: var(--text-sm);
   }
 
   .inner {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-2) var(--space-6);
+    gap: var(--space-2) var(--space-8);
+    padding-block: var(--space-6);
+  }
+
+  .inner::before {
+    content: '';
+    flex-basis: 100%;
+    border-block-start: 1px solid var(--color-rule);
+    margin-block-end: var(--space-3);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: var(--space-1);
   }
 </style>

@@ -1,9 +1,14 @@
 export const site = {
   name: 'Alibek Kerimov',
   locale: 'en_GB',
+  socialImage: {
+    path: '/social-preview.png',
+    alt: 'Alibek Kerimov, backend-oriented full-stack software engineer',
+  },
 } as const
 
 export const primaryNav = [
+  { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
   { href: '/contact', label: 'Contact' },

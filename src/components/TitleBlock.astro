@@ -1,0 +1,49 @@
+---
+/** Facts set out like the title block of an architectural drawing. */
+interface Props {
+  facts: { term: string; value: string | undefined }[]
+}
+
+const facts = Astro.props.facts.filter(({ value }) => value)
+---
+
+<dl>
+  {facts.map(({ term, value }) => (
+    <div>
+      <dt>{term}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  dl {
+    border: 1px solid var(--color-rule);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+  }
+
+  div + div {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  dt,
+  dd {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  dt {
+    border-inline-end: 1px solid var(--color-border);
+    font-stretch: var(--width-label);
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    font-weight: 550;
+  }
+</style>
