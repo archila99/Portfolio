@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets'
+import { shots, type ShotId } from '../data/shots'
+
+interface Props {
+  id: ShotId
+  /** The `sizes` attribute: how wide the picture is shown at each screen width. */
+  sizes: string
+  /** Loads at once instead of when scrolled near. Use only for a picture at the top of a page. */
+  priority?: boolean
+}
+
+const { id, sizes, priority = false } = Astro.props
+const { image, alt } = shots[id]
+const widths = [360, 540, 720, 960, 1280, 1760].filter((width) => width <= image.width)
+---
+
+<Image
+  src={image}
+  {alt}
+  {widths}
+  {sizes}
+  format="webp"
+  quality={72}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  class="shot"
+/>
