@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { shots, type ShotId } from '../data/shots'
+import FlowDiagram from './FlowDiagram.astro'
+import Infrastructure from './Infrastructure.astro'
+import LockDemo from './LockDemo.astro'
+import Shot from './Shot.astro'
+import Status from './Status.astro'
+import Trail from './Trail.astro'
+
+/**
+ * One figure in a case study. Markdown places it with a comment on a line of its own:
+ * `<!-- figure: architecture -->`, or one or more screenshot names separated by commas.
+ */
+interface Props {
+  names: string
+  project: CollectionEntry<'projects'>
+}
+
+const { names, project } = Astro.props
+const { architecture, preview } = project.data
+const drawings = ['architecture', 'lock-demo', 'infrastructure', 'status', 'trail']
+const ids = drawings.includes(names) ? [] : names.split(',').map((name) => name.trim())
+for (const id of ids) {
+  if (!(id in shots)) throw new Error(`"${project.id}" asks for an unknown figure "${id}"`)
+}
+if (names === 'architecture' && !architecture) {
+  throw new Error(`"${project.id}" shows its architecture without describing it`)
+}
+---
+
+<div class="figure">
+  {names === 'architecture' && architecture && <FlowDiagram {...architecture} />}
+  {names === 'lock-demo' && <LockDemo />}
+  {names === 'infrastructure' && <Infrastructure />}
+  {names === 'status' && <Status />}
+  {names === 'trail' && <Trail />}
+  {ids.length > 0 && (
+    <div class:list={['shots', preview]}>
+      {(ids as ShotId[]).map((id) => (
+        <figure>
+          <Shot
+            {id}
+            sizes={
+              ids.length > 1
+                ? '(min-width: 86rem) 30rem, (min-width: 48rem) 44vw, 92vw'
+                : '(min-width: 86rem) 61rem, (min-width: 64rem) 72vw, 92vw'
+            }
+          />
+          <figcaption>{shots[id].caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .figure {
+    margin-block: var(--space-8);
+    min-width: 0;
+  }
+
+  .shots {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-3);
+    max-width: var(--width-prose);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .shots:has(> :nth-child(2)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

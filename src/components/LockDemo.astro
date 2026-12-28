@@ -1,0 +1,307 @@
+---
+import { lockSteps } from '../lib/lockSteps'
+
+const first = lockSteps[0]!
+const buyers = ['A', 'B'] as const
+---
+
+<figure data-lock-demo>
+  {/* Without JavaScript, the same steps are shown as a table. */}
+  <table data-demo="steps">
+    <caption>Two buyers and one ticket, with time running downwards</caption>
+    <thead>
+      <tr>
+        {buyers.map((buyer) => (
+          <th scope="col">Buyer {buyer}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {lockSteps.map((step) => (
+        <tr>
+          {buyers.map((buyer) => (
+            <td data-state={step[buyer].state}>{step[buyer].action}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <div data-demo="live" class="live" role="group" aria-label="Two buyers, one ticket" hidden>
+    <div class="stage" data-demo="stage">
+      {buyers.map((buyer) => (
+        <div class={`buyer buyer-${buyer}`} data-demo={buyer} data-state={first[buyer].state}>
+          <p class="who">Buyer {buyer}</p>
+          <p class="action" data-demo={`${buyer}-action`}>
+            {first[buyer].action}
+          </p>
+          <p class="sql" data-demo={`${buyer}-sql`}>
+            {first[buyer].sql}
+          </p>
+        </div>
+      ))}
+      <div class="event">
+        <p class="who">Event row</p>
+        <p class="left">
+          <span data-demo="left">{first.left}</span> left
+        </p>
+        <p class="lock" data-demo="lock">
+          Not locked
+        </p>
+      </div>
+      <span class="link link-A" aria-hidden="true"></span>
+      <span class="link link-B" aria-hidden="true"></span>
+    </div>
+
+    <div class="panel">
+      <div class="explain" role="status">
+        <p class="count" data-demo="count"></p>
+        <p class="title" data-demo="title"></p>
+        <p data-demo="text"></p>
+      </div>
+      <div class="controls">
+        <button type="button" class="button" data-demo="back">
+          Back
+        </button>
+        <button type="button" class="button button-solid" data-demo="next">
+          Next step
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <figcaption>
+    A simplified teaching simulation, not a live system: it runs in this page and contacts no
+    server. Eventora also locks the buyer’s own row first and stops waiting after two seconds, which
+    is left out here.
+  </figcaption>
+</figure>
+
+<script>
+  import { mountLockDemo } from '../scripts/lockDemo'
+
+  document.querySelectorAll<HTMLElement>('[data-lock-demo]').forEach(mountLockDemo)
+</script>
+
+<style>
+  figure {
+    --hatch: repeating-linear-gradient(135deg, transparent 0 6px, var(--color-border) 6px 7px);
+
+    container-type: inline-size;
+  }
+
+  .live,
+  table {
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
+  }
+
+  .stage {
+    display: grid;
+    grid-template-areas: 'a' 'la' 'event' 'lb' 'b';
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  .buyer-A {
+    grid-area: a;
+  }
+
+  .buyer-B {
+    grid-area: b;
+  }
+
+  .event {
+    grid-area: event;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-solid);
+    color: var(--color-on-solid);
+  }
+
+  .buyer {
+    min-height: 6.6rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-rule);
+    line-height: 1.35;
+    transition: background-color 0.2s;
+  }
+
+  .who {
+    font-size: var(--text-sm);
+  }
+
+  .buyer .who,
+  .count {
+    color: var(--color-text-muted);
+  }
+
+  .action {
+    margin-block-start: var(--space-1);
+    font-size: var(--text-lg);
+    font-weight: 620;
+  }
+
+  .sql,
+  .count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .sql {
+    margin-block-start: var(--space-1);
+    min-height: 1.35em;
+  }
+
+  .left {
+    font-size: var(--text-2xl);
+    font-stretch: var(--width-display);
+    font-weight: 640;
+    line-height: 1.2;
+  }
+
+  .lock {
+    font-size: var(--text-sm);
+  }
+
+  /* The coloured edge marks the lock. Hatching means waiting, as it does in the other diagrams. */
+  .buyer[data-state='locked'] {
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .buyer[data-state='waiting'] {
+    border-style: dashed;
+    background-image: var(--hatch);
+  }
+
+  .buyer[data-state='waiting'] p {
+    width: fit-content;
+    padding-inline: 0.3rem;
+    margin-inline-start: -0.3rem;
+    background: var(--color-surface);
+  }
+
+  .buyer[data-state='reserved'] {
+    background: var(--ground-eventwise);
+  }
+
+  .buyer[data-state='reserved'] p {
+    color: var(--color-text);
+  }
+
+  .link {
+    --thick: 0.375rem;
+
+    justify-self: center;
+    width: var(--thick);
+    height: var(--space-6);
+    transition: background-color 0.2s;
+  }
+
+  .link-A {
+    grid-area: la;
+  }
+
+  .link-B {
+    grid-area: lb;
+  }
+
+  .stage[data-holder='A'] .link-A,
+  .stage[data-holder='B'] .link-B {
+    background: var(--color-accent);
+  }
+
+  .panel {
+    display: grid;
+    gap: var(--space-4) var(--space-8);
+    padding: clamp(1rem, 3vw, 2rem);
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  /* Room for the longest explanation, so the buttons stay in place between steps. */
+  .explain {
+    min-height: 11.5rem;
+  }
+
+  .title {
+    margin-block: var(--space-1);
+    font-size: var(--text-xl);
+    font-stretch: var(--width-display);
+    font-weight: 620;
+    line-height: 1.2;
+  }
+
+  .controls {
+    display: flex;
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .controls .button[data-demo='next'] {
+    min-width: 8.5rem;
+  }
+
+  .button[aria-disabled='true'] {
+    border-color: var(--color-border);
+    background: none;
+    color: var(--color-text-muted);
+    cursor: default;
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  caption {
+    padding-block-end: var(--space-2);
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+  }
+
+  td[data-state='locked'] {
+    box-shadow: inset 5px 0 0 var(--color-accent);
+    font-weight: 600;
+  }
+
+  td[data-state='waiting'] {
+    color: var(--color-text-muted);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-3);
+    max-width: var(--width-prose);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @container (min-width: 40rem) {
+    .stage {
+      grid-template-areas: 'a la event lb b';
+      grid-template-columns: minmax(0, 1fr) var(--space-12) 11rem var(--space-12) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .link {
+      align-self: center;
+      width: 100%;
+      height: var(--thick);
+    }
+
+    .panel {
+      grid-template-columns: 1fr auto;
+    }
+
+    .explain {
+      min-height: 8.6rem;
+    }
+  }
+</style>

@@ -1,19 +1,17 @@
 ---
-import CvLink from '../components/CvLink.astro'
-import Expertise from '../components/Expertise.astro'
-import ProjectFigure from '../components/ProjectFigure.astro'
-import ProjectPreview from '../components/ProjectPreview.astro'
-import TitleBlock from '../components/TitleBlock.astro'
+import Layers from '../components/Layers.astro'
+import ProjectText from '../components/ProjectText.astro'
+import ProjectVisual from '../components/ProjectVisual.astro'
 import { profile } from '../data/profile'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { getCvPath } from '../lib/cv'
 import { getProjects } from '../lib/projects'
 
 const featured = (await getProjects()).filter(({ data }) => data.featured)
-const [lead, ...rest] = featured
-const closing = rest.pop()
-if (!lead || !closing) throw new Error('The home page needs at least two featured case studies')
+const [lead, second, ...rest] = featured
+if (!lead || !second) throw new Error('The home page needs at least two featured case studies')
 
-const [msc, bsc] = profile.education
+const cvPath = getCvPath()
 
 const person = {
   '@context': 'https://schema.org',
@@ -29,85 +27,94 @@ const person = {
   description={`${profile.name} is a ${profile.headline.toLowerCase()} in Cardiff. Case studies on ticketing, document retrieval, a client project and hosting infrastructure.`}
   structuredData={person}
 >
-  <div class="hero">
-    <h1>{profile.name}</h1>
+  <div class="hero grid">
+    <h1>
+      <span class="name">
+        {profile.name}
+        <span class="role">, {profile.headline.toLowerCase()}</span>
+      </span>{' '}
+      <span class="claim">{profile.claim}</span>
+    </h1>
     <div class="intro stack">
-      <p class="headline">{profile.headline}</p>
       <p class="lead">{profile.statement}</p>
       <div class="actions">
         <a class="button button-solid" href="/projects">
-          Explore projects
+          Explore my work
         </a>
-        <CvLink />
-        {profile.links.map(({ label, href }) => (
-          <a href={href}>{label}</a>
-        ))}
+        {cvPath && (
+          <a class="button" href={cvPath} download>
+            Download CV
+          </a>
+        )}
       </div>
     </div>
-    <div class="facts">
-      <TitleBlock
-        facts={[
-          { term: 'Based in', value: profile.location },
-          { term: 'Studying', value: `${msc?.title}, Cardiff University` },
-          { term: 'Previously', value: `${profile.experience[0]?.title}, InterProbe` },
-          { term: 'Right to work', value: 'UK, no sponsorship needed' },
-        ]}
-      />
-    </div>
+    <ul class="path">
+      {profile.path.map(({ when, what, where }) => (
+        <li>
+          <span class="when">{when}</span>
+          <span>
+            <strong>{what}</strong> {where}
+          </span>
+        </li>
+      ))}
+    </ul>
   </div>
 
-  <section class="section">
-    <h2>Selected engineering work</h2>
-    <div class="feature">
-      <ProjectPreview project={lead} />
-      <ProjectFigure project={lead} />
-    </div>
-    <div class="others">
+  <section aria-labelledby="work">
+    <h2 id="work" class="visually-hidden">
+      Selected work
+    </h2>
+
+    <article class="lead-project">
+      <div class="lead-text">
+        <ProjectText project={lead} />
+      </div>
+      <ProjectVisual
+        project={lead}
+        sizes="(min-width: 86rem) 50rem, (min-width: 64rem) 58vw, 84vw"
+        priority
+      />
+    </article>
+
+    <article class="second-project">
+      <ProjectVisual
+        project={second}
+        sizes="(min-width: 86rem) 43rem, (min-width: 64rem) 52vw, 92vw"
+      />
+      <ProjectText project={second} />
+    </article>
+
+    <div class="pair-projects">
       {rest.map((project) => (
-        <ProjectPreview project={project} />
+        <article>
+          <ProjectVisual {project} sizes="(min-width: 64rem) 46vw, 92vw" />
+          <ProjectText {project} />
+        </article>
       ))}
     </div>
-    <div class="feature closing">
-      <div class="closing-text">
-        <ProjectPreview project={closing} />
-      </div>
-      <ProjectFigure project={closing} />
-    </div>
+
+    <p class="more">
+      <a href="/projects">All projects, including earlier work</a>
+    </p>
   </section>
 
-  <section class="section section-grid">
-    <h2>Engineering expertise</h2>
-    <Expertise />
+  <section class="section">
+    <h2>From database to deployment</h2>
+    <Layers />
   </section>
 
-  <section class="section section-grid">
-    <h2>Background</h2>
-    <div class="background stack">
-      <p>
-        I am studying for an MSc in Software Engineering at Cardiff University’s National Software
-        Academy. I previously worked as a Developer at InterProbe on a geospatial analytics platform
-        and its backend query functionality.
-      </p>
-      <p>
-        My first degree was in architecture, at {bsc?.organisation}. It gave me a grounding in
-        structured problem-solving, design reasoning and attention to detail.
-      </p>
-      <p>
-        <a href="/about">More about my background</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="section section-grid">
+  <section class="section invite">
     <h2>Get in touch</h2>
-    <div class="background stack">
+    <div class="stack">
       <p>
-        I am glad to hear about software engineering roles, technical projects and collaboration.
+        I am glad to hear about software engineering roles, technical projects and collaboration.{' '}
+        {profile.rightToWork}.
       </p>
-      <p>
-        <a class="button" href="/contact">
+      <p class="actions">
+        <a class="button button-solid" href="/contact">
           Contact me
         </a>
+        <a href="/about">More about my background</a>
       </p>
     </div>
   </section>
@@ -115,83 +122,152 @@ const person = {
 
 <style>
   .hero {
+    row-gap: var(--space-6);
+    padding-block: clamp(1.5rem, 3.4vw, 3rem) clamp(2rem, 3.4vw, 3rem);
+  }
+
+  h1 {
     display: grid;
-    gap: var(--space-8);
-    padding-block: clamp(2rem, 6vw, 5rem) var(--space-section);
+    gap: var(--space-3);
   }
 
-  .hero h1 {
-    font-size: var(--text-hero);
-    font-stretch: 120%;
-    font-weight: 660;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-    margin-inline-start: -0.05em;
-  }
-
-  .headline {
+  .name {
     font-size: var(--text-xl);
-    font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1.25;
   }
 
-  .actions {
-    padding-block-start: var(--space-3);
+  .role {
+    font-weight: 480;
+    color: var(--color-text-muted);
   }
 
-  .background {
-    max-width: var(--width-prose);
+  .claim {
+    max-width: 17em;
+    font-size: var(--text-hero);
+    font-weight: 640;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
-  .feature,
-  .others {
+  .path {
     display: grid;
-    gap: var(--space-8);
+    align-content: end;
+    font-size: var(--text-sm);
+    line-height: 1.4;
   }
 
-  .others,
-  .closing {
+  .path li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: baseline;
+    padding-block: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .path strong {
+    font-weight: 620;
+  }
+
+  .when {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  article {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  .lead-project {
+    background: var(--ground-eventora);
+  }
+
+  .lead-text {
+    padding: clamp(1rem, 3vw, 2.5rem);
+    padding-block-end: 0;
+  }
+
+  /* Phones show the picture first. The heading still comes first for screen readers. */
+  @media (max-width: 63.99rem) {
+    .lead-text {
+      order: 1;
+      padding-block: 0 var(--space-6);
+    }
+  }
+
+  .second-project,
+  .pair-projects {
     margin-block-start: var(--space-section);
   }
 
-  .others {
-    gap: var(--space-12) clamp(2rem, 6vw, 6rem);
+  .pair-projects {
+    display: grid;
+    gap: var(--space-section) var(--gutter);
+  }
+
+  .pair-projects article {
+    align-content: start;
+  }
+
+  .more {
+    margin-block: var(--space-12) var(--space-section);
+  }
+
+  .invite {
+    display: grid;
+    gap: var(--space-4) var(--gutter);
+  }
+
+  .invite h2 {
+    margin: 0;
   }
 
   @media (min-width: 48rem) {
-    .others {
-      grid-template-columns: 7fr 5fr;
+    .pair-projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Lines the two texts up, whatever the height of the drawings above them. */
+    .pair-projects article {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .invite {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 64rem) {
-    .hero {
-      grid-template-columns: 7fr 5fr;
-      column-gap: clamp(2rem, 6vw, 6rem);
-      row-gap: clamp(2.5rem, 5vw, 5rem);
-    }
-
-    .hero h1 {
+    h1 {
       grid-column: 1 / -1;
     }
 
-    .facts {
-      align-self: end;
+    .intro {
+      grid-column: 1 / span 6;
     }
 
-    .feature {
-      grid-template-columns: 5fr 7fr;
-      gap: clamp(2rem, 6vw, 6rem);
-      align-items: start;
+    .path {
+      grid-column: 8 / -1;
     }
 
-    /* Mirrors the opening feature. */
-    .closing {
-      grid-template-columns: 7fr 5fr;
+    .lead-project {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: end;
     }
 
-    .closing-text {
-      order: 1;
+    .lead-text {
+      align-self: start;
+      padding-block-end: clamp(1rem, 3vw, 2.5rem);
+      padding-inline-end: 0;
+    }
+
+    .second-project {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
     }
   }
 </style>

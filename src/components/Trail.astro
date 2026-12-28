@@ -1,0 +1,112 @@
+---
+/**
+ * The steps of a TrailTales visit, set as a trail. The application's own screens are left out until
+ * permission to publish them is confirmed.
+ */
+const stops = [
+  { label: 'Follow', detail: 'A map marks the checkpoints along the trail' },
+  { label: 'Scan', detail: 'Each checkpoint has its own QR code' },
+  { label: 'Progress', detail: 'The map shows which ones have been visited' },
+  { label: 'Collect', detail: 'Points are saved in a database transaction' },
+]
+---
+
+<div class="trail">
+  <ol class="stops">
+    {stops.map(({ label, detail }) => (
+      <li>
+        <strong>{label}</strong>
+        <span>{detail}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .trail {
+    container-type: inline-size;
+    height: 100%;
+  }
+
+  .stops {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-4);
+    height: 100%;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--ground-plain);
+    line-height: 1.35;
+  }
+
+  li {
+    --dot: 1.1rem;
+
+    position: relative;
+    padding-inline-start: 2.75rem;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.45rem;
+    inset-inline-start: 0;
+    width: var(--dot);
+    height: var(--dot);
+    border: 3px solid var(--color-accent);
+    border-radius: 50%;
+  }
+
+  li:last-child::before {
+    background: var(--color-accent);
+  }
+
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block: calc(0.45rem + var(--dot) + 0.25rem) calc(-1 * var(--space-4) - 0.2rem);
+    inset-inline-start: calc(var(--dot) / 2 - 1px);
+    border-inline-start: 2px dashed var(--color-text-muted);
+  }
+
+  strong {
+    display: block;
+    font-size: var(--text-3xl);
+    font-stretch: var(--width-display);
+    font-weight: 640;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  span {
+    display: block;
+    margin-block-start: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @container (min-width: 46rem) {
+    .stops {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+    }
+
+    li {
+      padding: calc(var(--dot) + var(--space-4)) 0 0;
+    }
+
+    li::before {
+      inset-block-start: 0;
+    }
+
+    li:not(:last-child)::after {
+      inset-block: calc(var(--dot) / 2 - 1px) auto;
+      inset-inline: calc(var(--dot) + 0.25rem) calc(-1 * var(--space-6) + 0.25rem);
+      border-inline-start: 0;
+      border-block-start: 2px dashed var(--color-text-muted);
+    }
+
+    strong {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

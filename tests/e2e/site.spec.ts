@@ -12,7 +12,11 @@ const caseStudies = [
   },
 ]
 const indexable = [
-  { path: '/', heading: 'Alibek Kerimov' },
+  {
+    path: '/',
+    heading:
+      'Alibek Kerimov, backend-oriented full-stack software engineer Building reliable software, from database to deployment.',
+  },
   { path: '/about', heading: 'About' },
   { path: '/projects', heading: 'Projects' },
   ...caseStudies,
@@ -23,12 +27,16 @@ const hidden = [
   { path: '/missing-page', heading: 'Page not found' },
 ]
 /** Scripts allowed in addition to the theme script. */
-const pageScripts: Record<string, RegExp> = { '/contact': /contact/, '/game': /game/ }
+const pageScripts: Record<string, RegExp> = {
+  '/contact': /contact/,
+  '/game': /game/,
+  '/projects/eventora': /LockDemo/,
+}
 
 const background = (page: Page) =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-const LIGHT = 'rgb(238, 240, 238)'
-const DARK = 'rgb(17, 25, 29)'
+const LIGHT = 'rgb(239, 237, 234)'
+const DARK = 'rgb(20, 21, 22)'
 
 for (const { path, heading } of [...indexable, ...hidden]) {
   test.describe(path, () => {
@@ -78,6 +86,13 @@ for (const { path, heading } of [...indexable, ...hidden]) {
         expect(violations.map(({ id, nodes }) => [id, nodes.map((n) => n.html)])).toEqual([])
       })
     }
+
+    test('has no automatically detectable accessibility issues on a phone', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(path)
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      expect(violations.map(({ id, nodes }) => [id, nodes.map((n) => n.html)])).toEqual([])
+    })
   })
 }
 
@@ -160,7 +175,11 @@ test('external links are the approved ones, over HTTPS', async ({ page }) => {
   expect([...found].sort()).toEqual([
     'https://github.com/archila99',
     'https://github.com/archila99/eventora',
+    'https://github.com/archila99/eventora/blob/main/backend/src/services/bookingService.ts',
+    'https://github.com/archila99/eventora/blob/main/backend/tests/concurrency.test.ts',
     'https://github.com/archila99/eventwise-ai',
+    'https://github.com/archila99/eventwise-ai/blob/main/docs/testing/FINAL-REPORT.md',
+    'https://github.com/archila99/eventwise-ai/blob/main/eventwise/retrieval/retrieve.py',
     'https://movie-selection-pi.vercel.app/',
     'https://news-beta-drab.vercel.app/',
     'https://video-color-analyzer.vercel.app/',
@@ -236,9 +255,10 @@ test.describe('theme', () => {
 })
 
 test('controls show a visible outline when focused by keyboard', async ({ page, browserName }) => {
-  test.skip(browserName === 'webkit', 'Safari only tabs to links when a system setting is on')
+  // Safari tabs to links with Option held, unless a system setting is on.
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
   await page.goto('/')
-  await page.keyboard.press('Tab')
+  await page.keyboard.press(tab)
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused()
   for (let i = 0; i < 10; i++) {
     const outline = await page.evaluate(() => {
@@ -246,7 +266,7 @@ test('controls show a visible outline when focused by keyboard', async ({ page, 
       return `${style.outlineStyle} ${style.outlineWidth}`
     })
     expect(outline).toBe('solid 3px')
-    await page.keyboard.press('Tab')
+    await page.keyboard.press(tab)
   }
 })
 
@@ -260,7 +280,7 @@ test('skip link moves focus to the main content', async ({ page }) => {
 test('transitions are removed when reduced motion is requested', async ({ page }) => {
   const duration = () =>
     page
-      .getByRole('link', { name: 'Explore projects' })
+      .getByRole('link', { name: 'Explore my work' })
       .evaluate((link) => parseFloat(getComputedStyle(link).transitionDuration))
   await page.goto('/')
   expect(await duration()).toBeGreaterThan(0.1)
@@ -269,12 +289,33 @@ test('transitions are removed when reduced motion is requested', async ({ page }
 })
 
 test('copies the email address and announces it', async ({ page, context, browserName }) => {
-  test.skip(browserName !== 'chromium', 'Only Chromium lets a test read the clipboard')
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  // Only Chromium lets a test read the clipboard. Elsewhere, record what the page writes to it.
+  const canRead = browserName === 'chromium'
+  if (canRead) await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  else {
+    await page.addInitScript(() => {
+      navigator.clipboard.writeText = async (text) => {
+        document.documentElement.dataset['copied'] = text
+      }
+    })
+  }
   await page.goto('/contact')
   await page.getByRole('button', { name: 'Copy address' }).click()
   await expect(page.getByRole('status')).toHaveText('Copied')
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('alibek010299@gmail.com')
+  const copied = await page.evaluate(
+    (read) => (read ? navigator.clipboard.readText() : document.documentElement.dataset['copied']),
+    canRead,
+  )
+  expect(copied).toBe('alibek010299@gmail.com')
+})
+
+test('says so when the email address cannot be copied', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('refused'))
+  })
+  await page.goto('/contact')
+  await page.getByRole('button', { name: 'Copy address' }).click()
+  await expect(page.getByRole('status')).toContainText('Could not copy')
 })
 
 test('CV links work', async ({ page, request }) => {
@@ -307,6 +348,10 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('[data-theme-toggle]')).toBeHidden()
     await page.goto('/projects/eventora')
     await expect(page.getByRole('heading', { name: 'Why lock rows?' })).toBeVisible()
+    await expect(page.locator('[data-demo="live"]')).toBeHidden()
+    await expect(page.getByRole('table', { name: /Two buyers and one ticket/ })).toContainText(
+      'Is refused',
+    )
     await page.goto('/contact')
     await expect(page.locator('[data-copy]')).toBeHidden()
     await page.goto('/game')
@@ -344,4 +389,117 @@ test('the infrastructure page reveals no addresses, accounts or server paths', a
   const html = await page.content()
   expect(html).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b/)
   expect(html).not.toMatch(/\/etc\/|\/var\/|\/home\/|ssh \w+@|BEGIN [A-Z ]*KEY/)
+})
+
+test('screenshots load, are described and reserve their space', async ({ page }) => {
+  let total = 0
+  for (const { path } of indexable) {
+    await page.goto(path)
+    const images = page.locator('main img')
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+        .toBeGreaterThan(0)
+      expect((await image.getAttribute('alt'))?.length, path).toBeGreaterThan(20)
+      // Width and height let the browser reserve the space, so text does not jump.
+      expect(Number(await image.getAttribute('width')), path).toBeGreaterThan(0)
+      expect(Number(await image.getAttribute('height')), path).toBeGreaterThan(0)
+      total++
+    }
+  }
+  expect(total).toBeGreaterThanOrEqual(11)
+})
+
+test('phones download small pictures', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({
+    baseURL: baseURL!,
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+  })
+  const page = await context.newPage()
+  await page.goto('/')
+  const images = page.locator('main img')
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+      .toBeGreaterThan(0)
+    const file = await image.evaluate((img: HTMLImageElement) => img.currentSrc)
+    expect((await (await page.request.get(file)).body()).length).toBeLessThan(60_000)
+  }
+  await context.close()
+})
+
+test.describe('lock demonstration', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/projects/eventora')
+  })
+
+  test('moves forwards, backwards and starts again', async ({ page }) => {
+    const demo = page.getByRole('group', { name: 'Two buyers, one ticket' })
+    const next = demo.getByRole('button', { name: 'Next step' })
+    const back = demo.getByRole('button', { name: 'Back' })
+    const status = demo.getByRole('status')
+
+    await expect(status).toContainText('Step 1 of 7')
+    await expect(back).toHaveAttribute('aria-disabled', 'true')
+    await expect(demo).toContainText('Not locked')
+    await expect(page.getByRole('table', { name: /Two buyers and one ticket/ })).toBeHidden()
+
+    await next.click()
+    await expect(demo).toContainText('Locked by buyer A')
+    await next.click()
+    await expect(status).toContainText('Buyer B has to wait')
+    await next.click()
+    await expect(demo).toContainText('1 left')
+    await next.click()
+    await expect(demo).toContainText('Locked by buyer B')
+    await expect(demo).toContainText('0 left')
+    await back.click()
+    await expect(status).toContainText('Step 4 of 7')
+    await expect(demo).toContainText('1 left')
+    for (let i = 0; i < 3; i++) await next.click()
+    await expect(demo).toContainText('Is refused')
+    await expect(demo).toContainText('Not locked')
+
+    await demo.getByRole('button', { name: 'Start again' }).click()
+    await expect(status).toContainText('Step 1 of 7')
+  })
+
+  test('works from the keyboard without losing focus', async ({ page }) => {
+    const next = page.locator('[data-demo="next"]')
+    const back = page.locator('[data-demo="back"]')
+    await next.focus()
+    for (let i = 0; i < 6; i++) await page.keyboard.press('Enter')
+    await expect(next).toHaveText('Start again')
+    await expect(next).toBeFocused()
+    await back.focus()
+    for (let i = 0; i < 8; i++) await page.keyboard.press('Space')
+    await expect(page.locator('[data-demo="count"]')).toHaveText('Step 1 of 7')
+    await expect(back).toBeFocused()
+  })
+
+  test('has no accessibility issues at any step, in either theme', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme })
+      for (let i = 0; i < 7; i++) {
+        const { violations } = await new AxeBuilder({ page }).include('[data-lock-demo]').analyze()
+        expect(violations.map(({ id }) => id)).toEqual([])
+        await page.locator('[data-demo="next"]').click()
+      }
+    }
+  })
+
+  test('says that it is a simulation, and sends nothing', async ({ page }) => {
+    await expect(page.locator('[data-lock-demo] figcaption')).toContainText('simulation')
+    const requests: string[] = []
+    await page.waitForLoadState('networkidle')
+    page.on('request', (request) => {
+      if (request.resourceType() !== 'image') requests.push(request.url())
+    })
+    for (let i = 0; i < 7; i++) await page.locator('[data-demo="next"]').click()
+    expect(requests).toEqual([])
+  })
 })

@@ -1,127 +1,157 @@
 ---
 import CvLink from '../components/CvLink.astro'
-import Expertise from '../components/Expertise.astro'
 import Timeline from '../components/Timeline.astro'
 import { profile } from '../data/profile'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { getCvPath } from '../lib/cv'
 
-const hasCv = getCvPath() !== null
+const career = [
+  ...profile.education.slice(0, 1),
+  ...profile.experience,
+  ...profile.education.slice(1),
+]
+
+const principles = [
+  {
+    title: 'Put critical rules where they cannot be skipped',
+    text: 'If something must never happen, such as selling one ticket twice, the database should prevent it. A check in the interface is a convenience, not a guarantee.',
+  },
+  {
+    title: 'Separate the parts that can fail',
+    text: 'When searching and answering are distinct steps, a wrong answer can be traced to one of them. Clear boundaries make faults easier to find.',
+  },
+  {
+    title: 'Say what has not been proven',
+    text: 'My case studies state their limits. If I have not measured something, I do not quote a number.',
+  },
+]
 ---
 
 <BaseLayout
   title="About"
-  description={`${profile.name}: MSc Software Engineering student at Cardiff University previously a Developer at InterProbe, and a first degree in architecture.`}
+  description={`${profile.name}: MSc Software Engineering student at Cardiff University, previously a Developer at InterProbe, with a first degree in architecture.`}
 >
-  <div class="page-head">
+  <div class="head grid">
     <h1>About</h1>
-    <p class="lead">
+    <p class="opening">
       I am a {profile.headline.toLowerCase()} based in Cardiff. I am most interested in what happens
       behind the interface: how data is modelled, what happens when two requests collide, and who is
       allowed to do what.
     </p>
-  </div>
-
-  <section class="section section-grid">
-    <h2>Software engineering</h2>
     <div class="copy stack">
       <p>
         My recent projects cover different kinds of backend problem.{' '}
-        <a href="/projects/eventora">Eventora</a> is about keeping ticket sales correct when buyers
-        compete. <a href="/projects/eventwise-ai">EventWise AI</a> is about finding the right
-        evidence before a language model answers. <a href="/projects/trailtales">TrailTales</a> was
-        built in a team for a client, where I also took on Product Owner responsibilities.
+        <a href="/projects/eventora">Eventora</a> keeps ticket sales correct when buyers compete.{' '}
+        <a href="/projects/eventwise-ai">EventWise AI</a> finds the right evidence before a language
+        model answers. <a href="/projects/trailtales">TrailTales</a> was built in a team for a
+        client, where I also took on Product Owner responsibilities. I configured and secured{' '}
+        <a href="/projects/self-hosted-infrastructure">my own server</a> to host this kind of work.
       </p>
-      <p>
-        I also configured and secured{' '}
-        <a href="/projects/self-hosted-infrastructure">my own server</a> to host this kind of
-        application.
-      </p>
+    </div>
+    <div class="copy stack">
       <p>
         My first degree was in architecture. It gave me a grounding in structured problem-solving,
-        systems thinking and design reasoning, along with close attention to detail. Those carry
-        over directly to software, where loose requirements also have to become a structure that
-        holds.
+        systems thinking and design reasoning. Those carry over directly to software, where loose
+        requirements also have to become a structure that holds.
       </p>
+      <div class="actions">
+        <CvLink />
+      </div>
     </div>
-  </section>
+  </div>
 
   <section class="section section-grid">
-    <h2>Experience</h2>
-    <Timeline entries={profile.experience} />
+    <h2>Experience and education</h2>
+    <Timeline entries={career} />
   </section>
 
-  <section class="section section-grid">
-    <h2>Education</h2>
-    <Timeline entries={profile.education} />
-  </section>
-
-  <section class="section section-grid">
-    <h2>Technical expertise</h2>
-    <Expertise />
-  </section>
-
-  <section class="section section-grid">
+  <section class="section">
     <h2>How I work</h2>
-    <div class="copy stack">
-      <h3>Put critical rules where they cannot be skipped</h3>
-      <p>
-        If something must never happen, such as selling one ticket twice, the database should
-        prevent it. A check in the interface is a convenience, not a guarantee.
-      </p>
-      <h3>Separate the parts that can fail</h3>
-      <p>
-        When searching and answering are distinct steps, a wrong answer can be traced to one of
-        them. Clear boundaries make faults easier to find.
-      </p>
-      <h3>Say what has not been proven</h3>
-      <p>
-        My case studies state their limits. If I have not measured something, I do not quote a
-        number.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section-grid">
-    <h2>Interests</h2>
-    <div class="copy stack">
-      <p>
-        Backend and API design, databases, software architecture, application security, geospatial
-        software, AI-powered applications, and testing and reliability.
-      </p>
+    <div class="principles">
+      {principles.map(({ title, text }) => (
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
     </div>
   </section>
 
   <section class="section section-grid">
     <h2>Working together</h2>
-    <div class="copy stack">
+    <div class="stack">
       <p>
-        I am based in {profile.location}. {profile.rightToWork}.
+        I am based in {profile.location}. {profile.rightToWork}. I am most drawn to work on
+        backends, databases, application security and the reliability of systems that people depend
+        on.
       </p>
-      <div class="actions">
+      <p>
         <a class="button button-solid" href="/contact">
           Contact me
         </a>
-        {hasCv && <CvLink />}
-      </div>
+      </p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .copy {
+  .head {
+    row-gap: var(--space-6);
+    padding-block: clamp(1.5rem, 3.4vw, 3rem) var(--space-12);
+  }
+
+  .opening {
+    max-width: 34em;
+    font-size: var(--text-2xl);
+    font-weight: 480;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  .copy,
+  .section p {
     max-width: var(--width-prose);
   }
 
-  .copy h3 {
+  .principles {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  .principles h3 {
     font-size: var(--text-lg);
+    line-height: 1.25;
   }
 
-  .copy h3 + p {
-    margin-block-start: var(--space-1);
+  .principles p {
+    margin-block-start: var(--space-2);
   }
 
-  .copy p + h3 {
-    margin-block-start: var(--space-6);
+  @media (min-width: 48rem) {
+    .principles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .copy {
+      grid-column: span 6;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    h1 {
+      grid-column: 1 / span 3;
+    }
+
+    .opening {
+      grid-column: 4 / -1;
+    }
+
+    .copy {
+      grid-column: 4 / span 5;
+    }
+
+    .copy + .copy {
+      grid-column: 9 / -1;
+    }
   }
 </style>

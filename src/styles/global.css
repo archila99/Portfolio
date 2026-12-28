@@ -39,9 +39,9 @@ h1,
 h2,
 h3 {
   font-stretch: var(--width-display);
-  font-weight: 640;
+  font-weight: 620;
   line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
@@ -94,7 +94,18 @@ button {
   width: 100%;
   max-width: var(--width-page);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
+  padding-inline: clamp(1rem, 3.4vw, 3rem);
+}
+
+/* The page grid. Children span four columns on phones and choose their span above that. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.grid > * {
+  grid-column: 1 / -1;
 }
 
 .stack > * + * {
@@ -105,18 +116,27 @@ button {
   color: var(--color-text-muted);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .lead {
-  max-width: 36rem;
+  max-width: 38rem;
   font-size: var(--text-lg);
   line-height: 1.5;
 }
 
 .page-head {
-  padding-block: clamp(2.5rem, 6vw, 5rem) var(--space-12);
+  padding-block: clamp(1.5rem, 3.4vw, 3rem) var(--space-8);
 }
 
 .page-head .lead {
-  margin-block-start: var(--space-6);
+  margin-block-start: var(--space-4);
 }
 
 /* Heading in the margin, content on the main measure. */
@@ -126,7 +146,7 @@ button {
 }
 
 .section > h2 {
-  margin-block-end: var(--space-8);
+  margin-block-end: var(--space-6);
 }
 
 .section-grid > h2 {
@@ -135,12 +155,20 @@ button {
 
 .section-grid {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-6) var(--gutter);
 }
 
 @media (min-width: 64rem) {
   .section-grid {
-    grid-template-columns: 4fr 8fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .section-grid > h2 {
+    grid-column: span 3;
+  }
+
+  .section-grid > :not(h2) {
+    grid-column: 4 / -1;
   }
 }
 
@@ -153,7 +181,7 @@ button {
 
 .button {
   display: inline-block;
-  padding: 0.7rem 1.25rem;
+  padding: 0.65rem 1.15rem;
   border: 1px solid var(--color-solid);
   background: transparent;
   font-weight: 600;
@@ -180,8 +208,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
-  font-size: var(--text-sm);
-  font-stretch: var(--width-label);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
 
@@ -196,11 +224,32 @@ button {
 
 .prose > h2 {
   margin-block-start: var(--space-12);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-rule);
+  max-width: none;
+}
+
+.prose:first-child > h2:first-child {
+  margin-block-start: 0;
+}
+
+.prose > h3 {
+  margin-block-start: var(--space-8);
   font-size: var(--text-xl);
 }
 
-.prose > h2:first-child {
-  margin-block-start: 0;
+.prose pre {
+  max-width: 100%;
+  padding: var(--space-4);
+  white-space: pre-wrap;
+  background: var(--ground-server);
+  color: var(--on-server);
+  line-height: 1.6;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
 }
 
 .prose :is(ul, ol) {
@@ -274,4 +323,13 @@ button {
   [data-theme-toggle] {
     display: none;
   }
+}
+
+/* Screenshots. The hairline keeps a white interface distinct from a pale page. */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-surface);
+  outline: 1px solid light-dark(rgb(25 24 23 / 0.16), rgb(255 255 255 / 0.12));
 }

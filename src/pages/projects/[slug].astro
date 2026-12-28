@@ -1,9 +1,7 @@
 ---
 import { render } from 'astro:content'
-import FlowDiagram from '../../components/FlowDiagram.astro'
-import Infrastructure from '../../components/Infrastructure.astro'
-import TicketLock from '../../components/TicketLock.astro'
-import TitleBlock from '../../components/TitleBlock.astro'
+import CaseFigure from '../../components/CaseFigure.astro'
+import ProjectVisual from '../../components/ProjectVisual.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { formatPeriod } from '../../lib/format'
 import { getProjects } from '../../lib/projects'
@@ -18,8 +16,11 @@ export async function getStaticPaths() {
 
 const { project, next } = Astro.props
 const { data } = project
-const { Content, headings } = await render(project)
+const { headings } = await render(project)
 const contents = headings.filter(({ depth }) => depth === 2)
+
+/** Text and figure names in turn, split where the Markdown places a figure. */
+const parts = (project.rendered?.html ?? '').split(/<!--\s*figure:\s*(.+?)\s*-->/)
 
 const statusLabels = {
   prototype: 'Prototype',
@@ -29,53 +30,80 @@ const statusLabels = {
 }
 
 const facts = [
-  { term: 'Project', value: data.category },
+  { term: 'My role', value: data.role },
   {
     term: 'Work',
     value: data.team && (data.team === 'team' ? 'Team project' : 'Individual project'),
   },
-  { term: 'My role', value: data.role },
   { term: 'Status', value: data.projectStatus && statusLabels[data.projectStatus] },
   { term: 'Dates', value: data.startDate && formatPeriod(data.startDate, data.endDate) },
-  { term: 'Built with', value: data.technologies.join(', ') },
   { term: 'Public demo', value: data.demoUrl && !data.demoLive ? 'Not deployed yet' : undefined },
-]
+].filter(({ value }) => value)
+
+const hasScreens = data.preview === 'eventora' || data.preview === 'eventwise'
 ---
 
 <BaseLayout title={data.title} description={data.summary} type="article">
   <article>
-    <header class="page-head">
-      <h1>{data.title}</h1>
-      <p class="lead">{data.summary}</p>
-    </header>
-
-    <div class="layout section">
-      <aside class="stack" aria-label="Project details">
-        <TitleBlock facts={facts} />
+    <header class="head grid">
+      <div class="intro">
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+      </div>
+      <div class="facts">
+        <dl>
+          {facts.map(({ term, value }) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
         {(data.repositoryUrl || data.demoLive) && (
           <p class="actions">
-            {data.demoLive && <a href={data.demoUrl}>Live demo</a>}
-            {data.repositoryUrl && <a href={data.repositoryUrl}>Source code</a>}
+            {data.demoLive && (
+              <a class="button button-solid" href={data.demoUrl}>
+                Live demo
+              </a>
+            )}
+            {data.repositoryUrl && (
+              <a class="button" href={data.repositoryUrl}>
+                Source code
+              </a>
+            )}
           </p>
         )}
-        <nav aria-label="On this page">
-          <ul class="contents">
-            {contents.map(({ slug, text }) => (
-              <li>
-                <a href={`#${slug}`}>{text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
+      </div>
+      <ul class="tech" aria-label="Technologies">
+        {data.technologies.map((name) => (
+          <li>{name}</li>
+        ))}
+      </ul>
+    </header>
+
+    {hasScreens && (
+      <div class={`cover ${data.preview}`}>
+        <div>
+          <ProjectVisual {project} sizes="(min-width: 86rem) 62rem, 80vw" priority />
+        </div>
+      </div>
+    )}
+
+    <div class="layout grid">
+      <nav aria-label="On this page">
+        <ul class="contents">
+          {contents.map(({ slug, text }) => (
+            <li>
+              <a href={`#${slug}`}>{text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div class="body">
-        {data.architecture && <FlowDiagram {...data.architecture} />}
-        {data.figure === 'ticket-lock' && <TicketLock detailed />}
-        {data.figure === 'infrastructure' && <Infrastructure detailed />}
-        <div class="prose">
-          <Content />
-        </div>
+        {parts.map((part, i) =>
+          i % 2 ? <CaseFigure names={part} {project} /> : <div class="prose" set:html={part} />,
+        )}
       </div>
     </div>
   </article>
@@ -91,25 +119,66 @@ const facts = [
 </BaseLayout>
 
 <style>
-  .layout,
-  .body {
-    display: grid;
-    gap: var(--space-12);
+  .head {
+    row-gap: var(--space-6);
+    padding-block: clamp(1.5rem, 3.4vw, 3rem) var(--space-8);
   }
 
-  .body > * {
-    min-width: 0;
+  .lead {
+    margin-block-start: var(--space-4);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .facts dl > div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    padding-block: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  .eventora {
+    background: var(--ground-eventora);
+  }
+
+  .eventwise {
+    background: var(--ground-eventwise);
+  }
+
+  .cover > div {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  .layout {
+    padding-block: var(--space-8) var(--space-section);
   }
 
   .contents {
     display: none;
     font-size: var(--text-sm);
+    line-height: 1.35;
   }
 
   .contents a {
-    display: inline-block;
-    padding-block: var(--space-1);
-    text-decoration-color: var(--color-border);
+    display: block;
+    padding-block: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+    text-decoration: none;
+  }
+
+  .contents a:hover {
+    text-decoration: underline;
   }
 
   .next {
@@ -118,21 +187,26 @@ const facts = [
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-4) var(--space-8);
+    padding-block-end: var(--space-12);
   }
 
   .next-link {
     font-size: var(--text-xl);
     font-stretch: var(--width-display);
-    font-weight: 640;
+    font-weight: 620;
   }
 
   @media (min-width: 64rem) {
-    .layout {
-      grid-template-columns: 4fr 8fr;
-      gap: clamp(2rem, 5vw, 5rem);
+    .intro {
+      grid-column: 1 / span 7;
     }
 
-    aside {
+    .facts {
+      grid-column: 9 / -1;
+    }
+
+    nav[aria-label='On this page'] {
+      grid-column: 1 / span 3;
       position: sticky;
       inset-block-start: var(--space-6);
       align-self: start;
@@ -140,6 +214,10 @@ const facts = [
 
     .contents {
       display: block;
+    }
+
+    .body {
+      grid-column: 4 / -1;
     }
   }
 </style>

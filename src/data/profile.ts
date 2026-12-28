@@ -12,7 +12,11 @@ type Entry = {
 type Profile = {
   name: string
   headline: string
+  /** The home page headline. */
+  claim: string
   statement: string
+  /** The short career line on the home page, most recent first. */
+  path: { when: string; what: string; where: string }[]
   location: string
   rightToWork: string
   email: string | null
@@ -26,8 +30,14 @@ type Profile = {
 export const profile: Profile = {
   name: 'Alibek Kerimov',
   headline: 'Backend-oriented full-stack software engineer',
+  claim: 'Building reliable software, from database to deployment.',
   statement:
-    'I build reliable, maintainable applications from the database up: data models, transactional workflows, APIs, interfaces and the infrastructure to host them.',
+    'I build data models, transactional workflows, APIs and interfaces, and the infrastructure to host them. I am based in Cardiff, where I am studying for my MSc.',
+  path: [
+    { when: 'Now', what: 'MSc Software Engineering,', where: 'Cardiff University' },
+    { when: '2024–2025', what: 'Developer,', where: 'InterProbe, geospatial analytics' },
+    { when: '2022', what: 'BSc Architecture,', where: 'Bilkent University' },
+  ],
   location: 'Cardiff, United Kingdom',
   rightToWork: 'Authorised to work in the UK without sponsorship',
   email: 'alibek010299@gmail.com',

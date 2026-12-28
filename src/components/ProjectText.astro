@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { data, id } = Astro.props.project
+---
+
+<div class="text stack">
+  <h3>
+    <a href={`/projects/${id}`}>{data.title}</a>
+  </h3>
+  <p class="problem">{data.problem}</p>
+  <p class="muted">{data.summary}</p>
+  {data.contributions && (
+    <p class="muted">
+      My part in the team: {data.contributions.map((part) => part.toLowerCase()).join(', ')}.
+    </p>
+  )}
+  <ul class="tech" aria-label="Technologies">
+    {data.technologies.map((name) => (
+      <li>{name}</li>
+    ))}
+  </ul>
+  <p class="actions">
+    <a href={`/projects/${id}`}>
+      Read the case study<span class="visually-hidden">: {data.title}</span>
+    </a>
+    {data.demoLive && <a href={data.demoUrl}>{data.title} live demo</a>}
+    {data.repositoryUrl && (
+      <a href={data.repositoryUrl}>
+        Source code<span class="visually-hidden"> of {data.title}</span>
+      </a>
+    )}
+  </p>
+</div>
+
+<style>
+  .text {
+    max-width: 36rem;
+  }
+
+  h3 {
+    font-size: var(--text-2xl);
+  }
+
+  h3 a {
+    text-decoration-color: transparent;
+  }
+
+  h3 a:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .problem {
+    font-weight: 500;
+  }
+</style>

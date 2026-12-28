@@ -11,54 +11,60 @@ const hasCv = getCvPath() !== null
   title="Contact"
   description={`Contact ${profile.name} by email, LinkedIn or GitHub about software engineering roles, technical projects or collaboration.`}
 >
-  <div class="page-head">
-    <h1>Contact</h1>
-    <p class="lead">
-      Email is the simplest way to reach me. I am glad to hear about software engineering roles,
-      technical projects and collaboration.
-    </p>
-  </div>
-
-  <dl class="section">
-    {profile.email && (
-      <div>
-        <dt>Email</dt>
-        <dd class="actions">
-          <a class="large" href={`mailto:${profile.email}`}>
-            {profile.email}
+  <div class="layout grid">
+    <div class="invite">
+      <h1>Contact</h1>
+      <p class="lead">
+        I am glad to hear about software engineering roles, technical projects and collaboration.
+        Email is the simplest way to reach me.
+      </p>
+      {profile.email && (
+        <div class="email">
+          <a href={`mailto:${profile.email}`}>
+            {/* A long address may break after the @ on a narrow phone. */}
+            {profile.email.split('@')[0]}@<wbr />
+            {profile.email.split('@')[1]}
           </a>
-          <button type="button" class="button" data-copy={profile.email} hidden>
-            Copy address
-          </button>
-          <span role="status" data-copy-status />
-        </dd>
-      </div>
-    )}
-    {profile.links.map(({ label, href }) => (
-      <div>
-        <dt>{label}</dt>
-        <dd>
-          <a href={href}>{href.replace(/^https:\/\/(www\.)?/, '')}</a>
-        </dd>
-      </div>
-    ))}
-    <div>
-      <dt>Location</dt>
-      <dd>{profile.location}</dd>
+          <p class="actions">
+            <a class="button button-solid" href={`mailto:${profile.email}`}>
+              Write an email
+            </a>
+            <button type="button" class="button" data-copy={profile.email} hidden>
+              Copy address
+            </button>
+            <span role="status" data-copy-status />
+          </p>
+        </div>
+      )}
     </div>
-    <div>
-      <dt>Right to work</dt>
-      <dd>{profile.rightToWork}</dd>
-    </div>
-    {hasCv && (
+
+    <dl>
+      {profile.links.map(({ label, href }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <a href={href}>{href.replace(/^https:\/\/(www\.)?/, '')}</a>
+          </dd>
+        </div>
+      ))}
+      {hasCv && (
+        <div>
+          <dt>CV</dt>
+          <dd class="actions">
+            <CvLink />
+          </dd>
+        </div>
+      )}
       <div>
-        <dt>CV</dt>
-        <dd class="actions">
-          <CvLink />
-        </dd>
+        <dt>Location</dt>
+        <dd>{profile.location}</dd>
       </div>
-    )}
-  </dl>
+      <div>
+        <dt>Right to work</dt>
+        <dd>{profile.rightToWork}</dd>
+      </div>
+    </dl>
+  </div>
 </BaseLayout>
 
 <script>
@@ -80,34 +86,52 @@ const hasCv = getCvPath() !== null
 </script>
 
 <style>
-  .section {
-    padding-block-start: 0;
+  .layout {
+    row-gap: var(--space-12);
+    padding-block: clamp(1.5rem, 3.4vw, 3rem) var(--space-section);
   }
 
-  .section > div {
-    display: grid;
-    gap: var(--space-1) var(--space-8);
+  .lead {
+    margin-block-start: var(--space-4);
+  }
+
+  .email {
+    margin-block-start: var(--space-8);
+  }
+
+  .email > a {
+    font-size: clamp(1.375rem, 0.9rem + 2vw, 2.25rem);
+    font-stretch: var(--width-display);
+    font-weight: 620;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .email .actions {
+    margin-block-start: var(--space-6);
+  }
+
+  dl > div {
     padding-block: var(--space-4);
-    border-block-end: 1px solid var(--color-border);
+    border-block-start: 1px solid var(--color-border);
   }
 
   dt {
+    font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
 
   dd {
-    min-width: 0;
+    margin-block-start: var(--space-1);
   }
 
-  .large {
-    font-size: var(--text-xl);
-    font-weight: 600;
-  }
+  @media (min-width: 64rem) {
+    .invite {
+      grid-column: 1 / span 7;
+    }
 
-  @media (min-width: 48rem) {
-    .section > div {
-      grid-template-columns: 4fr 8fr;
-      align-items: baseline;
+    dl {
+      grid-column: 9 / -1;
     }
   }
 </style>

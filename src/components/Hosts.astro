@@ -1,0 +1,71 @@
+---
+import { getHosts } from '../lib/hosts'
+
+/** The server's address list: a small summary of the full diagram in the case study. */
+const hosts = await getHosts()
+---
+
+<div class="server">
+  <p>
+    <strong>Ubuntu</strong>
+    <span>Sign-in by key only, no direct root login</span>
+  </p>
+  <p>
+    <strong>Nginx</strong>
+    <span>Ends HTTPS, then routes each request by name</span>
+  </p>
+  <ul class="hosts">
+    {hosts.map(({ host, live, boxes }) => (
+      <li>
+        <span class="host">{host}</span>
+        <span>{boxes.map(({ label }) => label).join(' and ')}</span>
+        <span>{live ? 'Live' : 'Planned'}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .server {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-4);
+    height: 100%;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--ground-server);
+    color: var(--on-server);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  strong {
+    display: block;
+    font-size: var(--text-xl);
+    font-stretch: var(--width-display);
+    font-weight: 620;
+    line-height: 1.2;
+  }
+
+  span {
+    color: var(--on-server-muted);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 var(--space-3);
+    padding-block: var(--space-3);
+    border-block-start: 1px solid #55585b;
+  }
+
+  li:last-child {
+    padding-block-end: 0;
+  }
+
+  .host {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 0.6rem + 0.5vw, 0.9375rem);
+    color: var(--on-server);
+  }
+</style>

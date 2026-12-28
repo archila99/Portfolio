@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Hosts from './Hosts.astro'
+import Shot from './Shot.astro'
+import Trail from './Trail.astro'
+
+/** What stands for a project where projects are listed: real screens, or a drawing without them. */
+interface Props {
+  project: CollectionEntry<'projects'>
+  sizes: string
+  priority?: boolean
+}
+
+const { project, sizes, priority = false } = Astro.props
+const { preview } = project.data
+---
+
+{preview === 'eventora' && (
+  <div class="pair">
+    <div class="screen">
+      <Shot id="eventora-listing" {sizes} {priority} />
+    </div>
+    <div class="phone">
+      <Shot id="eventora-listing-mobile" sizes="(min-width: 64rem) 12rem, 25vw" />
+    </div>
+  </div>
+)}
+{preview === 'eventwise' && (
+  <div class="single">
+    <Shot id="eventwise-search" {sizes} />
+  </div>
+)}
+{preview === 'trail' && <Trail />}
+{preview === 'hosts' && <Hosts />}
+
+<style>
+  .pair {
+    position: relative;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    padding-block-end: 0;
+    background: var(--ground-eventora);
+    overflow: hidden;
+  }
+
+  .screen {
+    padding-inline-end: 12%;
+  }
+
+  .phone {
+    position: absolute;
+    inset-block-start: 26%;
+    inset-inline-end: clamp(1rem, 3vw, 2.5rem);
+    width: 22%;
+  }
+
+  .single {
+    padding: clamp(1rem, 3vw, 2.5rem);
+    padding-block-end: 0;
+    background: var(--ground-eventwise);
+  }
+</style>

@@ -10,6 +10,8 @@ export default defineConfig({
     // External files only: cacheable, and compatible with a CSP without 'unsafe-inline'.
     inlineStylesheets: 'never',
   },
+  // The highlighter writes inline styles, which the Content Security Policy blocks.
+  markdown: { syntaxHighlight: false },
   vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 })

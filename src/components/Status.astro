@@ -1,0 +1,82 @@
+---
+import { getHosts } from '../lib/hosts'
+
+/** What exists on the server and what does not yet. */
+const hosts = await getHosts()
+const deployments = (live: boolean) =>
+  hosts.filter((host) => host.live === live).map(({ name }) => `${name} deployment`)
+
+const groups = [
+  {
+    title: 'In place',
+    items: [
+      'Ubuntu 24.04 LTS server',
+      'SSH sign-in by key only',
+      'Direct root login disabled',
+      'Nginx web server and reverse proxy',
+      'Domain and application subdomains',
+      'HTTPS with automatic certificate renewal',
+      ...deployments(true),
+    ],
+  },
+  {
+    title: 'Planned',
+    items: [
+      ...deployments(false),
+      'Versioned releases and rollback',
+      'Cloudflare content delivery network',
+    ],
+  },
+]
+---
+
+<div class="status">
+  {groups.map(({ title, items }, i) => (
+    <section class:list={{ planned: i > 0 }}>
+      <h3>{title}</h3>
+      <ul class="items">
+        {items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .status {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  section {
+    padding: var(--space-4);
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
+  }
+
+  .planned {
+    border-style: dashed;
+    background: none;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  .items {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .items li {
+    padding-block: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 40rem) {
+    .status {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

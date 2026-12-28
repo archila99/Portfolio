@@ -1,0 +1,149 @@
+---
+import { core, layers } from '../data/expertise'
+import { getProjects } from '../lib/projects'
+
+/** Drawn like a section through a building: floors over a foundation, and a core through them all. */
+const projects = await getProjects()
+const find = (id: string) => {
+  const project = projects.find((entry) => entry.id === id)
+  if (!project) throw new Error(`A layer refers to unpublished project "${id}"`)
+  return { id, title: project.data.shortTitle ?? project.data.title }
+}
+---
+
+<div class="building">
+  <ol class="floors">
+    {layers.map(({ name, summary, skills, evidence }) => (
+      <li>
+        <h3>{name}</h3>
+        <div>
+          <p>{summary}</p>
+          <ul class="tech" aria-label={`${name} technologies`}>
+            {skills.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+        </div>
+        <p class="evidence">
+          <span class="visually-hidden">Used in</span>
+          {evidence.map(find).map(({ id, title }) => (
+            <a href={`/projects/${id}`}>{title}</a>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ol>
+  <div class="core">
+    <p class="muted">Through every layer</p>
+    {core.map(({ name, skills }) => (
+      <div>
+        <h3>{name}</h3>
+        <ul class="plain">
+          {skills.map((skill) => (
+            <li>{skill}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .building {
+    display: grid;
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  .floors {
+    list-style: none;
+    padding: 0;
+  }
+
+  .floors > li {
+    display: grid;
+    gap: var(--space-2) var(--gutter);
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+
+  .floors > li + li {
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  /* The database is the foundation, so it carries the heaviest line. */
+  .floors > li:last-child {
+    border-block-end: 0.6rem solid var(--color-rule);
+  }
+
+  .floors p {
+    max-width: 34rem;
+  }
+
+  .tech {
+    margin-block-start: var(--space-2);
+  }
+
+  .evidence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .core {
+    display: grid;
+    gap: var(--space-4) var(--gutter);
+    align-content: start;
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    font-size: var(--text-sm);
+    background: var(--ground-plain);
+  }
+
+  .core h3 {
+    font-size: var(--text-base);
+  }
+
+  @media (min-width: 40rem) {
+    .core {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .core > p {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .floors > li {
+      grid-template-columns: 8.5rem minmax(0, 1fr) 7.5rem;
+      align-items: baseline;
+      padding-inline: var(--space-6);
+    }
+
+    .core {
+      padding-inline: var(--space-6);
+    }
+
+    .evidence {
+      flex-direction: column;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .building {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+    }
+
+    .core {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-content: space-between;
+      border-inline-start: 1px solid var(--color-rule);
+      border-block-end: 0.6rem solid var(--color-rule);
+    }
+  }
+</style>

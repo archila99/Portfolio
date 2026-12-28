@@ -1,6 +1,6 @@
 /*
- * Design tokens. Light is tracing paper with ink and a red correction pencil; dark is a deep
- * drafting-film slate with its own surfaces and a lifted accent.
+ * Design tokens. Light is warm stone paper with ink; dark is deep graphite with its own surfaces.
+ * One signal red is shared by both, lifted in the dark so it stays readable.
  *
  * Breakpoints (custom properties do not work in media queries): 48rem and 64rem, mobile first.
  */
@@ -16,31 +16,41 @@
 :root {
   color-scheme: light dark;
 
-  --color-bg: light-dark(#eef0ee, #11191d);
-  --color-surface: light-dark(#f9faf9, #182328);
-  --color-text: light-dark(#14191a, #e7ecea);
-  --color-text-muted: light-dark(#4d5858, #a3b3b4);
-  --color-border: light-dark(#c3cac8, #31424a);
-  --color-rule: light-dark(#14191a, #8fa1a3);
-  --color-accent: light-dark(#b0271b, #ff8f75);
-  --color-focus: light-dark(#b0271b, #ff8f75);
-  --color-solid: light-dark(#14191a, #e7ecea);
-  --color-on-solid: light-dark(#f9faf9, #11191d);
+  --color-bg: light-dark(#efedea, #141516);
+  --color-surface: light-dark(#fbfaf9, #1d1f21);
+  --color-text: light-dark(#191817, #edecea);
+  --color-text-muted: light-dark(#5a5651, #a9a8a5);
+  --color-border: light-dark(#d2cec8, #34373a);
+  --color-rule: light-dark(#191817, #7d8083);
+  --color-accent: light-dark(#b5241a, #ff7d69);
+  --color-focus: light-dark(#b5241a, #ff7d69);
+  --color-solid: light-dark(#191817, #edecea);
+  --color-on-solid: light-dark(#fbfaf9, #141516);
+
+  /* Grounds behind project previews, each taken from that application's own interface. */
+  --ground-eventora: light-dark(#d9deea, #1b2233);
+  --ground-eventwise: light-dark(#d7e2de, #1a2826);
+  --ground-plain: light-dark(#e3e0db, #1d1f21);
+  /* The server is the one dark ground in both themes. */
+  --ground-server: light-dark(#232527, #0c0d0e);
+  --on-server: #edecea;
+  --on-server-muted: #aeb0b1;
 
   --font-body: 'Archivo', system-ui, sans-serif;
-  /* Archivo's width axis separates roles within one family: wide display, narrow labels. */
-  --width-display: 116%;
-  --width-label: 88%;
+  /* For technical metadata only: technologies, dates, host names and database statements. */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  --width-display: 112%;
 
-  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
-  --text-hero: clamp(3rem, 10.3vw, 9.4rem);
-  --leading-tight: 1.12;
-  --leading-body: 1.6;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-hero: clamp(2.25rem, 1.2rem + 4.3vw, 4.75rem);
+  --leading-tight: 1.1;
+  --leading-body: 1.55;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -49,10 +59,11 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
-  --space-section: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
 
-  --width-prose: 40rem;
-  --width-page: 82rem;
+  --gutter: clamp(1rem, 2.2vw, 2rem);
+  --width-prose: 42rem;
+  --width-page: 86rem;
 }
 
 :root[data-theme='light'] {

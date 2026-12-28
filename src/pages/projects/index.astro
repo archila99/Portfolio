@@ -1,15 +1,9 @@
 ---
-import ProjectFigure from '../../components/ProjectFigure.astro'
-import ProjectPreview from '../../components/ProjectPreview.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { getArchive, getProjects } from '../../lib/projects'
 
 const projects = await getProjects()
 const archive = await getArchive()
-const groups = [
-  { title: 'Additional project', items: archive.filter(({ data }) => data.group === 'additional') },
-  { title: 'Earlier projects', items: archive.filter(({ data }) => data.group === 'earlier') },
-]
 ---
 
 <BaseLayout
@@ -19,79 +13,161 @@ const groups = [
   <div class="page-head">
     <h1>Projects</h1>
     <p class="lead">
-      The case studies explain the problem, the design and its limits. Smaller and earlier projects
-      are listed below them.
+      Four case studies, each with its problem, design, evidence and limits. Smaller and earlier
+      projects follow.
     </p>
   </div>
 
-  <section class="section section-grid">
-    <h2>Case studies</h2>
-    <ul class="studies">
-      {projects.map((project) => (
+  <section aria-labelledby="studies">
+    <h2 id="studies" class="visually-hidden">
+      Case studies
+    </h2>
+    {projects.map(({ id, data }) => (
+      <article class="grid">
+        <h3>
+          <a href={`/projects/${id}`}>{data.title}</a>
+        </h3>
+        <div class="about">
+          <p>{data.summary}</p>
+          <p class="actions">
+            <a href={`/projects/${id}`}>
+              Case study<span class="visually-hidden">: {data.title}</span>
+            </a>
+            {data.demoLive && <a href={data.demoUrl}>{data.title} live demo</a>}
+            {data.repositoryUrl && (
+              <a href={data.repositoryUrl}>
+                Source code<span class="visually-hidden"> of {data.title}</span>
+              </a>
+            )}
+          </p>
+        </div>
+        <div class="meta">
+          <p>
+            {data.category}
+            {data.team === 'team' && ', built in a team'}
+          </p>
+          <ul class="tech" aria-label="Technologies">
+            {data.technologies.map((name) => (
+              <li>{name}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="archive">
+    <h2>Smaller and earlier projects</h2>
+    <ul class="items">
+      {archive.map(({ data }) => (
         <li>
-          <ProjectPreview project={project} />
-          <ProjectFigure project={project} />
+          <h3>{data.title}</h3>
+          <p>{data.summary}</p>
+          {(data.demoUrl || data.repositoryUrl) && (
+            <p class="links">
+              {data.demoUrl && (
+                <a href={data.demoUrl}>
+                  <span class="visually-hidden">{data.title} </span>Demo
+                </a>
+              )}
+              {data.repositoryUrl && (
+                <a href={data.repositoryUrl}>
+                  <span class="visually-hidden">{data.title} </span>Source code
+                </a>
+              )}
+            </p>
+          )}
         </li>
       ))}
     </ul>
   </section>
-
-  {groups.map(({ title, items }) => (
-    <section class="section section-grid">
-      <h2>{title}</h2>
-      <ul class="archive">
-        {items.map(({ data }) => (
-          <li>
-            <h3>{data.title}</h3>
-            <p>{data.summary}</p>
-            {(data.demoUrl || data.repositoryUrl) && (
-              <p class="actions">
-                {data.demoUrl && <a href={data.demoUrl}>{data.title} demo</a>}
-                {data.repositoryUrl && <a href={data.repositoryUrl}>{data.title} source code</a>}
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
 </BaseLayout>
 
 <style>
-  .studies {
-    display: grid;
-    gap: var(--space-12);
+  article {
+    row-gap: var(--space-4);
+    padding-block: var(--space-6) var(--space-8);
+    border-block-start: 1px solid var(--color-rule);
   }
 
-  .studies > li {
-    display: grid;
-    gap: var(--space-8);
-    min-width: 0;
+  article h3 {
+    font-size: var(--text-3xl);
+    letter-spacing: -0.03em;
   }
 
-  .studies > li + li {
-    border-block-start: 1px solid var(--color-border);
-    padding-block-start: var(--space-12);
+  article h3 a {
+    text-decoration-color: transparent;
+  }
+
+  article h3 a:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .about p {
+    max-width: 34rem;
+  }
+
+  .about .actions {
+    margin-block-start: var(--space-3);
+  }
+
+  .meta {
+    font-size: var(--text-sm);
+  }
+
+  .meta .tech {
+    margin-block-start: var(--space-2);
   }
 
   .archive {
+    padding-block: var(--space-8) var(--space-section);
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  .archive h2 {
+    font-size: var(--text-xl);
+  }
+
+  .items {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .items li {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-1) var(--gutter);
+    padding-block: var(--space-3);
+    border-block-start: 1px solid var(--color-border);
   }
 
-  .archive h3 {
-    font-size: var(--text-lg);
-  }
-
-  .archive p {
-    margin-block-start: var(--space-1);
-    max-width: var(--width-prose);
+  .items h3 {
+    font-size: var(--text-base);
+    font-stretch: normal;
+    letter-spacing: 0;
   }
 
   @media (min-width: 48rem) {
-    .archive:has(> :nth-child(2)) {
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--space-12);
+    .items li {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) minmax(0, 1fr);
+      align-items: baseline;
+    }
+
+    .links {
+      text-align: end;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    article h3 {
+      grid-column: 1 / span 5;
+    }
+
+    .about {
+      grid-column: 6 / span 4;
+    }
+
+    .meta {
+      grid-column: 10 / -1;
     }
   }
 </style>

@@ -39,8 +39,10 @@ export const projectSchema = z
     technologies: z.array(text).default([]),
     /** Drawn as a flow diagram. Must describe the implemented system. */
     architecture: z.strictObject({ caption: text, stages: z.array(stage).min(2) }).optional(),
-    /** A hand-built figure shown with the case study. */
-    figure: z.enum(['ticket-lock', 'infrastructure']).optional(),
+    /** What stands for the project on the home and projects pages. */
+    preview: z.enum(['eventora', 'eventwise', 'trail', 'hosts']).optional(),
+    /** The parts the owner did, for a team project. */
+    contributions: z.array(text).min(1).optional(),
     featured: z.boolean().default(false),
     order: z.number().int().default(100),
     repositoryUrl: httpsUrl.optional(),
@@ -57,6 +59,7 @@ export const projectSchema = z
       if (!project.problem) fail('problem', 'Required to publish')
       if (!project.category) fail('category', 'Required to publish')
       if (project.technologies.length === 0) fail('technologies', 'Required to publish')
+      if (project.featured && !project.preview) fail('preview', 'Required for a featured project')
     }
     if (project.demoLive && !project.demoUrl) fail('demoUrl', 'Required when demoLive is true')
     if (project.projectStatus === 'live' && !project.demoLive) {

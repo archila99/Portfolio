@@ -3,7 +3,7 @@ export const site = {
   locale: 'en_GB',
   socialImage: {
     path: '/social-preview.png',
-    alt: 'Alibek Kerimov, backend-oriented full-stack software engineer',
+    alt: 'Alibek Kerimov, backend-oriented full-stack software engineer. Building reliable software, from database to deployment.',
   },
 } as const
 

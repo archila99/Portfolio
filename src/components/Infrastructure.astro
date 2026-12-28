@@ -1,60 +1,8 @@
 ---
-import { portfolioLive } from '../data/site'
-import { getProjects } from '../lib/projects'
+import { getHosts } from '../lib/hosts'
 
-interface Props {
-  /** Adds the lists of what is in place and what is planned. */
-  detailed?: boolean
-}
-
-const { detailed = false } = Astro.props
-
-const projects = await getProjects()
-const isLive = (id: string) => projects.find((project) => project.id === id)?.data.demoLive ?? false
-
-const routes = [
-  {
-    host: 'alibekkerimov.dev',
-    live: portfolioLive,
-    name: 'Portfolio',
-    boxes: [{ label: 'Astro portfolio', detail: 'Static files, read straight from disk' }],
-  },
-  {
-    host: 'eventora.alibekkerimov.dev',
-    live: isLive('eventora'),
-    name: 'Eventora',
-    boxes: [
-      { label: 'Eventora', detail: 'Application containers' },
-      { label: 'PostgreSQL', detail: 'Persistent storage' },
-    ],
-  },
-  {
-    host: 'eventwise.alibekkerimov.dev',
-    live: isLive('eventwise-ai'),
-    name: 'EventWise AI',
-    boxes: [
-      { label: 'EventWise AI', detail: 'Application containers' },
-      { label: 'PostgreSQL with pgvector', detail: 'Persistent storage' },
-    ],
-  },
-]
-
+const routes = await getHosts()
 const allLive = routes.every(({ live }) => live)
-
-const inPlace = [
-  'Ubuntu 24.04 LTS server',
-  'SSH sign-in by key only',
-  'Direct root login disabled',
-  'Nginx web server and reverse proxy',
-  'Domain and application subdomains',
-  'HTTPS with automatic certificate renewal',
-  ...routes.filter(({ live }) => live).map(({ name }) => `${name} deployment`),
-]
-const planned = [
-  ...routes.filter(({ live }) => !live).map(({ name }) => `${name} deployment`),
-  'Versioned releases and rollback',
-  'Cloudflare content delivery network',
-]
 ---
 
 <figure>
@@ -103,27 +51,6 @@ const planned = [
   </figcaption>
 </figure>
 
-{detailed && (
-  <div class="status">
-    <section>
-      <h2>In place</h2>
-      <ul class="items">
-        {inPlace.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    </section>
-    <section>
-      <h2>Planned</h2>
-      <ul class="items">
-        {planned.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    </section>
-  </div>
-)}
-
 <style>
   figure {
     container-type: inline-size;
@@ -165,18 +92,7 @@ const planned = [
     background: var(--color-surface);
   }
 
-  .box .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   .label {
-    font-stretch: var(--width-label);
     color: var(--color-text-muted);
   }
 
@@ -191,7 +107,9 @@ const planned = [
 
   .host {
     margin-block: var(--space-1) var(--space-2);
-    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
     color: var(--color-text);
   }
 
@@ -250,31 +168,6 @@ const planned = [
 
     .routes {
       grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .status {
-    display: grid;
-    gap: var(--space-8);
-  }
-
-  .status h2 {
-    font-size: var(--text-lg);
-  }
-
-  .items {
-    margin-block-start: var(--space-3);
-    font-size: var(--text-sm);
-  }
-
-  .items li {
-    padding-block: var(--space-2);
-    border-block-start: 1px solid var(--color-border);
-  }
-
-  @media (min-width: 40rem) {
-    .status {
-      grid-template-columns: 1fr 1fr;
     }
   }
 </style>
