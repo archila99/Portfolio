@@ -102,16 +102,3 @@ An administrator may rewrite a question while a child is reading it. Each questi
 ### SQL, not an object mapper
 
 The team used Spring JDBC. Writing SQL directly takes more code, but it is plain which statements run together, and the database constraints can carry some of the rules.
-
-## Testing and review
-
-- **586 automated tests.** 510 are in Java, many of them against a real MariaDB database, and 76 are in JavaScript.
-- **585 passed in a run on 29 December 2026.** The other one looks for a comment form after reopening the page signed out, when only signed-in visitors see that form. The feature itself works.
-- **Merge requests.** The team worked from user stories and reviewed changes before merging them.
-- **AI assistance.** The team used AI coding assistants and marked where in the code. I used OpenAI Codex.
-
-## Results and limits
-
-- A scan shows that someone opened a checkpoint's code. It does not prove that they were standing there.
-- I have no figures for how the application was used, so I give none.
-- The source code is in the team's university repository, so this page describes it without a link.
