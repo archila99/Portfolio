@@ -89,7 +89,7 @@ Two limits shape the design. Containers are replaced, not repaired, so data must
 
 ### Releases and rollback
 
-Every release is meant to be kept as its own version: a tagged image for each application and a dated folder for the static site. Releasing means pointing to the new version, and rolling back means pointing to the previous one. Eventora already works this way. The rest is planned.
+Every release is meant to be kept as its own version: a tagged image for each application and a dated folder for the static site. Releasing means pointing to the new version, and rolling back means pointing to the previous one. Eventora and this portfolio already work this way. EventWise AI is planned to.
 
 Databases need more care. Returning to older code does not undo a change to the data structure, so those changes have to work with both versions.
 
@@ -99,6 +99,6 @@ Cloudflare could keep copies of static files closer to visitors and filter unwan
 
 ## Testing and limits
 
-The Nginx configuration for this portfolio has been tested on my own computer, by running the site's browser tests against it in a container. It has not been used on the server yet.
+The Nginx configuration for this portfolio was tested on my own computer, by running the site's browser tests against it in a container, before it was used on the server.
 
 This is one server, so it is also a single point of failure. I have not published uptime or load figures.

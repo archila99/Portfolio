@@ -378,11 +378,12 @@ test('applications that are not deployed are never presented as live', async ({ 
   await page.goto('/projects/self-hosted-infrastructure')
   const section = (name: string) =>
     page.locator('section').filter({ has: page.getByRole('heading', { name, exact: true }) })
-  await expect(section('In place')).toContainText('Eventora deployment')
-  for (const name of ['Portfolio', 'EventWise AI']) {
-    await expect(section('In place')).not.toContainText(`${name} deployment`)
-    await expect(section('Planned')).toContainText(`${name} deployment`)
+  for (const name of ['Portfolio', 'Eventora']) {
+    await expect(section('In place')).toContainText(`${name} deployment`)
+    await expect(section('Planned')).not.toContainText(`${name} deployment`)
   }
+  await expect(section('In place')).not.toContainText('EventWise AI deployment')
+  await expect(section('Planned')).toContainText('EventWise AI deployment')
 })
 
 test('the live Eventora demo is linked and says that registration is open', async ({ page }) => {

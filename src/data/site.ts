@@ -15,4 +15,4 @@ export const primaryNav = [
 ] as const
 
 /** Set to true in the release that is deployed, so the infrastructure page shows it as in place. */
-export const portfolioLive = false
+export const portfolioLive = true
