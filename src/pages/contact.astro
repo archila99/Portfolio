@@ -1,70 +1,71 @@
 ---
-import CvLink from '../components/CvLink.astro'
 import { profile } from '../data/profile'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { getCvPath } from '../lib/cv'
 
-const hasCv = getCvPath() !== null
+const cvPath = getCvPath()
 ---
 
 <BaseLayout
   title="Contact"
   description={`Contact ${profile.name} by email, LinkedIn or GitHub about software engineering roles, technical projects or collaboration.`}
 >
-  <div class="layout grid">
-    <div class="invite">
-      <h1>Contact</h1>
-      <p class="lead">
-        I am glad to hear about software engineering roles, technical projects and collaboration.
-        Email is the simplest way to reach me.
-      </p>
-      {profile.email && (
-        <div class="email">
-          <a href={`mailto:${profile.email}`}>
-            {/* A long address may break after the @ on a narrow phone. */}
-            {profile.email.split('@')[0]}@<wbr />
-            {profile.email.split('@')[1]}
-          </a>
-          <p class="actions">
-            <a class="button button-solid" href={`mailto:${profile.email}`}>
-              Write an email
-            </a>
-            <button type="button" class="button" data-copy={profile.email} hidden>
-              Copy address
-            </button>
-            <span role="status" data-copy-status />
-          </p>
-        </div>
-      )}
-    </div>
-
-    <dl>
-      {profile.links.map(({ label, href }) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>
-            <a href={href}>{href.replace(/^https:\/\/(www\.)?/, '')}</a>
-          </dd>
-        </div>
-      ))}
-      {hasCv && (
-        <div>
-          <dt>CV</dt>
-          <dd class="actions">
-            <CvLink />
-          </dd>
-        </div>
-      )}
-      <div>
-        <dt>Location</dt>
-        <dd>{profile.location}</dd>
-      </div>
-      <div>
-        <dt>Right to work</dt>
-        <dd>{profile.rightToWork}</dd>
-      </div>
-    </dl>
+  <div class="page-head">
+    <h1 class="title">Contact</h1>
+    <p class="statement">
+      I am glad to hear about software engineering roles, technical projects and collaboration.{' '}
+      <span class="muted">Email is the simplest way to reach me.</span>
+    </p>
   </div>
+
+  {profile.email && (
+    <div class="email tone hosts">
+      <a class="address" href={`mailto:${profile.email}`}>
+        {/* A long address may break after the @ on a narrow phone. */}
+        {profile.email.split('@')[0]}@<wbr />
+        {profile.email.split('@')[1]}
+      </a>
+      <p class="actions">
+        <a class="button button-solid arrow" href={`mailto:${profile.email}`}>
+          Write an email
+        </a>
+        <button type="button" class="button" data-copy={profile.email} hidden>
+          Copy address
+        </button>
+        <span role="status" data-copy-status />
+      </p>
+    </div>
+  )}
+
+  <dl>
+    {profile.links.map(({ label, href }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>
+          <a href={href}>{href.replace(/^https:\/\/(www\.)?/, '')}</a>
+        </dd>
+      </div>
+    ))}
+    {cvPath && (
+      <div>
+        <dt>CV</dt>
+        <dd class="actions">
+          <a href={cvPath}>View PDF</a>
+          <a href={cvPath} download>
+            Download CV
+          </a>
+        </dd>
+      </div>
+    )}
+    <div>
+      <dt>Location</dt>
+      <dd>{profile.location}</dd>
+    </div>
+    <div>
+      <dt>Right to work</dt>
+      <dd>{profile.rightToWork}</dd>
+    </div>
+  </dl>
 </BaseLayout>
 
 <script>
@@ -86,52 +87,39 @@ const hasCv = getCvPath() !== null
 </script>
 
 <style>
-  .layout {
-    row-gap: var(--space-12);
-    padding-block: clamp(1.5rem, 3.4vw, 3rem) var(--space-section);
-  }
-
-  .lead {
-    margin-block-start: var(--space-4);
-  }
-
   .email {
-    margin-block-start: var(--space-8);
+    display: grid;
+    gap: clamp(3rem, 9vw, 9rem);
+    padding: clamp(1.25rem, 2.6vw, 2.5rem);
+    border-radius: var(--radius);
   }
 
-  .email > a {
-    font-size: clamp(1.375rem, 0.9rem + 2vw, 2.25rem);
+  .address {
+    justify-self: start;
+    font-size: clamp(1.75rem, 0.6rem + 5vw, 5.5rem);
     font-stretch: var(--width-display);
-    font-weight: 620;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-weight: 560;
+    line-height: 1.05;
+    letter-spacing: -0.042em;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.14em;
   }
 
-  .email .actions {
-    margin-block-start: var(--space-6);
+  .address:hover {
+    text-decoration-color: currentColor;
   }
 
-  dl > div {
-    padding-block: var(--space-4);
-    border-block-start: 1px solid var(--color-border);
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    gap: var(--space-6) var(--gutter);
+    padding-block: var(--space-6) var(--space-calm);
+    font-size: var(--text-sm);
   }
 
   dt {
-    font-size: var(--text-sm);
+    margin-block-end: var(--space-1);
     color: var(--color-text-muted);
-  }
-
-  dd {
-    margin-block-start: var(--space-1);
-  }
-
-  @media (min-width: 64rem) {
-    .invite {
-      grid-column: 1 / span 7;
-    }
-
-    dl {
-      grid-column: 9 / -1;
-    }
   }
 </style>

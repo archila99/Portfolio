@@ -78,7 +78,7 @@ const person = {
   <section class="invite">
     <h2>Get in touch</h2>
     <div>
-      <p class="offer">I am glad to hear about software engineering roles and collaboration.</p>
+      <p class="statement">I am glad to hear about software engineering roles and collaboration.</p>
       <p class="actions">
         <a class="button button-solid arrow" href="/contact">
           Contact me
@@ -134,26 +134,6 @@ const person = {
     padding-block-start: var(--space-4);
   }
 
-  .invite {
-    display: grid;
-    gap: var(--space-4) var(--gutter);
-    padding-block: var(--space-calm);
-  }
-
-  .invite h2 {
-    font-size: var(--text-lg);
-    letter-spacing: -0.01em;
-  }
-
-  .offer {
-    margin-block-end: var(--space-8);
-    font-size: var(--text-3xl);
-    font-stretch: var(--width-display);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-
   /* Everything beside something else starts on the middle of the page, like the navigation. */
   @media (min-width: 64rem) {
     .intro {
@@ -162,8 +142,7 @@ const person = {
       align-items: end;
     }
 
-    .hero,
-    .invite {
+    .hero {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 

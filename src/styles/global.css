@@ -171,12 +171,55 @@ button {
   line-height: 1.5;
 }
 
-.page-head {
-  padding-block: clamp(1.5rem, 3.4vw, 3rem) var(--space-8);
+.title {
+  margin-inline-start: -0.04em;
+  font-size: var(--text-title);
+  font-weight: 560;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
-.page-head .lead {
-  margin-block-start: var(--space-4);
+/* A page's title and introduction. The introduction starts on the middle of the page. */
+.page-head {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem) var(--gutter);
+  padding-block: clamp(2rem, 4.5vw, 4.5rem) clamp(2.5rem, 5vw, 5rem);
+}
+
+/* One sentence set large. */
+.statement {
+  font-size: var(--text-3xl);
+  font-stretch: var(--width-display);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* The end of a page: a small heading, one large sentence and what to do next. */
+.invite {
+  display: grid;
+  gap: var(--space-4) var(--gutter);
+  padding-block: var(--space-calm);
+}
+
+.invite h2 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.invite .actions {
+  margin-block-start: var(--space-8);
+}
+
+@media (min-width: 64rem) {
+  .page-head,
+  .invite {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-head > :not(.title) {
+    grid-column: 2;
+  }
 }
 
 /* Heading in the margin, content on the main measure. */

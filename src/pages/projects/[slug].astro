@@ -47,7 +47,7 @@ const facts = [
 <BaseLayout title={data.title} description={data.summary} type="article">
   <article>
     <header class="head">
-      <h1 class:list={{ long: data.title.length > 16 }}>{data.title}</h1>
+      <h1 class:list={['title', { long: data.title.length > 16 }]}>{data.title}</h1>
       <div class="intro">
         <p class="summary">{data.summary}</p>
         {(data.repositoryUrl || data.demoLive) && (
@@ -123,14 +123,6 @@ const facts = [
     display: grid;
     gap: clamp(1.5rem, 3vw, 2.5rem) var(--gutter);
     padding-block: clamp(2rem, 4.5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
-  }
-
-  h1 {
-    margin-inline-start: -0.04em;
-    font-size: var(--text-title);
-    font-weight: 560;
-    line-height: 0.95;
-    letter-spacing: -0.05em;
   }
 
   .long {

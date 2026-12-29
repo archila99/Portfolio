@@ -1,4 +1,5 @@
 ---
+import ProjectVisual from '../../components/ProjectVisual.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { getArchive, getProjects } from '../../lib/projects'
 
@@ -11,10 +12,10 @@ const archive = await getArchive()
   description="Engineering case studies by Alibek Kerimov: Eventora, EventWise AI, TrailTales and a self-hosted server, plus earlier software projects."
 >
   <div class="page-head">
-    <h1>Projects</h1>
-    <p class="lead">
-      Four case studies, each with its problem, design, evidence and limits. Smaller and earlier
-      projects follow.
+    <h1 class="title">Projects</h1>
+    <p class="statement">
+      Four case studies, each with its problem, design, evidence and limits.{' '}
+      <span class="muted">Smaller and earlier projects follow.</span>
     </p>
   </div>
 
@@ -22,35 +23,38 @@ const archive = await getArchive()
     <h2 id="studies" class="visually-hidden">
       Case studies
     </h2>
-    {projects.map(({ id, data }) => (
-      <article class="grid">
-        <h3>
-          <a href={`/projects/${id}`}>{data.title}</a>
-        </h3>
-        <div class="about">
-          <p>{data.summary}</p>
+    {projects.map((project, i) => (
+      <article>
+        <div class:list={['picture', 'tone', project.data.preview]}>
+          <div>
+            <ProjectVisual {project} sizes="(min-width: 64rem) 44vw, 88vw" priority={i === 0} />
+          </div>
+        </div>
+        <div class="text">
+          <p class="kind">
+            {project.data.category}
+            {project.data.team === 'team' && ', built in a team'}
+          </p>
+          <h3>
+            <a href={`/projects/${project.id}`}>{project.data.title}</a>
+          </h3>
+          <p class="summary">{project.data.summary}</p>
+          <p class="kind">{project.data.technologies.join(', ')}</p>
           <p class="actions">
-            <a href={`/projects/${id}`}>
-              Case study<span class="visually-hidden">: {data.title}</span>
-            </a>
-            {data.demoLive && <a href={data.demoUrl}>{data.title} live demo</a>}
-            {data.repositoryUrl && (
-              <a href={data.repositoryUrl}>
-                Source code<span class="visually-hidden"> of {data.title}</span>
+            <span class="button button-solid arrow" aria-hidden="true">
+              Case study
+            </span>
+            {project.data.demoLive && (
+              <a class="button" href={project.data.demoUrl}>
+                <span class="visually-hidden">{project.data.title} </span>Live demo
+              </a>
+            )}
+            {project.data.repositoryUrl && (
+              <a class="button" href={project.data.repositoryUrl}>
+                Source code<span class="visually-hidden"> of {project.data.title}</span>
               </a>
             )}
           </p>
-        </div>
-        <div class="meta">
-          <p>
-            {data.category}
-            {data.team === 'team' && ', built in a team'}
-          </p>
-          <ul class="tech" aria-label="Technologies">
-            {data.technologies.map((name) => (
-              <li>{name}</li>
-            ))}
-          </ul>
         </div>
       </article>
     ))}
@@ -85,70 +89,113 @@ const archive = await getArchive()
 
 <style>
   article {
-    row-gap: var(--space-4);
-    padding-block: var(--space-6) var(--space-8);
-    border-block-start: 1px solid var(--color-rule);
+    position: relative;
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+    padding-block-end: clamp(3rem, 5vw, 5rem);
+  }
+
+  .picture {
+    display: grid;
+    align-items: end;
+    padding: clamp(1.25rem, 3.4vw, 3.25rem);
+    padding-block-end: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .picture > div {
+    transition: transform 0.5s var(--ease);
+  }
+
+  /* As on Home: screens run off the bottom edge, except the map with its credit. */
+  .picture:is(.eventora, .eventwise) > div {
+    margin-block-end: -8%;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .kind {
+    max-width: 34rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 
   article h3 {
-    font-size: var(--text-3xl);
-    letter-spacing: -0.03em;
+    margin-block: var(--space-2) var(--space-4);
+    font-size: var(--text-hero);
+    font-weight: 560;
+    line-height: 1.02;
+    letter-spacing: -0.042em;
   }
 
   article h3 a {
-    text-decoration-color: transparent;
+    color: inherit;
+    text-decoration: none;
   }
 
-  article h3 a:hover {
-    text-decoration-color: var(--color-accent);
+  /* Stretches the title's link over the whole entry. */
+  article h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
-  .about p {
+  .summary {
     max-width: 34rem;
+    margin-block-end: var(--space-4);
   }
 
-  .about .actions {
-    margin-block-start: var(--space-3);
+  .actions {
+    margin-block-start: var(--space-6);
   }
 
-  .meta {
-    font-size: var(--text-sm);
-  }
-
-  .meta .tech {
-    margin-block-start: var(--space-2);
+  .actions a {
+    position: relative;
   }
 
   .archive {
-    padding-block: var(--space-8) var(--space-section);
-    border-block-start: 1px solid var(--color-rule);
-  }
-
-  .archive h2 {
-    font-size: var(--text-xl);
+    padding-block: var(--space-6) var(--space-calm);
+    border-block-start: 1px solid var(--color-border);
   }
 
   .items {
-    margin-block-start: var(--space-4);
-    font-size: var(--text-sm);
+    margin-block-start: var(--space-8);
   }
 
   .items li {
     display: grid;
     gap: var(--space-1) var(--gutter);
-    padding-block: var(--space-3);
+    padding-block: var(--space-4);
     border-block-start: 1px solid var(--color-border);
   }
 
+  .items p:not(.links) {
+    color: var(--color-text-muted);
+  }
+
   .items h3 {
-    font-size: var(--text-base);
-    font-stretch: normal;
-    letter-spacing: 0;
+    font-size: var(--text-lg);
+    letter-spacing: -0.015em;
+  }
+
+  @media (hover: hover) {
+    article:hover .picture:not(.hosts) > div {
+      transform: translateY(-0.5rem);
+    }
+
+    article:has(h3 a:hover) .arrow::after {
+      transform: translateX(0.25rem);
+    }
   }
 
   @media (min-width: 48rem) {
     .items li {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 1fr);
       align-items: baseline;
     }
 
@@ -158,16 +205,17 @@ const archive = await getArchive()
   }
 
   @media (min-width: 64rem) {
-    article h3 {
-      grid-column: 1 / span 5;
+    article {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .about {
-      grid-column: 6 / span 4;
+    .text .actions {
+      margin-block-start: auto;
+      padding-block-start: var(--space-6);
     }
 
-    .meta {
-      grid-column: 10 / -1;
+    .items li {
+      grid-template-columns: calc(50% - var(--gutter) / 2) minmax(0, 1fr) auto;
     }
   }
 </style>

@@ -32,6 +32,7 @@
   grid-auto-rows: var(--cell);
   width: max-content;
   border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
   background-color: var(--color-surface);
   background-image:
     linear-gradient(var(--color-border) 1px, transparent 1px),
@@ -70,6 +71,7 @@
   height: 3.25rem;
   padding: 0;
   border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
   background: var(--color-surface);
 }
 
