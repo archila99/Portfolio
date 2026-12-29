@@ -37,6 +37,8 @@ export const projectSchema = z
     /** Omit for ongoing work. */
     endDate: month.optional(),
     technologies: z.array(text).default([]),
+    /** What the project covers, as short labels beside its preview on the home page. */
+    scope: z.array(text).min(2).optional(),
     /** Drawn as a flow diagram. Must describe the implemented system. */
     architecture: z.strictObject({ caption: text, stages: z.array(stage).min(2) }).optional(),
     /** What stands for the project on the home and projects pages. */
@@ -50,6 +52,8 @@ export const projectSchema = z
     demoUrl: httpsUrl.optional(),
     /** Set to true only after checking that the deployed application works. */
     demoLive: z.boolean().default(false),
+    /** What visitors of a live demo should know first, such as closed registration. */
+    demoNote: text.optional(),
   })
   .superRefine((project, ctx) => {
     const fail = (field: string, message: string) =>
@@ -62,6 +66,7 @@ export const projectSchema = z
       if (project.featured && !project.preview) fail('preview', 'Required for a featured project')
     }
     if (project.demoLive && !project.demoUrl) fail('demoUrl', 'Required when demoLive is true')
+    if (project.demoNote && !project.demoLive) fail('demoNote', 'Only a live demo has a note')
     if (project.projectStatus === 'live' && !project.demoLive) {
       fail('projectStatus', 'Only a project with demoLive can have the status live')
     }

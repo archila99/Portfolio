@@ -58,6 +58,7 @@ describe('projectSchema', () => {
     const demoUrl = 'https://example.com'
     expect(failedFields({ ...published, demoUrl })).toEqual([])
     expect(failedFields({ ...published, demoLive: true })).toEqual(['demoUrl'])
+    expect(failedFields({ ...published, demoUrl, demoNote: 'Closed' })).toEqual(['demoNote'])
     expect(failedFields({ ...published, demoUrl, projectStatus: 'live' })).toEqual([
       'projectStatus',
     ])

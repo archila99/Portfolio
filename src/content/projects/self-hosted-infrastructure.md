@@ -9,7 +9,7 @@ featured: true
 order: 4
 team: individual
 role: Setup, security and deployment design
-technologies: [Ubuntu 24.04 LTS, Nginx, SSH, Let’s Encrypt, Certbot]
+technologies: [Ubuntu 24.04 LTS, Nginx, Docker, SSH, Let’s Encrypt, Certbot]
 preview: hosts
 ---
 
@@ -17,7 +17,7 @@ preview: hosts
 
 I configured and secured a virtual private server (VPS) from OVHcloud to host my own software: this portfolio, Eventora and EventWise AI.
 
-The server, its access rules, the domain names and HTTPS are in place. Applications move onto it one at a time.
+The server, its access rules, the domain names and HTTPS are in place. Applications move onto it one at a time, and Eventora was the first.
 
 <!-- figure: status -->
 
@@ -81,7 +81,7 @@ Cost works differently too. A VPS has a fixed size at a fixed price, so spending
 
 ### Containers for the applications
 
-Eventora and EventWise AI are intended to run as Docker containers. An image packages an application with its runtime and dependencies, so the version that was tested is the version that runs. Each application can also be updated or restarted alone.
+Eventora runs as Docker containers, and EventWise AI is planned to do the same. An image packages an application with its runtime and dependencies, so the version that was tested is the version that runs. Each application can also be updated or restarted alone.
 
 Two limits shape the design. Containers are replaced, not repaired, so data must live in storage outside them. They also share the server's kernel, so they separate applications but do not replace securing the server.
 
@@ -89,7 +89,7 @@ Two limits shape the design. Containers are replaced, not repaired, so data must
 
 ### Releases and rollback
 
-This part is planned. Every release will be kept as its own version: a dated folder for the static site and a tagged image for each application. Releasing means pointing to the new version, and rolling back means pointing to the previous one.
+Every release is meant to be kept as its own version: a tagged image for each application and a dated folder for the static site. Releasing means pointing to the new version, and rolling back means pointing to the previous one. Eventora already works this way. The rest is planned.
 
 Databases need more care. Returning to older code does not undo a change to the data structure, so those changes have to work with both versions.
 

@@ -1,0 +1,102 @@
+---
+/**
+ * How Eventora changed, set like the revision table on an architectural drawing. Every entry can be
+ * checked in the repository's history.
+ */
+const revisions = [
+  {
+    when: 'February 2026',
+    title: 'A first working version',
+    text: 'Events, three roles, ten-minute reservations and an audit log. The database moved from SQLite to PostgreSQL on the second day.',
+  },
+  {
+    when: 'May to November 2026',
+    title: 'Bookings made safe',
+    text: 'The first version counted tickets without a lock. Reservations got one in May. In November I reproduced three remaining faults, in capacity changes, expiry and audit records, and moved every booking change into one service with one order of locks.',
+    price: 'Bookings for one event take turns.',
+  },
+  {
+    when: 'December 2026',
+    title: 'Tokens replaced by sessions',
+    text: 'Server-side sessions took over from JWTs, so signing out or losing a role takes effect at once.',
+    price: 'Each protected request needs a database lookup.',
+  },
+  {
+    when: 'December 2026',
+    title: 'Refactored for production',
+    text: 'Permissions moved inside each change, cancelled events kept their history, and long lists were split into pages. Time limits, an orderly shutdown and a structured log followed.',
+    price: 'Lists load page by page, with no jumping ahead.',
+  },
+  {
+    when: 'December 2026',
+    title: 'Moved to my own server',
+    text: 'Earlier setups used Google Cloud Run, then Render and Vercel. Eventora now runs in Docker containers, with separate migrations, encrypted backups and a rehearsed restore.',
+    price: 'Updates, backups and recovery are my job.',
+  },
+]
+---
+
+<ol class="revisions">
+  {revisions.map(({ when, title, text, price }) => (
+    <li>
+      <p class="when">{when}</p>
+      <div>
+        <p class="title">{title}</p>
+        <p>{text}</p>
+      </div>
+      {price && (
+        <p class="price">
+          <span>Trade-off</span> {price}
+        </p>
+      )}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .revisions {
+    container-type: inline-size;
+    border: 1px solid var(--color-rule);
+    border-block-end-width: 0.35rem;
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  li {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    padding: var(--space-4);
+  }
+
+  li + li {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .when {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .title {
+    margin-block-end: var(--space-1);
+    font-size: var(--text-lg);
+    font-stretch: var(--width-display);
+    font-weight: 620;
+    line-height: 1.25;
+  }
+
+  .price span {
+    display: block;
+    color: var(--color-text-muted);
+  }
+
+  @container (min-width: 46rem) {
+    li {
+      grid-template-columns: 7.5rem minmax(0, 1fr) 12rem;
+      align-items: baseline;
+      padding-inline: var(--space-6);
+    }
+  }
+</style>

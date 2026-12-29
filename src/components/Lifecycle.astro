@@ -1,0 +1,156 @@
+---
+/** The states of an Eventora reservation. The names in capitals are the ones stored in the database. */
+const ends = [
+  { label: 'Bought', state: 'CONVERTED', detail: 'The customer buys in time' },
+  { label: 'Expired', state: 'EXPIRED', detail: 'Time runs out, and the tickets are free again' },
+  {
+    label: 'Cancelled',
+    state: 'CANCELLED',
+    detail: 'The event is cancelled, or the account is deactivated',
+  },
+]
+---
+
+<div class="lifecycle">
+  <div class="map">
+    <div class="held">
+      <strong>Held</strong>
+      <code>ACTIVE</code>
+      <p>For up to ten minutes. The tickets count as taken.</p>
+    </div>
+    <ul class="ends">
+      {ends.map(({ label, state, detail }) => (
+        <li>
+          <strong>{label}</strong>
+          <code>{state}</code>
+          <p>{detail}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .lifecycle {
+    container-type: inline-size;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--ground-eventora);
+    line-height: 1.35;
+  }
+
+  .map,
+  .ends {
+    --gap: var(--space-4);
+    --reach: var(--space-6);
+
+    display: grid;
+    gap: var(--gap);
+  }
+
+  .held,
+  li {
+    position: relative;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .held {
+    background: var(--color-solid);
+    color: var(--color-on-solid);
+  }
+
+  li {
+    margin-inline-start: calc(2 * var(--reach));
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
+  }
+
+  strong {
+    margin-inline-end: var(--space-2);
+    font-size: var(--text-xl);
+    font-stretch: var(--width-display);
+    font-weight: 640;
+    line-height: 1.2;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  p {
+    margin-block-start: var(--space-1);
+    font-size: var(--text-sm);
+  }
+
+  li :is(code, p) {
+    color: var(--color-text-muted);
+  }
+
+  /* One line leaves the held reservation and branches to each way it can end. */
+  li::before,
+  li::after,
+  .held::after {
+    content: '';
+    position: absolute;
+    border: 0 solid var(--color-accent);
+  }
+
+  li::before {
+    inset-block-start: calc(50% - 1px);
+    inset-inline-start: calc(-1 * var(--reach));
+    width: var(--reach);
+    border-block-start-width: 2px;
+  }
+
+  li::after {
+    inset-block: calc(-1 * var(--gap) - 1px) -1px;
+    inset-inline-start: calc(-1 * var(--reach));
+    border-inline-start-width: 2px;
+  }
+
+  li:last-child::after {
+    inset-block-end: calc(50% - 1px);
+  }
+
+  @container (min-width: 40rem) {
+    .map {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: calc(2 * var(--reach));
+    }
+
+    .held {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+
+    .held strong {
+      font-size: var(--text-3xl);
+      line-height: 1;
+    }
+
+    .held p {
+      margin-block-start: var(--space-3);
+    }
+
+    .held::after {
+      inset-block-start: calc(50% - 1px);
+      inset-inline-start: 100%;
+      width: calc(var(--reach) + 2px);
+      border-block-start-width: 2px;
+    }
+
+    .ends {
+      grid-auto-rows: 1fr;
+    }
+
+    li {
+      margin-inline-start: 0;
+    }
+
+    li:first-child::after {
+      inset-block-start: calc(50% - 1px);
+    }
+  }
+</style>

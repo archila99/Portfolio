@@ -1,8 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 import { shots, type ShotId } from '../data/shots'
+import Evolution from './Evolution.astro'
 import FlowDiagram from './FlowDiagram.astro'
 import Infrastructure from './Infrastructure.astro'
+import Lifecycle from './Lifecycle.astro'
 import LockDemo from './LockDemo.astro'
 import Shot from './Shot.astro'
 import Status from './Status.astro'
@@ -19,7 +21,15 @@ interface Props {
 
 const { names, project } = Astro.props
 const { architecture, preview } = project.data
-const drawings = ['architecture', 'lock-demo', 'infrastructure', 'status', 'trail']
+const drawings = [
+  'architecture',
+  'evolution',
+  'infrastructure',
+  'lifecycle',
+  'lock-demo',
+  'status',
+  'trail',
+]
 const ids = drawings.includes(names) ? [] : names.split(',').map((name) => name.trim())
 for (const id of ids) {
   if (!(id in shots)) throw new Error(`"${project.id}" asks for an unknown figure "${id}"`)
@@ -31,6 +41,8 @@ if (names === 'architecture' && !architecture) {
 
 <div class="figure">
   {names === 'architecture' && architecture && <FlowDiagram {...architecture} />}
+  {names === 'evolution' && <Evolution />}
+  {names === 'lifecycle' && <Lifecycle />}
   {names === 'lock-demo' && <LockDemo />}
   {names === 'infrastructure' && <Infrastructure />}
   {names === 'status' && <Status />}

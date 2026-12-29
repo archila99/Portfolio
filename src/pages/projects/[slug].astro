@@ -37,7 +37,10 @@ const facts = [
   },
   { term: 'Status', value: data.projectStatus && statusLabels[data.projectStatus] },
   { term: 'Dates', value: data.startDate && formatPeriod(data.startDate, data.endDate) },
-  { term: 'Public demo', value: data.demoUrl && !data.demoLive ? 'Not deployed yet' : undefined },
+  {
+    term: 'Public demo',
+    value: data.demoUrl && (data.demoLive ? data.demoNote : 'Not deployed yet'),
+  },
 ].filter(({ value }) => value)
 
 const hasScreens = data.preview && data.preview !== 'hosts'

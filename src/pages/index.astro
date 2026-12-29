@@ -69,11 +69,20 @@ const person = {
       <div class="lead-text">
         <ProjectText project={lead} />
       </div>
-      <ProjectVisual
-        project={lead}
-        sizes="(min-width: 86rem) 50rem, (min-width: 64rem) 58vw, 84vw"
-        priority
-      />
+      <div class="lead-visual">
+        {lead.data.scope && (
+          <ul class="scope" aria-label={`What ${lead.data.title} covers`}>
+            {lead.data.scope.map((part) => (
+              <li>{part}</li>
+            ))}
+          </ul>
+        )}
+        <ProjectVisual
+          project={lead}
+          sizes="(min-width: 86rem) 50rem, (min-width: 64rem) 58vw, 84vw"
+          priority
+        />
+      </div>
     </article>
 
     <article class="second-project">
@@ -189,11 +198,34 @@ const person = {
     padding-block-end: 0;
   }
 
+  .scope {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    margin-inline: clamp(1rem, 3vw, 2.5rem);
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  .scope li {
+    padding-block: var(--space-2);
+    border-block-start: 1px solid var(--color-text-muted);
+  }
+
   /* Phones show the picture first. The heading still comes first for screen readers. */
   @media (max-width: 63.99rem) {
+    .lead-visual {
+      display: contents;
+    }
+
     .lead-text {
       order: 1;
-      padding-block: 0 var(--space-6);
+      padding-block: 0;
+    }
+
+    .scope {
+      order: 2;
+      margin-block-end: var(--space-6);
     }
   }
 
@@ -263,6 +295,11 @@ const person = {
       align-self: start;
       padding-block-end: clamp(1rem, 3vw, 2.5rem);
       padding-inline-end: 0;
+    }
+
+    .scope {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-block-start: clamp(1rem, 3vw, 2.5rem);
     }
 
     .second-project {

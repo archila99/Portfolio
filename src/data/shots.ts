@@ -35,17 +35,18 @@ export const shots = {
   'eventora-event': {
     image: eventoraEvent,
     alt: 'An event page confirming a new reservation, with the time left to buy the ticket',
-    caption: 'A reservation has just been made. It holds the ticket for ten minutes.',
+    caption: 'A customer has just reserved a ticket for an event.',
   },
   'eventora-soldout': {
     image: eventoraSoldOut,
     alt: 'An event page showing 0 of 8 tickets available, with no way to reserve one',
-    caption: 'Buyer B sees that no tickets are available, and why one might return.',
+    caption: 'A full event. The page explains that a reserved ticket may become available again.',
   },
   'eventora-reservations': {
     image: eventoraReservations,
     alt: 'A customer’s reservations: one active with a countdown, and two already purchased',
-    caption: 'Buyer A has the last ticket for Harbour Stories Live, with the time left to buy it.',
+    caption:
+      'A customer’s reservations: one still held, with the time left to buy it, and two already bought.',
   },
   'eventora-admin': {
     image: eventoraAdmin,

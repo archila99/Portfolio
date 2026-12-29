@@ -173,8 +173,10 @@ test('external links are the approved ones, over HTTPS', async ({ page }) => {
     hrefs.filter((href) => !/^[/#]/.test(href)).forEach((href) => found.add(href))
   }
   expect([...found].sort()).toEqual([
+    'https://eventora.alibekkerimov.dev',
     'https://github.com/archila99',
     'https://github.com/archila99/eventora',
+    'https://github.com/archila99/eventora/actions/runs/52175263348',
     'https://github.com/archila99/eventora/blob/main/backend/src/services/bookingService.ts',
     'https://github.com/archila99/eventora/blob/main/backend/tests/concurrency.test.ts',
     'https://github.com/archila99/eventwise-ai',
@@ -347,7 +349,7 @@ test.describe('without JavaScript', () => {
     await expect(page.getByText('Backend-oriented full-stack software engineer')).toBeVisible()
     await expect(page.locator('[data-theme-toggle]')).toBeHidden()
     await page.goto('/projects/eventora')
-    await expect(page.getByRole('heading', { name: 'Why lock rows?' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Two buyers, one ticket' })).toBeVisible()
     await expect(page.locator('[data-demo="live"]')).toBeHidden()
     await expect(page.getByRole('table', { name: /Two buyers and one ticket/ })).toContainText(
       'Is refused',
@@ -370,17 +372,34 @@ test('featured projects appear in the agreed order on Home and Projects', async 
 })
 
 test('applications that are not deployed are never presented as live', async ({ page }) => {
-  for (const path of ['/projects/eventora', '/projects/eventwise-ai']) {
-    await page.goto(path)
-    await expect(page.getByText('Not deployed yet')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Live demo' })).toHaveCount(0)
-  }
+  await page.goto('/projects/eventwise-ai')
+  await expect(page.getByText('Not deployed yet')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Live demo' })).toHaveCount(0)
   await page.goto('/projects/self-hosted-infrastructure')
   const section = (name: string) =>
     page.locator('section').filter({ has: page.getByRole('heading', { name, exact: true }) })
-  await expect(section('In place')).not.toContainText('deployment')
-  for (const name of ['Portfolio', 'Eventora', 'EventWise AI']) {
+  await expect(section('In place')).toContainText('Eventora deployment')
+  for (const name of ['Portfolio', 'EventWise AI']) {
+    await expect(section('In place')).not.toContainText(`${name} deployment`)
     await expect(section('Planned')).toContainText(`${name} deployment`)
+  }
+})
+
+test('the live Eventora demo says that registration is closed', async ({ page }) => {
+  await page.goto('/projects/eventora')
+  await expect(page.getByRole('link', { name: 'Live demo' })).toHaveAttribute(
+    'href',
+    'https://eventora.alibekkerimov.dev',
+  )
+  await expect(page.getByText('Live, with registration closed')).toBeVisible()
+})
+
+test('row locks are explained only in the Eventora case study', async ({ page }) => {
+  for (const path of ['/', '/projects', '/about']) {
+    await page.goto(path)
+    expect(await page.locator('main').innerText(), path).not.toMatch(
+      /row.?(level )?lock|concurren|same moment|sold twice|last ticket/i,
+    )
   }
 })
 

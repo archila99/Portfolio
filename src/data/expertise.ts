@@ -7,7 +7,7 @@ export const layers = [
     name: 'Deployment',
     summary: 'A secured Linux server, with one entrance that routes to each application.',
     skills: ['Linux', 'Nginx', 'SSH', 'DNS', 'HTTPS', 'Docker'],
-    evidence: ['self-hosted-infrastructure'],
+    evidence: ['self-hosted-infrastructure', 'eventora'],
   },
   {
     name: 'Interface',
@@ -35,7 +35,8 @@ export const layers = [
   },
   {
     name: 'Database',
-    summary: 'Transactions and row locks that keep the rules true when requests compete.',
+    summary:
+      'Relational models with constraints and migrations, and transactions that keep related changes together.',
     skills: ['PostgreSQL', 'pgvector', 'MariaDB', 'Prisma ORM', 'JDBC'],
     evidence: ['eventora', 'eventwise-ai', 'trailtales'],
   },
@@ -44,6 +45,6 @@ export const layers = [
 /** Concerns that run through every layer, like the core of a building. */
 export const core = [
   { name: 'Security', skills: ['Server-side sessions', 'Role-based access', 'Audit records'] },
-  { name: 'Testing', skills: ['JUnit', 'pytest', 'Playwright', 'Concurrency tests'] },
+  { name: 'Testing', skills: ['JUnit', 'pytest', 'Playwright', 'Integration tests'] },
   { name: 'Teamwork', skills: ['Agile development', 'User stories', 'Merge request review'] },
 ] as const
