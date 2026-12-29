@@ -44,7 +44,7 @@ This page describes the second version.
 
 ## The application
 
-The search results above and the library below are from the running application. I wrote the two short documents for this page.
+The search results above and the library below are from the running application. The two short documents are samples written for this page. They are about how buildings stand up, a nod to my first degree.
 
 <!-- figure: eventwise-library, eventwise-citation -->
 
@@ -53,7 +53,7 @@ The search results above and the library below are from the running application.
 A language model cannot know what is in a private document, and it may answer confidently anyway. So the evidence has to be found first. It is easy to say that "the AI reads your documents", but there are three distinct jobs:
 
 - **Lexical retrieval** ranks text by the words it shares with the question. BM25 gives more weight to rare terms and corrects for length. It is strong on names, codes and exact phrases.
-- **Semantic retrieval** compares embeddings, which are numerical representations of meaning. It can match a question to a passage that uses different words.
+- **Semantic retrieval** compares embeddings, which are numerical representations of meaning. It can match a question to a passage that uses different words. The question above asks about churches and walls, and the best passage mentions neither.
 - **Generation** writes the answer. The model receives the retrieved text with the question, and is asked to work from it.
 
 Keeping them apart makes failures easier to diagnose. If the right passage was never retrieved, a better prompt will not help.
