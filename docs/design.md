@@ -21,7 +21,7 @@ Archivo, one variable font file served from this site (SIL Open Font License 1.1
 ## Layout
 
 - Twelve columns from 1024 px (`.grid` and `.section-grid`), one column on phones.
-- Spacing comes from the `--space-*` tokens. `--space-section` is the only large gap.
+- Spacing comes from the `--space-*` tokens. `--space-section` is the large gap, and Home and About use the wider `--space-calm`.
 - Text stays within `--width-prose`. Figures use the full width beside the contents list.
 - Home shows the projects, Projects lists them, and the case studies explain them. A large diagram appears in its case study only.
 
@@ -29,7 +29,7 @@ Archivo, one variable font file served from this site (SIL Open Font License 1.1
 
 - The accent marks links, focus, connections in diagrams and who holds a lock. It is not decoration.
 - A dashed edge means planned. Hatching means waiting, or designed but not deployed.
-- The layers on the home page are drawn like a section through a building: floors over a heavy foundation, and a core that runs through them all.
+- Home and About stay sparse: one short description per project, no technology lists on Home, hairlines instead of heavy rules, and `--space-calm` between parts. Detail belongs in the case studies.
 - Motion is limited to short colour changes, and is removed when a visitor asks for reduced motion.
 - Diagrams are HTML, so they reflow on phones and can be read by screen readers.
 - Screenshots are real. Without permission or a picture, use type and a diagram, never a mock-up.

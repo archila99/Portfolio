@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+/** A project's name, one short description and where to go next. The case study holds the rest. */
+interface Props {
+  project: CollectionEntry<'projects'>
+  wide?: boolean
+}
+
+const { project, wide = false } = Astro.props
+const { data, id } = project
+---
+
+<div class:list={['card', { wide }]}>
+  <h3>
+    <a href={`/projects/${id}`}>{data.title}</a>
+  </h3>
+  <div>
+    <p>
+      {data.summary}
+      {data.team === 'team' && ' Built in a team.'}
+    </p>
+    <p class="actions">
+      <a href={`/projects/${id}`}>
+        Read the case study<span class="visually-hidden">: {data.title}</span>
+      </a>
+      {data.demoLive && <a href={data.demoUrl}>{data.title} live demo</a>}
+    </p>
+  </div>
+</div>
+
+<style>
+  .card {
+    display: grid;
+    gap: var(--space-3) var(--space-12);
+    align-content: start;
+  }
+
+  h3 {
+    font-size: var(--text-2xl);
+  }
+
+  h3 a {
+    text-decoration-color: transparent;
+  }
+
+  h3 a:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  p {
+    max-width: 34rem;
+  }
+
+  .actions {
+    margin-block-start: var(--space-4);
+  }
+
+  @media (min-width: 64rem) {
+    .wide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

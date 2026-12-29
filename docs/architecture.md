@@ -39,7 +39,6 @@ Publish only facts the owner has confirmed. Leave a field out if it is unknown.
 - `contentStatus: in-preparation` is a draft. No page is built and nothing links to it.
 - `contentStatus: published` requires `problem`, `category`, `technologies` and body text, or the build fails.
 - `demoUrl` is the intended address. It becomes a link only when `demoLive` is `true`; set that after checking the deployed application. `demoNote` tells visitors what to expect there.
-- `scope` lists what the project covers, beside its preview on the home page.
 - `role`, `projectStatus`, `team`, dates and `repositoryUrl` are optional. Dates are written as `YYYY-MM`.
 - `architecture` draws a flow diagram. It must match the implemented system.
 - `preview` chooses what stands for the project on the home page. A featured project needs one.
@@ -51,7 +50,7 @@ Publish only facts the owner has confirmed. Leave a field out if it is unknown.
 
 **CV:** edit `cv/cv.html`, open it in Chrome and save it as `public/Alibek-Kerimov-CV.pdf` (no headers or footers, background graphics on). `cvPath` in `src/data/profile.ts` turns on the links in the navigation, Home, About and Contact. The build fails if the file is missing or is not a PDF. The file is public, so keep phone numbers and home addresses out of it, and keep its facts in step with the site.
 
-**Layers:** each entry in `src/data/expertise.ts` names the case studies that support it.
+**Skills:** `src/data/expertise.ts` holds the short list on About. Add only what a case study or a confirmed role supports.
 
 **Eventora's history:** `src/components/Evolution.astro` and `Lifecycle.astro` follow the public repository. Check a new entry against its commits.
 

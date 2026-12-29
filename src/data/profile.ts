@@ -15,8 +15,6 @@ type Profile = {
   /** The home page headline. */
   claim: string
   statement: string
-  /** The short career line on the home page, most recent first. */
-  path: { when: string; what: string; where: string }[]
   location: string
   rightToWork: string
   email: string | null
@@ -32,12 +30,7 @@ export const profile: Profile = {
   headline: 'Backend-oriented full-stack software engineer',
   claim: 'Building reliable software, from database to deployment.',
   statement:
-    'I build data models, transactional workflows, APIs and interfaces, and the infrastructure to host them. I am based in Cardiff, where I am studying for my MSc.',
-  path: [
-    { when: 'Now', what: 'MSc Software Engineering,', where: 'Cardiff University' },
-    { when: '2024–2025', what: 'Developer,', where: 'InterProbe, geospatial analytics' },
-    { when: '2022', what: 'BSc Architecture,', where: 'Bilkent University' },
-  ],
+    'I design and build complete web applications: the data model, the API, the interface and the server they run on.',
   location: 'Cardiff, United Kingdom',
   rightToWork: 'Authorised to work in the UK without sponsorship',
   email: 'alibek010299@gmail.com',

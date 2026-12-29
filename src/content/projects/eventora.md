@@ -11,13 +11,6 @@ demoNote: Live, open for registration
 repositoryUrl: https://github.com/archila99/eventora
 order: 1
 technologies: [Node.js, Express, TypeScript, PostgreSQL, Prisma ORM, React, Docker]
-scope:
-  - REST API
-  - Relational data model
-  - Expiring reservations
-  - Sessions and roles
-  - Audit log
-  - Tests and deployment
 preview: eventora
 team: individual
 role: Design, backend, interface, tests and deployment

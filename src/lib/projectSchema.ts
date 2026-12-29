@@ -37,8 +37,6 @@ export const projectSchema = z
     /** Omit for ongoing work. */
     endDate: month.optional(),
     technologies: z.array(text).default([]),
-    /** What the project covers, as short labels beside its preview on the home page. */
-    scope: z.array(text).min(2).optional(),
     /** Drawn as a flow diagram. Must describe the implemented system. */
     architecture: z.strictObject({ caption: text, stages: z.array(stage).min(2) }).optional(),
     /** What stands for the project on the home and projects pages. */

@@ -1,6 +1,7 @@
 ---
 import CvLink from '../components/CvLink.astro'
 import Timeline from '../components/Timeline.astro'
+import { skills } from '../data/expertise'
 import { profile } from '../data/profile'
 import BaseLayout from '../layouts/BaseLayout.astro'
 
@@ -15,27 +16,15 @@ const career = [
   title="About"
   description={`${profile.name}: MSc Software Engineering student at Cardiff University, previously a Developer at InterProbe, with a first degree in architecture.`}
 >
-  <div class="head grid">
+  <div class="head">
     <h1>About</h1>
-    <p class="opening">
-      I am a {profile.headline.toLowerCase()} based in Cardiff. I am most interested in what happens
-      behind the interface: how data is modelled, how the parts of an application depend on each
-      other, and who is allowed to do what.
-    </p>
-    <div class="copy stack">
-      <p>
-        My recent projects cover different ground. <a href="/projects/eventora">Eventora</a> is a
-        full-stack ticketing application, online on{' '}
-        <a href="/projects/self-hosted-infrastructure">a server I set up myself</a>.{' '}
-        <a href="/projects/eventwise-ai">EventWise AI</a> finds evidence in documents before a
-        language model answers. <a href="/projects/trailtales">TrailTales</a> was built in a team
-        for a client, where I also took on Product Owner responsibilities.
+    <div class="intro">
+      <p class="opening">
+        I am a {profile.headline.toLowerCase()} in Cardiff. I came to software from architecture.
       </p>
-    </div>
-    <div class="copy stack">
       <p>
-        I came to software from architecture, my first degree. Before my MSc I worked as a Developer
-        at InterProbe, on a geospatial analytics platform.
+        I am studying for an MSc in Software Engineering at Cardiff University. Before that I worked
+        as a Developer at InterProbe, on a geospatial analytics platform.
       </p>
       <div class="actions">
         <CvLink />
@@ -43,49 +32,55 @@ const career = [
     </div>
   </div>
 
-  <section class="section">
+  <section>
     <h2>My engineering approach</h2>
     <div class="approach">
       <div>
         <h3>Think in systems</h3>
         <p>
-          My background in architecture shapes how I look at software. I think about the components,
-          what each one depends on, how data moves between them, and where one part of a system
-          should end and the next begin.
+          My background in architecture shapes how I look at software: its components, what each one
+          depends on, how data flows, and where the boundaries belong.
         </p>
       </div>
       <div>
         <h3>Build beyond the interface</h3>
         <p>
-          I approach an application as a complete system: the database model, the backend logic, the
-          interface, security, testing and deployment. <a href="/projects/eventora">Eventora</a> is
-          where I have taken that furthest, from its first tables to the server it runs on.
+          I approach an application as a whole, from the database and backend logic to the
+          interface, security, testing and deployment. <a href="/projects/eventora">Eventora</a>{' '}
+          shows this best.
         </p>
       </div>
       <div>
         <h3>Refine through iteration</h3>
         <p>
-          As requirements change, I go back to earlier decisions, refactor what is there and use
-          tests to check the result. That is how Eventora{' '}
-          <a href="/projects/eventora#from-jwts-to-sessions">moved from JWTs to sessions</a>.
+          As requirements change, I revisit earlier decisions, refactor what is there and test the
+          result.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section-grid">
+  <section>
     <h2>Experience and education</h2>
     <Timeline entries={career} />
   </section>
 
-  <section class="section section-grid">
+  <section>
+    <h2>Skills</h2>
+    <dl>
+      {skills.map(({ area, items }) => (
+        <div>
+          <dt>{area}</dt>
+          <dd>{items.join(', ')}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section>
     <h2>Working together</h2>
     <div class="stack">
-      <p>
-        I am based in {profile.location}. {profile.rightToWork}. I am most drawn to work on
-        backends, databases, application security and the reliability of systems that people depend
-        on.
-      </p>
+      <p>{profile.rightToWork}.</p>
       <p>
         <a class="button button-solid" href="/contact">
           Contact me
@@ -96,64 +91,76 @@ const career = [
 </BaseLayout>
 
 <style>
+  .head,
+  section {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
   .head {
-    row-gap: var(--space-6);
-    padding-block: clamp(1.5rem, 3.4vw, 3rem) var(--space-12);
+    padding-block: clamp(3rem, 7vw, 6.5rem) var(--space-calm);
+  }
+
+  section {
+    padding-block: var(--space-8) var(--space-calm);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  p {
+    max-width: 36rem;
   }
 
   .opening {
-    max-width: 34em;
     font-size: var(--text-2xl);
-    font-weight: 480;
-    line-height: 1.25;
+    line-height: 1.3;
     letter-spacing: -0.015em;
     text-wrap: pretty;
   }
 
-  .copy,
-  .section p {
-    max-width: var(--width-prose);
+  .intro {
+    display: grid;
+    gap: var(--space-6);
   }
 
   .approach {
     display: grid;
-    gap: var(--space-8) var(--gutter);
+    gap: var(--space-12);
   }
 
-  .approach > div {
-    padding-block-start: var(--space-3);
-    border-block-start: 0.35rem solid var(--color-rule);
+  h3 {
+    margin-block-end: var(--space-2);
+    font-size: var(--text-lg);
   }
 
-  .approach p {
-    margin-block-start: var(--space-3);
+  dl {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    color: var(--color-text-muted);
   }
 
   @media (min-width: 48rem) {
-    .approach {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .copy {
-      grid-column: span 6;
+    dl > div {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: var(--gutter);
     }
   }
 
   @media (min-width: 64rem) {
-    h1 {
-      grid-column: 1 / span 3;
-    }
-
-    .opening {
-      grid-column: 4 / -1;
-    }
-
-    .copy {
-      grid-column: 4 / span 5;
-    }
-
-    .copy + .copy {
-      grid-column: 9 / -1;
+    .head,
+    section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     }
   }
 </style>

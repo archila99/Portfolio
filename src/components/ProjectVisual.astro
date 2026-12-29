@@ -1,9 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import Hosts from './Hosts.astro'
 import Shot from './Shot.astro'
 
-/** What stands for a project where projects are listed: real screens, or a drawing without them. */
+/** What stands for a project where projects are listed: real screens. Projects without any show none. */
 interface Props {
   project: CollectionEntry<'projects'>
   sizes: string
@@ -36,7 +35,6 @@ const pair = preview === 'eventora' || preview === 'trailtales' ? pairs[preview]
     <Shot id="eventwise-search" {sizes} {priority} />
   </div>
 )}
-{preview === 'hosts' && <Hosts />}
 
 <style>
   .pair {
@@ -66,6 +64,8 @@ const pair = preview === 'eventora' || preview === 'trailtales' ? pairs[preview]
   }
 
   .single {
+    display: grid;
+    align-content: end;
     padding: clamp(1rem, 3vw, 2.5rem);
     padding-block-end: 0;
     background: var(--ground-eventwise);
