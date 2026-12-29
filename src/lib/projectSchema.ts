@@ -52,7 +52,7 @@ export const projectSchema = z
     demoUrl: httpsUrl.optional(),
     /** Set to true only after checking that the deployed application works. */
     demoLive: z.boolean().default(false),
-    /** What visitors of a live demo should know first, such as closed registration. */
+    /** What visitors of a live demo should know first, such as whether they can register. */
     demoNote: text.optional(),
   })
   .superRefine((project, ctx) => {

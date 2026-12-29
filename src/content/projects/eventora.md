@@ -7,7 +7,7 @@ contentStatus: published
 featured: true
 demoUrl: https://eventora.alibekkerimov.dev
 demoLive: true
-demoNote: Live, with registration closed
+demoNote: Live, open for registration
 repositoryUrl: https://github.com/archila99/eventora
 order: 1
 technologies: [Node.js, Express, TypeScript, PostgreSQL, Prisma ORM, React, Docker]
@@ -38,7 +38,7 @@ architecture:
 
 Eventora is a complete ticketing application: a React interface, a REST API, a PostgreSQL database and the deployment that runs them. It is an individual project, which began in February 2026 under the name Ticket Book.
 
-It is online as a demonstration. Registration is closed, so visitors can look around but cannot book. The screenshots here come from a local copy, and the people, events and venues in them are invented.
+It is online as a demonstration, and anyone aged 18 or over can register. The screenshots here come from a local copy, and the people, events and venues in them are invented.
 
 ## What it does
 

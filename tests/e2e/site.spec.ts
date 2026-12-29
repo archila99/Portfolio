@@ -385,13 +385,13 @@ test('applications that are not deployed are never presented as live', async ({ 
   }
 })
 
-test('the live Eventora demo says that registration is closed', async ({ page }) => {
+test('the live Eventora demo is linked and says that registration is open', async ({ page }) => {
   await page.goto('/projects/eventora')
   await expect(page.getByRole('link', { name: 'Live demo' })).toHaveAttribute(
     'href',
     'https://eventora.alibekkerimov.dev',
   )
-  await expect(page.getByText('Live, with registration closed')).toBeVisible()
+  await expect(page.getByText('Live, open for registration')).toBeVisible()
 })
 
 test('row locks are explained only in the Eventora case study', async ({ page }) => {

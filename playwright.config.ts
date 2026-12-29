@@ -19,7 +19,7 @@ export default defineConfig({
     ? {}
     : {
         webServer: {
-          // --ignore-lock keeps the server in the foreground; Astro detaches it under AI agents.
+          // --ignore-lock keeps the server in the foreground, so the tests can stop it.
           command: 'npm run preview -- --host 127.0.0.1 --port 4399 --ignore-lock',
           url: localUrl,
           reuseExistingServer: false,
