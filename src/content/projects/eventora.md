@@ -5,7 +5,7 @@ summary: A full-stack ticketing application. Artists publish events, customers r
 problem: Artists, customers and administrators all change the same events and tickets. The application has to know who may do what, keep the numbers right and remember what happened.
 contentStatus: published
 featured: true
-demoUrl: https://eventora.alibekkerimov.dev
+demoUrl: https://eventora.alibekkerimov.dev/
 demoLive: true
 demoNote: Live, open for registration
 repositoryUrl: https://github.com/archila99/eventora
@@ -38,7 +38,7 @@ architecture:
 
 Eventora is a complete ticketing application: a React interface, a REST API, a PostgreSQL database and the deployment that runs them. It is an individual project, which began in February 2026 under the name Ticket Book.
 
-It is online as a demonstration, and anyone aged 18 or over can register. The screenshots here come from a local copy, and the people, events and venues in them are invented.
+It is online at [eventora.alibekkerimov.dev](https://eventora.alibekkerimov.dev/) as a demonstration, and anyone aged 18 or over can register. The screenshots here come from a local copy, and the people, events and venues in them are invented.
 
 ## What it does
 

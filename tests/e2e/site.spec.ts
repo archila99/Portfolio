@@ -173,7 +173,7 @@ test('external links are the approved ones, over HTTPS', async ({ page }) => {
     hrefs.filter((href) => !/^[/#]/.test(href)).forEach((href) => found.add(href))
   }
   expect([...found].sort()).toEqual([
-    'https://eventora.alibekkerimov.dev',
+    'https://eventora.alibekkerimov.dev/',
     'https://github.com/archila99',
     'https://github.com/archila99/eventora',
     'https://github.com/archila99/eventora/actions/runs/52175263348',
@@ -389,7 +389,7 @@ test('the live Eventora demo is linked and says that registration is open', asyn
   await page.goto('/projects/eventora')
   await expect(page.getByRole('link', { name: 'Live demo' })).toHaveAttribute(
     'href',
-    'https://eventora.alibekkerimov.dev',
+    'https://eventora.alibekkerimov.dev/',
   )
   await expect(page.getByText('Live, open for registration')).toBeVisible()
 })
