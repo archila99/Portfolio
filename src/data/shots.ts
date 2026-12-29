@@ -8,6 +8,14 @@ import eventoraSoldOut from '../assets/projects/eventora-soldout.webp'
 import eventwiseCitation from '../assets/projects/eventwise-citation.webp'
 import eventwiseLibrary from '../assets/projects/eventwise-library.webp'
 import eventwiseSearch from '../assets/projects/eventwise-search.webp'
+import trailtalesChallenge from '../assets/projects/trailtales-challenge.webp'
+import trailtalesDistance from '../assets/projects/trailtales-distance.webp'
+import trailtalesEditor from '../assets/projects/trailtales-editor.webp'
+import trailtalesMap from '../assets/projects/trailtales-map.webp'
+import trailtalesModeration from '../assets/projects/trailtales-moderation.webp'
+import trailtalesProgress from '../assets/projects/trailtales-progress.webp'
+import trailtalesQuestion from '../assets/projects/trailtales-question.webp'
+import trailtalesReview from '../assets/projects/trailtales-review.webp'
 
 /**
  * Real screenshots of the running applications, holding only invented people, events and
@@ -56,9 +64,51 @@ export const shots = {
   },
   'eventwise-citation': {
     image: eventwiseCitation,
-    alt: 'An answer with a numbered source, beside a panel showing the exact passage it cites',
+    alt: 'An answer about Gothic churches with two numbered sources, beside the document with the cited passage highlighted',
     caption:
-      'Opening a citation shows the passage behind it. This picture comes from the project’s browser test, where the answer is test data and no model was called.',
+      'Opening a citation shows its passage in the document. The search and the passage are real. The answer is test data, because no model was called.',
+  },
+  'trailtales-map': {
+    image: trailtalesMap,
+    alt: 'A TrailTales trail page, with its length, time and step-free access above a map of five numbered checkpoints, three of them visited',
+    caption:
+      'A trail through Bute Park. Purple squares are visited, green circles are still to come.',
+  },
+  'trailtales-question': {
+    image: trailtalesQuestion,
+    alt: 'A checkpoint on a phone in kid mode, with a fun fact about acorns and a question with three answers',
+    caption: 'A checkpoint in kid mode.',
+  },
+  'trailtales-distance': {
+    image: trailtalesDistance,
+    alt: 'The trail map with one checkpoint open, giving its straight-line distance and a warning that the walk may be longer',
+    caption:
+      'The visitor is the blue dot. The next stop is 94 metres away in a straight line. Map © OpenStreetMap contributors.',
+  },
+  'trailtales-progress': {
+    image: trailtalesProgress,
+    alt: 'The active trail, with three of five checkpoints visited, two left and an estimated distance walked of 0.19 km',
+    caption: 'Progress on the trail, with an estimate of the distance walked.',
+  },
+  'trailtales-editor': {
+    image: trailtalesEditor,
+    alt: 'The administrator’s form for a checkpoint question, with fields for the question and its answers',
+    caption: 'An administrator adds a question to a checkpoint.',
+  },
+  'trailtales-challenge': {
+    image: trailtalesChallenge,
+    alt: 'The same question after a correct answer, with five extra points and a short explanation',
+    caption: 'A child answers it, earns five points and learns why.',
+  },
+  'trailtales-review': {
+    image: trailtalesReview,
+    alt: 'The list of pending trail requests, with one opened to show who sent it, its three checkpoints, and buttons to approve or reject it',
+    caption: 'A site administrator reviews a request. Rejecting it requires a reason.',
+  },
+  'trailtales-moderation': {
+    image: trailtalesModeration,
+    alt: 'The moderation page for one checkpoint, with one visible comment and one advertising comment that has been hidden',
+    caption: 'An administrator has hidden an advert. It can be restored later.',
   },
 } satisfies Record<string, { image: ImageMetadata; alt: string; caption: string }>
 

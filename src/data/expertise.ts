@@ -12,7 +12,7 @@ export const layers = [
   {
     name: 'Interface',
     summary: 'Client-side applications and server-rendered pages, whichever fits the project.',
-    skills: ['React', 'JavaScript', 'Thymeleaf'],
+    skills: ['React', 'JavaScript', 'Thymeleaf', 'Leaflet'],
     evidence: ['eventora', 'trailtales'],
   },
   {
@@ -44,6 +44,6 @@ export const layers = [
 /** Concerns that run through every layer, like the core of a building. */
 export const core = [
   { name: 'Security', skills: ['Server-side sessions', 'Role-based access', 'Audit records'] },
-  { name: 'Testing', skills: ['pytest', 'Playwright', 'Concurrency tests'] },
+  { name: 'Testing', skills: ['JUnit', 'pytest', 'Playwright', 'Concurrency tests'] },
   { name: 'Teamwork', skills: ['Agile development', 'User stories', 'Merge request review'] },
 ] as const

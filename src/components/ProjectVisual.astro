@@ -2,7 +2,6 @@
 import type { CollectionEntry } from 'astro:content'
 import Hosts from './Hosts.astro'
 import Shot from './Shot.astro'
-import Trail from './Trail.astro'
 
 /** What stands for a project where projects are listed: real screens, or a drawing without them. */
 interface Props {
@@ -13,15 +12,22 @@ interface Props {
 
 const { project, sizes, priority = false } = Astro.props
 const { preview } = project.data
+
+/** A computer screen with a phone in front of it. */
+const pairs = {
+  eventora: ['eventora-listing', 'eventora-listing-mobile'],
+  trailtales: ['trailtales-map', 'trailtales-question'],
+} as const
+const pair = preview === 'eventora' || preview === 'trailtales' ? pairs[preview] : undefined
 ---
 
-{preview === 'eventora' && (
-  <div class="pair">
+{pair && (
+  <div class:list={['pair', preview]}>
     <div class="screen">
-      <Shot id="eventora-listing" {sizes} {priority} />
+      <Shot id={pair[0]} {sizes} {priority} />
     </div>
     <div class="phone">
-      <Shot id="eventora-listing-mobile" sizes="(min-width: 64rem) 12rem, 25vw" />
+      <Shot id={pair[1]} sizes="(min-width: 64rem) 12rem, 25vw" />
     </div>
   </div>
 )}
@@ -30,7 +36,6 @@ const { preview } = project.data
     <Shot id="eventwise-search" {sizes} {priority} />
   </div>
 )}
-{preview === 'trail' && <Trail />}
 {preview === 'hosts' && <Hosts />}
 
 <style>
@@ -38,8 +43,15 @@ const { preview } = project.data
     position: relative;
     padding: clamp(1rem, 3vw, 2.5rem);
     padding-block-end: 0;
-    background: var(--ground-eventora);
     overflow: hidden;
+  }
+
+  .eventora {
+    background: var(--ground-eventora);
+  }
+
+  .trailtales {
+    background: var(--ground-plain);
   }
 
   .screen {

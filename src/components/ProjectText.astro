@@ -16,7 +16,8 @@ const { data, id } = Astro.props.project
   <p class="muted">{data.summary}</p>
   {data.contributions && (
     <p class="muted">
-      My part in the team: {data.contributions.map((part) => part.toLowerCase()).join(', ')}.
+      My part in the team:{' '}
+      {data.contributions.map((part) => part[0]?.toLowerCase() + part.slice(1)).join(', ')}.
     </p>
   )}
   <ul class="tech" aria-label="Technologies">

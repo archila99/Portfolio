@@ -40,7 +40,7 @@ export const projectSchema = z
     /** Drawn as a flow diagram. Must describe the implemented system. */
     architecture: z.strictObject({ caption: text, stages: z.array(stage).min(2) }).optional(),
     /** What stands for the project on the home and projects pages. */
-    preview: z.enum(['eventora', 'eventwise', 'trail', 'hosts']).optional(),
+    preview: z.enum(['eventora', 'eventwise', 'trailtales', 'hosts']).optional(),
     /** The parts the owner did, for a team project. */
     contributions: z.array(text).min(1).optional(),
     featured: z.boolean().default(false),

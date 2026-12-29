@@ -33,5 +33,7 @@ Archivo, one variable font file served from this site (SIL Open Font License 1.1
 - Motion is limited to short colour changes, and is removed when a visitor asks for reduced motion.
 - Diagrams are HTML, so they reflow on phones and can be read by screen readers.
 - Screenshots are real. Without permission or a picture, use type and a diagram, never a mock-up.
+- Each application shows its own subject, so the projects do not repeat each other: events in Eventora, how buildings stand in EventWise AI, a nature trail in TrailTales.
+- A picture of a map keeps the OpenStreetMap credit visible.
 
 Tokens are in `src/styles/tokens.css`. The browser tests check the two background colours. `public/social-preview.png` and `public/favicon.svg` use the same values; redraw them if the name, headline or colours change.

@@ -391,6 +391,14 @@ test('the infrastructure page reveals no addresses, accounts or server paths', a
   expect(html).not.toMatch(/\/etc\/|\/var\/|\/home\/|ssh \w+@|BEGIN [A-Z ]*KEY/)
 })
 
+test('the TrailTales page credits the team and does not link to its repository', async ({
+  page,
+}) => {
+  await page.goto('/projects/trailtales')
+  await expect(page.getByText('The application as a whole is the team’s work.')).toBeVisible()
+  expect(await page.content()).not.toMatch(/git\.cardiff|ngrok/)
+})
+
 test('screenshots load, are described and reserve their space', async ({ page }) => {
   let total = 0
   for (const { path } of indexable) {
@@ -408,7 +416,7 @@ test('screenshots load, are described and reserve their space', async ({ page })
       total++
     }
   }
-  expect(total).toBeGreaterThanOrEqual(11)
+  expect(total).toBeGreaterThanOrEqual(22)
 })
 
 test('phones download small pictures', async ({ browser, baseURL }) => {

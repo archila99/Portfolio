@@ -29,7 +29,7 @@ describe('projectSchema', () => {
 
   it('needs a preview before a project can be featured', () => {
     expect(failedFields({ ...published, featured: true })).toEqual(['preview'])
-    expect(failedFields({ ...published, featured: true, preview: 'trail' })).toEqual([])
+    expect(failedFields({ ...published, featured: true, preview: 'trailtales' })).toEqual([])
     expect(failedFields({ ...published, preview: 'stock-photo' })).toEqual(['preview'])
     expect(failedFields({ ...published, contributions: [] })).toEqual(['contributions'])
   })

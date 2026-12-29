@@ -40,7 +40,7 @@ const facts = [
   { term: 'Public demo', value: data.demoUrl && !data.demoLive ? 'Not deployed yet' : undefined },
 ].filter(({ value }) => value)
 
-const hasScreens = data.preview === 'eventora' || data.preview === 'eventwise'
+const hasScreens = data.preview && data.preview !== 'hosts'
 ---
 
 <BaseLayout title={data.title} description={data.summary} type="article">
@@ -153,6 +153,10 @@ const hasScreens = data.preview === 'eventora' || data.preview === 'eventwise'
 
   .eventwise {
     background: var(--ground-eventwise);
+  }
+
+  .trailtales {
+    background: var(--ground-plain);
   }
 
   .cover > div {
