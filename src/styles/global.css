@@ -11,6 +11,7 @@
 }
 
 html {
+  scroll-padding-block-start: 5rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -39,9 +40,9 @@ h1,
 h2,
 h3 {
   font-stretch: var(--width-display);
-  font-weight: 620;
+  font-weight: 600;
   line-height: var(--leading-tight);
-  letter-spacing: -0.022em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -68,7 +69,46 @@ a {
   text-decoration-color: var(--color-accent);
   text-decoration-thickness: 0.09em;
   text-underline-offset: 0.22em;
-  transition: color 0.15s;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+/* Links that leave the site carry an arrow. Every one of them is written with https. */
+a[href^='http']::after,
+.arrow::after {
+  content: '';
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  margin-inline-start: 0.28em;
+  background: currentColor;
+  mask: url('/icons/external.svg') center / contain no-repeat;
+  transition: transform 0.25s var(--ease);
+}
+
+.arrow::after {
+  width: 0.95em;
+  height: 0.95em;
+  margin-inline-start: 0.5em;
+  vertical-align: -0.12em;
+  mask-image: url('/icons/arrow.svg');
+}
+
+a[href^='http']:hover::after {
+  transform: translate(0.12em, -0.12em);
+}
+
+.arrow:hover::after {
+  transform: translateX(0.25rem);
+}
+
+@media (forced-colors: active) {
+  a[href^='http']::after,
+  .arrow::after {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
 }
 
 a:hover {
@@ -94,7 +134,7 @@ button {
   width: 100%;
   max-width: var(--width-page);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3.4vw, 3rem);
+  padding-inline: clamp(1rem, 2.4vw, 2.25rem);
 }
 
 /* The page grid. Children span four columns on phones and choose their span above that. */
@@ -179,29 +219,106 @@ button {
   gap: var(--space-3) var(--space-6);
 }
 
+/* Secondary by default: an outline. `button-solid` is the one main action in a group. */
 .button {
+  --fill: transparent;
+  --ink: var(--color-text);
+  --edge: light-dark(#a9adaf, #555b60);
+
   display: inline-block;
-  padding: 0.65rem 1.15rem;
-  border: 1px solid var(--color-solid);
-  background: transparent;
-  font-weight: 600;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--fill);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 580;
   line-height: 1.3;
   text-decoration: none;
   transition:
-    background-color 0.15s,
-    color 0.15s;
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.2s var(--ease);
 }
 
-.button-solid,
 .button:hover {
-  background: var(--color-solid);
-  color: var(--color-on-solid);
+  --edge: var(--color-text);
+
+  color: var(--ink);
+}
+
+.button-solid {
+  --fill: var(--color-solid);
+  --ink: var(--color-on-solid);
+  --edge: var(--color-solid);
 }
 
 .button-solid:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-bg);
+  --fill: var(--color-solid-hover);
+  --edge: var(--color-solid-hover);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* A project's own colour, with the text, buttons and focus ring that suit it. */
+.tone {
+  --tone-ink: #ffffff;
+  --tone-text: #ffffff;
+  --tone-edge: rgb(255 255 255 / 0.5);
+
+  background: var(--tone);
+  color: var(--tone-ink);
+}
+
+.tone.eventora {
+  --tone: var(--tone-eventora);
+}
+
+.tone.eventwise {
+  --tone: var(--tone-eventwise);
+}
+
+.tone.trailtales {
+  --tone: var(--tone-trailtales);
+  --tone-ink: #16181a;
+  --tone-text: #ffffff;
+  --tone-edge: rgb(22 24 26 / 0.55);
+}
+
+.tone.hosts {
+  --tone: var(--tone-server);
+}
+
+.tone a:hover {
+  color: inherit;
+}
+
+.tone :focus-visible {
+  outline-color: var(--tone-ink);
+}
+
+.tone .button {
+  --ink: var(--tone-ink);
+  --edge: var(--tone-edge);
+}
+
+.tone .button:hover {
+  --edge: var(--tone-ink);
+
+  color: var(--ink);
+}
+
+.tone .button-solid {
+  --fill: var(--tone-ink);
+  --ink: #16181a;
+  --edge: var(--tone-ink);
+}
+
+.tone.trailtales .button-solid {
+  --ink: #ffffff;
 }
 
 .tech {
@@ -223,9 +340,8 @@ button {
 }
 
 .prose > h2 {
-  margin-block-start: var(--space-12);
-  padding-block-start: var(--space-3);
-  border-block-start: 1px solid var(--color-rule);
+  margin-block: var(--space-section) var(--space-6);
+  font-size: var(--text-3xl);
   max-width: none;
 }
 
@@ -240,7 +356,8 @@ button {
 
 .prose pre {
   max-width: 100%;
-  padding: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius);
   white-space: pre-wrap;
   background: var(--ground-server);
   color: var(--on-server);
@@ -330,6 +447,7 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: var(--radius);
   background: var(--color-surface);
-  outline: 1px solid light-dark(rgb(25 24 23 / 0.16), rgb(255 255 255 / 0.12));
+  outline: 1px solid light-dark(rgb(22 24 26 / 0.12), rgb(255 255 255 / 0.12));
 }

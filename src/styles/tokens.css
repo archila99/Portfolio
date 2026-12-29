@@ -1,6 +1,6 @@
 /*
- * Design tokens. Light is warm stone paper with ink; dark is deep graphite with its own surfaces.
- * One signal red is shared by both, lifted in the dark so it stays readable.
+ * Design tokens. Pages are quiet, plaster and ink or graphite, so that each project can
+ * have one strong colour of its own. Signal red marks links and focus only.
  *
  * Breakpoints (custom properties do not work in media queries): 48rem and 64rem, mobile first.
  */
@@ -16,18 +16,28 @@
 :root {
   color-scheme: light dark;
 
-  --color-bg: light-dark(#efedea, #141516);
-  --color-surface: light-dark(#fbfaf9, #1d1f21);
-  --color-text: light-dark(#191817, #edecea);
-  --color-text-muted: light-dark(#5a5651, #a9a8a5);
-  --color-border: light-dark(#d2cec8, #34373a);
+  --color-bg: light-dark(#f4f4f2, #111315);
+  --color-surface: light-dark(#ffffff, #1a1d20);
+  --color-text: light-dark(#16181a, #f0f0ee);
+  --color-text-muted: light-dark(#5f6367, #a0a5a9);
+  --color-border: light-dark(#d6d8d7, #2e3235);
   --color-rule: light-dark(#191817, #7d8083);
   --color-accent: light-dark(#b5241a, #ff7d69);
   --color-focus: light-dark(#b5241a, #ff7d69);
-  --color-solid: light-dark(#191817, #edecea);
-  --color-on-solid: light-dark(#fbfaf9, #141516);
+  --color-solid: light-dark(#16181a, #f0f0ee);
+  --color-on-solid: light-dark(#ffffff, #111315);
+  --color-solid-hover: light-dark(#3a3e42, #ffffff);
 
-  /* Grounds behind project previews, each taken from that application's own interface. */
+  /*
+   * One strong colour per project: the blue of Eventora's buttons, the green of EventWise AI's,
+   * the yellow of a footpath waymark for TrailTales, and graphite for the server.
+   */
+  --tone-eventora: light-dark(#2348c7, #1d3a9e);
+  --tone-eventwise: light-dark(#0d5a4e, #0c483f);
+  --tone-trailtales: light-dark(#efc04a, #cfa036);
+  --tone-server: light-dark(#1d2023, #1d2124);
+
+  /* Pale grounds behind diagrams, each taken from that application's own interface. */
   --ground-eventora: light-dark(#d9deea, #1b2233);
   --ground-eventwise: light-dark(#d7e2de, #1a2826);
   --ground-plain: light-dark(#e3e0db, #1d1f21);
@@ -39,7 +49,7 @@
   --font-body: 'Archivo', system-ui, sans-serif;
   /* For technical metadata only: technologies, dates, host names and database statements. */
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-  --width-display: 112%;
+  --width-display: 104%;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -47,8 +57,9 @@
   --text-lg: 1.1875rem;
   --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --text-3xl: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
-  --text-hero: clamp(2.25rem, 1.2rem + 4.3vw, 4.75rem);
+  --text-3xl: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --text-hero: clamp(2.125rem, 1.1rem + 4vw, 4.5rem);
+  --text-title: clamp(3.25rem, 1.5rem + 8vw, 9rem);
   --leading-tight: 1.1;
   --leading-body: 1.55;
 
@@ -61,12 +72,15 @@
   --space-12: 3rem;
   --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
 
-  /* Between the parts of Home and About, which stay sparse on purpose. */
+  /* Between the parts of a page that stay sparse on purpose. */
   --space-calm: clamp(4rem, 2.5rem + 5vw, 7rem);
+
+  --radius: 0.375rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --gutter: clamp(1rem, 2.2vw, 2rem);
   --width-prose: 42rem;
-  --width-page: 86rem;
+  --width-page: 96rem;
 }
 
 :root[data-theme='light'] {

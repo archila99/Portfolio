@@ -35,8 +35,8 @@ const pageScripts: Record<string, RegExp> = {
 
 const background = (page: Page) =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-const LIGHT = 'rgb(239, 237, 234)'
-const DARK = 'rgb(20, 21, 22)'
+const LIGHT = 'rgb(244, 244, 242)'
+const DARK = 'rgb(17, 19, 21)'
 
 for (const { path, heading } of [...indexable, ...hidden]) {
   test.describe(path, () => {

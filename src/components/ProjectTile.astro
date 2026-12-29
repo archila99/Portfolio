@@ -1,0 +1,138 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import ProjectVisual from './ProjectVisual.astro'
+
+/**
+ * A project on its own colour. The whole tile opens the case study, through the one link in its
+ * title. `wide` puts the text beside the picture on large screens instead of above it.
+ */
+interface Props {
+  project: CollectionEntry<'projects'>
+  sizes: string
+  wide?: boolean
+  priority?: boolean
+}
+
+const { project, sizes, wide = false, priority = false } = Astro.props
+const { data, id } = project
+---
+
+<article class:list={['tile', 'tone', data.preview, { wide }]}>
+  <div class="text">
+    <h3>
+      <a href={`/projects/${id}`}>{data.title}</a>
+    </h3>
+    <p class="summary">
+      {data.summary}
+      {data.team === 'team' && ' Built in a team.'}
+    </p>
+    <p class="actions">
+      <span class="button button-solid arrow" aria-hidden="true">
+        Case study
+      </span>
+      {data.demoLive && (
+        <a class="button" href={data.demoUrl}>
+          <span class="visually-hidden">{data.title} </span>Live demo
+        </a>
+      )}
+    </p>
+  </div>
+  <div class="media">
+    <ProjectVisual {project} {sizes} {priority} />
+  </div>
+</article>
+
+<style>
+  .tile {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    height: 100%;
+    padding: clamp(1.25rem, 2.6vw, 2.5rem);
+    padding-block-end: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  h3 {
+    font-size: var(--text-3xl);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  /* Stretches the title's link over the tile. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .summary {
+    max-width: 30rem;
+    margin-block: var(--space-4) var(--space-6);
+    text-wrap: pretty;
+  }
+
+  .actions a {
+    position: relative;
+  }
+
+  .media {
+    align-self: end;
+    transition: transform 0.5s var(--ease);
+  }
+
+  /* A screen runs off the bottom edge. The server stands on it. */
+  .eventora .media,
+  .eventwise .media {
+    margin-block-end: -8%;
+  }
+
+  .trailtales .media {
+    margin-block-end: -1px;
+  }
+
+  .hosts .media {
+    margin-inline: calc(-1 * clamp(1.25rem, 2.6vw, 2.5rem));
+    padding-inline: clamp(1.25rem, 2.6vw, 2.5rem);
+  }
+
+  @media (hover: hover) {
+    .tile:hover .media {
+      transform: translateY(-0.5rem);
+    }
+
+    .hosts:hover .media {
+      transform: none;
+    }
+
+    .tile:has(h3 a:hover) .arrow::after {
+      transform: translateX(0.25rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .wide {
+      grid-template: auto / minmax(0, 4fr) minmax(0, 8fr);
+      gap: clamp(2rem, 4vw, 5rem);
+    }
+
+    .wide .text {
+      display: flex;
+      flex-direction: column;
+      padding-block-end: clamp(1.25rem, 2.6vw, 2.5rem);
+    }
+
+    .wide .actions {
+      margin-block-start: auto;
+    }
+
+    /* The large screen also runs off the right edge, with its phone kept in view. */
+    .wide.eventora .media {
+      margin-block: var(--space-4) -6%;
+    }
+  }
+</style>

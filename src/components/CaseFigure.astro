@@ -68,20 +68,30 @@ if (names === 'architecture' && !architecture) {
 
 <style>
   .figure {
-    margin-block: var(--space-8);
+    margin-block: clamp(2rem, 4vw, 3.5rem);
     min-width: 0;
   }
 
   .shots {
     display: grid;
     gap: var(--space-6) var(--gutter);
+    padding: clamp(1rem, 2.6vw, 2.5rem);
+    border-radius: var(--radius);
+    background: var(--ground-plain);
+  }
+
+  .eventora {
+    background: var(--ground-eventora);
+  }
+
+  .eventwise {
+    background: var(--ground-eventwise);
   }
 
   figcaption {
     margin-block-start: var(--space-3);
     max-width: var(--width-prose);
     font-size: var(--text-sm);
-    color: var(--color-text-muted);
   }
 
   @media (min-width: 48rem) {

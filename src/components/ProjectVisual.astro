@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import Elevation from './Elevation.astro'
 import Shot from './Shot.astro'
 
-/** What stands for a project where projects are listed: real screens. Projects without any show none. */
+/** What stands for a project: its real screens, or a drawing for the server, which has none. */
 interface Props {
   project: CollectionEntry<'projects'>
   sizes: string
@@ -11,63 +12,66 @@ interface Props {
 
 const { project, sizes, priority = false } = Astro.props
 const { preview } = project.data
-
-/** A computer screen with a phone in front of it. */
-const pairs = {
-  eventora: ['eventora-listing', 'eventora-listing-mobile'],
-  trailtales: ['trailtales-map', 'trailtales-question'],
-} as const
-const pair = preview === 'eventora' || preview === 'trailtales' ? pairs[preview] : undefined
+const phoneSizes = '(min-width: 64rem) 15rem, 26vw'
 ---
 
-{pair && (
-  <div class:list={['pair', preview]}>
+<div class:list={['visual', preview]}>
+  {preview === 'eventora' && (
+    <>
+      <div class="screen">
+        <Shot id="eventora-listing" {sizes} {priority} />
+      </div>
+      <div class="phone">
+        <Shot id="eventora-listing-mobile" sizes={phoneSizes} />
+      </div>
+    </>
+  )}
+  {preview === 'trailtales' && (
+    <>
+      <div class="screen">
+        <Shot id="trailtales-map" {sizes} {priority} />
+      </div>
+      <div class="phone">
+        <Shot id="trailtales-question" sizes={phoneSizes} />
+      </div>
+    </>
+  )}
+  {preview === 'eventwise' && (
     <div class="screen">
-      <Shot id={pair[0]} {sizes} {priority} />
+      <Shot id="eventwise-search" {sizes} {priority} />
     </div>
-    <div class="phone">
-      <Shot id={pair[1]} sizes="(min-width: 64rem) 12rem, 25vw" />
-    </div>
-  </div>
-)}
-{preview === 'eventwise' && (
-  <div class="single">
-    <Shot id="eventwise-search" {sizes} {priority} />
-  </div>
-)}
+  )}
+  {preview === 'hosts' && <Elevation />}
+</div>
 
 <style>
-  .pair {
+  .visual {
     position: relative;
-    padding: clamp(1rem, 3vw, 2.5rem);
-    padding-block-end: 0;
-    overflow: hidden;
   }
 
-  .eventora {
-    background: var(--ground-eventora);
-  }
-
-  .trailtales {
-    background: var(--ground-plain);
-  }
-
-  .screen {
-    padding-inline-end: 12%;
+  .screen,
+  .phone {
+    filter: drop-shadow(0 1.25rem 1.75rem rgb(0 0 0 / 0.28));
   }
 
   .phone {
     position: absolute;
-    inset-block-start: 26%;
-    inset-inline-end: clamp(1rem, 3vw, 2.5rem);
-    width: 22%;
+    width: 23%;
   }
 
-  .single {
-    display: grid;
-    align-content: end;
-    padding: clamp(1rem, 3vw, 2.5rem);
-    padding-block-end: 0;
-    background: var(--ground-eventwise);
+  .eventora .screen {
+    padding-inline-end: 9%;
+  }
+
+  .eventora .phone {
+    inset-block-start: 24%;
+    inset-inline-end: 0;
+  }
+
+  /* The phone stands on the page's empty margin, clear of the map and its credit. */
+  .trailtales .phone {
+    inset-block-start: 26%;
+    inset-inline-start: -2%;
+    width: 22%;
   }
 </style>

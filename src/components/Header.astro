@@ -43,19 +43,24 @@ function current(href: string) {
 </header>
 
 <style>
+  header {
+    background: var(--color-bg);
+  }
+
   .inner {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    column-gap: var(--space-6);
-    padding-block: var(--space-3);
+    column-gap: var(--gutter);
+    padding-block: var(--space-2);
   }
 
   .wordmark {
+    justify-self: start;
     padding-block: var(--space-2);
     font-stretch: var(--width-display);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 640;
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
 
@@ -66,26 +71,39 @@ function current(href: string) {
 
   .links {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     max-width: 24rem;
   }
 
   .links a {
+    position: relative;
     display: block;
     padding-block: var(--space-2);
-    text-decoration-color: transparent;
-    transition: text-decoration-color 0.15s;
+    color: var(--color-text-muted);
+    text-decoration: none;
   }
 
   .links a:hover,
   .links a[aria-current] {
-    text-decoration-color: var(--color-accent);
+    color: var(--color-text);
   }
 
-  .links a[aria-current] {
-    font-weight: 650;
-    text-decoration-thickness: 0.15em;
+  /* The line under the current page. On hover it grows from the left. */
+  .links a::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0.3rem;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .links a:hover::before,
+  .links a[aria-current]::before {
+    transform: none;
   }
 
   .toggle {
@@ -96,7 +114,12 @@ function current(href: string) {
     margin-inline-end: -0.75rem;
     padding: 0;
     border: 0;
+    border-radius: 50%;
     background: none;
+  }
+
+  .toggle svg {
+    transition: transform 0.4s var(--ease);
   }
 
   .toggle:hover {
@@ -107,20 +130,33 @@ function current(href: string) {
     transform: rotate(180deg);
   }
 
+  /* The links start on the middle of the page, where the second half of every layout starts. */
   @media (min-width: 48rem) {
+    header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
     .inner {
-      grid-template-columns: 1fr auto auto;
-      padding-block: var(--space-4);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     nav {
-      grid-row: auto;
-      grid-column: auto;
+      grid-row: 1;
+      grid-column: 2;
     }
 
     .links {
+      justify-content: start;
+      gap: clamp(1rem, 2.4vw, 2.25rem);
       max-width: none;
-      gap: var(--space-8);
+    }
+
+    .toggle {
+      grid-row: 1;
+      grid-column: 2;
+      justify-self: end;
     }
   }
 </style>

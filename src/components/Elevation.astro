@@ -1,0 +1,57 @@
+---
+import { getHosts } from '../lib/hosts'
+
+/** The server drawn like a building in elevation: applications standing on one shared base. */
+const hosts = await getHosts()
+---
+
+<div class="elevation">
+  <ul class="plots">
+    {hosts.map(({ name, live }) => (
+      <li class:list={{ live }}>
+        <strong>{name}</strong>
+        <span>{live ? 'Live' : 'Planned'}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="base">One Linux server</p>
+</div>
+
+<style>
+  .elevation {
+    font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+
+  .plots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(8rem, 15vw, 14rem);
+    padding: clamp(0.625rem, 1.2vw, 1.25rem);
+    border: 1px dashed var(--on-server-muted);
+    border-block-end: 0;
+  }
+
+  .live {
+    border: 1px solid var(--on-server);
+    background: var(--on-server);
+    color: #191817;
+  }
+
+  strong {
+    font-weight: 620;
+  }
+
+  .base {
+    padding: var(--space-3) clamp(0.625rem, 1.2vw, 1.25rem);
+    border-block-start: 6px solid var(--on-server);
+    color: var(--on-server-muted);
+  }
+</style>
