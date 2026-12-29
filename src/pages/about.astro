@@ -9,21 +9,6 @@ const career = [
   ...profile.experience,
   ...profile.education.slice(1),
 ]
-
-const principles = [
-  {
-    title: 'Put critical rules where they cannot be skipped',
-    text: 'If something must never happen, such as selling one ticket twice, the database should prevent it. A check in the interface is a convenience, not a guarantee.',
-  },
-  {
-    title: 'Separate the parts that can fail',
-    text: 'When searching and answering are distinct steps, a wrong answer can be traced to one of them. Clear boundaries make faults easier to find.',
-  },
-  {
-    title: 'Say what has not been proven',
-    text: 'My case studies state their limits. If I have not measured something, I do not quote a number.',
-  },
-]
 ---
 
 <BaseLayout
@@ -34,24 +19,23 @@ const principles = [
     <h1>About</h1>
     <p class="opening">
       I am a {profile.headline.toLowerCase()} based in Cardiff. I am most interested in what happens
-      behind the interface: how data is modelled, what happens when two requests collide, and who is
-      allowed to do what.
+      behind the interface: how data is modelled, how the parts of an application depend on each
+      other, and who is allowed to do what.
     </p>
     <div class="copy stack">
       <p>
-        My recent projects cover different kinds of backend problem.{' '}
-        <a href="/projects/eventora">Eventora</a> keeps ticket sales correct when buyers compete.{' '}
-        <a href="/projects/eventwise-ai">EventWise AI</a> finds the right evidence before a language
-        model answers. <a href="/projects/trailtales">TrailTales</a> was built in a team for a
-        client, where I also took on Product Owner responsibilities. I configured and secured{' '}
-        <a href="/projects/self-hosted-infrastructure">my own server</a> to host this kind of work.
+        My recent projects cover different ground. <a href="/projects/eventora">Eventora</a> is a
+        full-stack ticketing application, online on{' '}
+        <a href="/projects/self-hosted-infrastructure">a server I set up myself</a>.{' '}
+        <a href="/projects/eventwise-ai">EventWise AI</a> finds evidence in documents before a
+        language model answers. <a href="/projects/trailtales">TrailTales</a> was built in a team
+        for a client, where I also took on Product Owner responsibilities.
       </p>
     </div>
     <div class="copy stack">
       <p>
-        My first degree was in architecture. It gave me a grounding in structured problem-solving,
-        systems thinking and design reasoning. Those carry over directly to software, where loose
-        requirements also have to become a structure that holds.
+        I came to software from architecture, my first degree. Before my MSc I worked as a Developer
+        at InterProbe, on a geospatial analytics platform.
       </p>
       <div class="actions">
         <CvLink />
@@ -59,21 +43,39 @@ const principles = [
     </div>
   </div>
 
+  <section class="section">
+    <h2>My engineering approach</h2>
+    <div class="approach">
+      <div>
+        <h3>Think in systems</h3>
+        <p>
+          My background in architecture shapes how I look at software. I think about the components,
+          what each one depends on, how data moves between them, and where one part of a system
+          should end and the next begin.
+        </p>
+      </div>
+      <div>
+        <h3>Build beyond the interface</h3>
+        <p>
+          I approach an application as a complete system: the database model, the backend logic, the
+          interface, security, testing and deployment. <a href="/projects/eventora">Eventora</a> is
+          where I have taken that furthest, from its first tables to the server it runs on.
+        </p>
+      </div>
+      <div>
+        <h3>Refine through iteration</h3>
+        <p>
+          As requirements change, I go back to earlier decisions, refactor what is there and use
+          tests to check the result. That is how Eventora{' '}
+          <a href="/projects/eventora#from-jwts-to-sessions">moved from JWTs to sessions</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-grid">
     <h2>Experience and education</h2>
     <Timeline entries={career} />
-  </section>
-
-  <section class="section">
-    <h2>How I work</h2>
-    <div class="principles">
-      {principles.map(({ title, text }) => (
-        <div>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </div>
-      ))}
-    </div>
   </section>
 
   <section class="section section-grid">
@@ -113,22 +115,22 @@ const principles = [
     max-width: var(--width-prose);
   }
 
-  .principles {
+  .approach {
     display: grid;
-    gap: var(--space-6) var(--gutter);
+    gap: var(--space-8) var(--gutter);
   }
 
-  .principles h3 {
-    font-size: var(--text-lg);
-    line-height: 1.25;
+  .approach > div {
+    padding-block-start: var(--space-3);
+    border-block-start: 0.35rem solid var(--color-rule);
   }
 
-  .principles p {
-    margin-block-start: var(--space-2);
+  .approach p {
+    margin-block-start: var(--space-3);
   }
 
   @media (min-width: 48rem) {
-    .principles {
+    .approach {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
